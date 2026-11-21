@@ -100,3 +100,14 @@ Both stories are configs in `src/story/stories.tsx` on top of the shared `src/st
 ```bash
 npx remotion render HardgainerStory out/platesnap-story-hardgainer.mp4
 ```
+
+## Seventh video: storytime, "healthy food still has calories" (`HealthyStory`)
+
+Female narrator (Kokoro `af_heart`): four months of "only healthy" food and no change, a sister says
+"scan it", the smoothie bowl is 620 kcal (granola + peanut butter over 400), then -6 kg.
+Narration: `python scripts/narration.py af_heart public/audio healthy`; music:
+`python scripts/music.py public/audio/healthy-music.wav 33 86 4.5 101`.
+
+```bash
+npx remotion render HealthyStory out/platesnap-story-healthy.mp4
+```

@@ -53,6 +53,23 @@ const EggsOnToast: React.FC<{ size: number }> = ({ size }) => (
   </svg>
 );
 
+/** Smoothie bowl: pink base, banana, berries, granola and a peanut-butter drizzle. */
+const SmoothieBowl: React.FC<{ size: number }> = ({ size }) => (
+  <Bowl
+    size={size}
+    seed={133}
+    base="#C2477A"
+    rim="#EFE9F2"
+    drizzle="#B8783A"
+    pieces={[
+      { kind: 'chunk', colors: ['#D6A45C', '#C48E45', '#E2B56E'], count: 40, size: 14 },
+      { kind: 'dot', colors: ['#FBEFC4', '#F6E2A4'], count: 12, size: 34 },
+      { kind: 'dot', colors: ['#3B2A6B', '#4C3A86'], count: 16, size: 16 },
+      { kind: 'dot', colors: ['#E8483B'], count: 6, size: 18 },
+    ]}
+  />
+);
+
 /* --------------------------------- stories --------------------------------- */
 
 /** Cutting: "it was never the food, it was the guessing". */
@@ -178,7 +195,71 @@ const HARDGAINER: StoryConfig = {
   end: { line1: "i wasn't a hardgainer.", line2: 'i was a hard guesser.', l1At: 2.3, l2At: 3.5, brandAt: 4.9 },
 };
 
+/** "Healthy" eating: "healthy food still has calories". Female narrator. */
+const HEALTHY: StoryConfig = {
+  duration: 31.2,
+  music: 'audio/healthy-music.wav',
+  // Kokoro af_heart at 1.12x, silence-trimmed: `python scripts/narration.py af_heart public/audio healthy`
+  narration: [
+    { file: 'audio/healthy-vo1.wav', at: 0.2, dur: 4.09, text: 'I only ate healthy. Smoothie bowls, nuts, granola, avocado toast.' },
+    { file: 'audio/healthy-vo2.wav', at: 4.6, dur: 1.63, text: 'Four months. Not a single kilo.' },
+    {
+      file: 'audio/healthy-vo3.wav',
+      at: 6.7,
+      dur: 5.13,
+      text: "My sister asked how many calories were in my breakfast. I said, it's fruit. Like, two hundred?",
+    },
+    { file: 'audio/healthy-vo4.wav', at: 12.1, dur: 1.91, text: 'She said, scan it and send me the number.' },
+    { file: 'audio/healthy-vo5.wav', at: 14.9, dur: 4.64, text: 'Six hundred and twenty. Just the granola and peanut butter were over four hundred.' },
+    { file: 'audio/healthy-vo6.wav', at: 20.4, dur: 4.61, text: 'I still eat smoothie bowls. I just measure the toppings now, and snap everything first.' },
+    { file: 'audio/healthy-vo7.wav', at: 25.6, dur: 4.23, text: "Six kilos down. Healthy food still has calories. I just couldn't see them." },
+  ],
+  scenes: [
+    { id: 'notes', from: 0, to: 4.5 },
+    { id: 'scale', from: 4.5, to: 6.6 },
+    { id: 'chat', from: 6.6, to: 14.6 },
+    { id: 'scan', from: 14.6, to: 20.2 },
+    { id: 'weeks', from: 20.2, to: 25.4 },
+    { id: 'end', from: 25.4, to: 31.2 },
+  ],
+  notes: {
+    title: 'eating healthy',
+    subtitle: 'month 4',
+    items: ['smoothie bowl', 'handful of almonds', 'avocado toast', 'granola + yogurt', 'trail mix'],
+    footer: 'clean food only.',
+  },
+  scale: { from: 68.5, to: 68.2, delta: '-0.0 kg', deltaLabel: 'since month 1' },
+  chat: {
+    name: 'Ana',
+    messages: [
+      { from: 'them', text: 'how many calories is your breakfast?', at: 0.5 },
+      { from: 'me', text: "it's fruit lol", at: 3.2 },
+      { from: 'me', text: 'like 200?', at: 4.4 },
+      { from: 'them', text: 'scan it and send me the number', at: 5.6 },
+      { from: 'them', text: 'trust me', at: 6.6 },
+    ],
+  },
+  scan: {
+    dish: 'Smoothie bowl',
+    food: <SmoothieBowl size={620} />,
+    total: 620,
+    shutterAt: 0.3,
+    hotAt: 2.5,
+    breakdown: [
+      { item: 'granola', kcal: 220, hot: true },
+      { item: 'peanut butter', kcal: 190, hot: true },
+      { item: 'banana', kcal: 105 },
+      { item: 'honey', kcal: 65 },
+      { item: 'almond milk + berries', kcal: 40 },
+    ],
+  },
+  weeks: { from: 68.2, to: 62.2, count: 12 },
+  end: { line1: 'healthy food still has calories.', line2: "i just couldn't see them.", l1At: 1.6, l2At: 3.1, brandAt: 4.5 },
+};
+
 export const GuessingStory = makeStory(GUESSING);
 export const GUESSING_DURATION = Math.round(GUESSING.duration * 30);
 export const HardgainerStory = makeStory(HARDGAINER);
 export const HARDGAINER_DURATION = Math.round(HARDGAINER.duration * 30);
+export const HealthyStory = makeStory(HEALTHY);
+export const HEALTHY_DURATION = Math.round(HEALTHY.duration * 30);

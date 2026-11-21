@@ -7,7 +7,8 @@ Usage:  python scripts/narration.py [voice] [out_dir] [set]   (default: af_heart
         set "fdoe" writes the "full day of eating" lines as fdoe-vo1..8.wav,
         set "triceps" writes tri-vo1..6.wav (used with voice am_michael),
         set "story" writes story-vo1..7.wav (am_michael, 1.12x speed),
-        set "bulk" writes bulk-vo1..7.wav (am_michael, 1.12x speed)
+        set "bulk" writes bulk-vo1..7.wav (am_michael, 1.12x speed),
+        set "healthy" writes healthy-vo1..7.wav (af_heart, 1.12x speed)
 If line lengths change, update `dur` in src/Soundtrack.tsx (printed below).
 """
 import os
@@ -55,6 +56,15 @@ BULK = [
  "So I didn't change much. Bigger breakfast, a shake, and a photo before every meal.",
  "Plus five kilos in ten weeks. I wasn't a hardgainer. I was a hard guesser.",
 ]
+HEALTHY = [
+ "I only ate healthy. Smoothie bowls, nuts, granola, avocado toast.",
+ "Four months. Not a single kilo.",
+ "My sister asked how many calories were in my breakfast. I said, it's fruit. Like, two hundred?",
+ "She said, scan it and send me the number.",
+ "Six hundred and twenty. Just the granola and peanut butter were over four hundred.",
+ "I still eat smoothie bowls. I just measure the toppings now, and snap everything first.",
+ "Six kilos down. Healthy food still has calories. I just couldn't see them.",
+]
 lines = [
  "Snap your plate. Know your calories.",
  "PlateSnap AI scans your meal, and estimates calories and macros in seconds.",
@@ -69,9 +79,11 @@ elif which == "story":
     lines, prefix = STORY, "story-vo"
 elif which == "bulk":
     lines, prefix = BULK, "bulk-vo"
+elif which == "healthy":
+    lines, prefix = HEALTHY, "healthy-vo"
 elif which == "triceps":
     lines, prefix = TRICEPS, "tri-vo"
 for i, t in enumerate(lines):
-    a, sr = k.create(t, voice=voice, speed=1.12 if which in ("story", "bulk") else 1.0, lang="en-us")
+    a, sr = k.create(t, voice=voice, speed=1.12 if which in ("story", "bulk", "healthy") else 1.0, lang="en-us")
     sf.write(f"{out}/{prefix}{i+1}.wav", a, sr)
     print(i+1, round(len(a)/sr, 2))
