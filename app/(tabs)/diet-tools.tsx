@@ -44,8 +44,8 @@ export default function DietTools() {
         />
         <MenuCard
           items={[
-            { key: 'recipes', icon: 'chef-hat', color: GOLD, title: t('dietTools.recipes', 'Premium Recipes & Meals'), subtitle: t('dietTools.recipesSub', 'Crafted by registered dietitians'), onPress: () => router.push('/recipes') },
-            { key: 'menus', icon: 'book-open-variant', color: GOLD, title: t('dietTools.menus', 'Premium Menus'), subtitle: t('dietTools.menusSub', 'Nutritious meal ideas from dietitians'), onPress: () => router.push('/menus') },
+            { key: 'recipes', icon: 'chef-hat', color: GOLD, title: t('dietTools.recipes', 'Premium Recipes & Meals'), subtitle: t('dietTools.recipesSub', 'Healthy recipes with full nutrition info'), onPress: () => router.push('/recipes') },
+            { key: 'menus', icon: 'book-open-variant', color: GOLD, title: t('dietTools.menus', 'Premium Menus'), subtitle: t('dietTools.menusSub', 'Ready-made daily menus for your calorie level'), onPress: () => router.push('/menus') },
             { key: 'planner', icon: 'calendar-clock', color: GOLD, title: t('dietTools.planner', 'Meal Planner'), subtitle: t('dietTools.plannerSub', "Plan your week's meals in advance"), onPress: () => router.push('/planner') },
             { key: 'menuScan', icon: 'book-search-outline', color: '#A07CF5', title: t('dietTools.menuScan', 'Restaurant Menu AI Scan'), subtitle: t('dietTools.menuScanSub', 'Personalized dish recommendations'), onPress: () => router.push(`/scan?mode=menu&date=${dateISO}`) },
           ]}
