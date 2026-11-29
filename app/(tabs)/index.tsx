@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { CalorieBudgetCard } from '../../src/dashboard/CalorieBudgetCard';
@@ -15,6 +15,7 @@ import {
   WeightCard,
 } from '../../src/dashboard/Cards';
 import { DaySheet, DaySheets } from '../../src/dashboard/DaySheets';
+import { runAutopilot } from '../../src/lib/autopilot';
 import { useSelectedDate } from '../../src/lib/selectedDate';
 import { useStore } from '../../src/lib/store';
 import { DashboardCardId } from '../../src/lib/types';
@@ -28,9 +29,14 @@ import { ShortcutsSheet } from '../../src/ui/ShortcutsSheet';
 export default function Dashboard() {
   const { t } = useTranslation();
   const { dateISO, setDateISO } = useSelectedDate();
-  const { dashboardCards, settings, inviteDismissed } = useStore();
+  const { dashboardCards, settings, inviteDismissed, update, plan } = useStore();
   const [sheet, setSheet] = useState<DaySheet>(null);
   const [shortcuts, setShortcuts] = useState(false);
+
+  useEffect(() => {
+    if (plan.autopilot) update((s) => runAutopilot(s) ?? s);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plan.autopilot]);
 
   const renderCard = (id: DashboardCardId) => {
     switch (id) {

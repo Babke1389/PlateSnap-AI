@@ -274,6 +274,8 @@ export interface PlanSettings {
   waterGoalMl: number;
   startDateISO: string | null;
   startWeightKg: number | null;
+  // Last time Advanced Autopilot adjusted the budget.
+  autopilotLastISO?: string | null;
 }
 
 export interface PlanHistoryEntry {
