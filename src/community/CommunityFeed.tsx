@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
@@ -30,7 +30,8 @@ import { Composer } from './Composer';
 import { Avatar, PostCard } from './PostCard';
 import { CommunityTab } from './types';
 
-function usePosts(favorites: boolean) {
+export function usePosts(opts: { favorites?: boolean; groupId?: string; authorId?: string }) {
+  const { favorites, groupId, authorId } = opts;
   const [posts, setPosts] = useState<PostRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,7 @@ function usePosts(favorites: boolean) {
     setLoading(true);
     setError(null);
     try {
-      const rows = await fetchFeed({ favorites });
+      const rows = await fetchFeed({ favorites, groupId, authorId });
       setPosts(rows);
       setDone(rows.length < 20);
     } catch (e) {
@@ -47,26 +48,29 @@ function usePosts(favorites: boolean) {
     } finally {
       setLoading(false);
     }
-  }, [favorites]);
+  }, [favorites, groupId, authorId]);
   const more = async () => {
     if (done || loading || !posts.length) return;
     try {
-      const rows = await fetchFeed({ favorites, before: posts[posts.length - 1].created_at });
+      const rows = await fetchFeed({ favorites, groupId, authorId, before: posts[posts.length - 1].created_at });
       setPosts((p) => [...p, ...rows]);
       setDone(rows.length < 20);
     } catch {
       setDone(true);
     }
   };
-  useEffect(() => {
-    load();
-  }, [load]);
+  // Reload whenever the screen comes back into view (e.g. after posting).
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load])
+  );
   return { posts, loading, error, load, more };
 }
 
 function Feed({ favorites }: { favorites: boolean }) {
   const { t } = useTranslation();
-  const { posts, loading, error, load, more } = usePosts(favorites);
+  const { posts, loading, error, load, more } = usePosts({ favorites });
   return (
     <FlatList
       data={posts}

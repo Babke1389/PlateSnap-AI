@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import React, { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { Composer } from '../../src/community/Composer';
@@ -16,7 +16,11 @@ import { CommunityTab } from '../../src/community/types';
 export default function CommunityScreen() {
   const { t } = useTranslation();
   const auth = useAuth();
-  const [tab, setTab] = useState<CommunityTab>('home');
+  const params = useLocalSearchParams<{ tab?: CommunityTab }>();
+  const [tab, setTab] = useState<CommunityTab>(params.tab ?? 'home');
+  useEffect(() => {
+    if (params.tab) setTab(params.tab);
+  }, [params.tab]);
 
   const tabs: { key: CommunityTab; label: string }[] = [
     { key: 'home', label: t('community.tab.home', 'Home') },

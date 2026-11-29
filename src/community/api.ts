@@ -159,6 +159,12 @@ export async function fetchGroups(): Promise<GroupRow[]> {
   return check(await db().from('group_feed').select('*').order('member_count', { ascending: false })) as GroupRow[];
 }
 
+export async function fetchGroup(id: string): Promise<GroupRow | null> {
+  const res = await db().from('group_feed').select('*').eq('id', id).maybeSingle();
+  if (res.error) throw new Error(res.error.message);
+  return res.data as GroupRow | null;
+}
+
 export async function createGroup(name: string, description: string, emoji: string): Promise<string> {
   const me = await uid();
   const res = await db().from('groups').insert({ name: name.trim(), description: description.trim(), emoji, created_by: me }).select('id').single();
