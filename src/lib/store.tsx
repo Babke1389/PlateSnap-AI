@@ -321,6 +321,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setState((s) => {
           const next = recalc({ ...s, plan: { ...s.plan, ...patch } });
           if (!next.profile || !next.targets) return next;
+          // Only budget-changing edits go into Plan History.
+          const changed =
+            next.targets.calorieTarget !== s.targets?.calorieTarget || next.plan.weeklyRateKg !== s.plan.weeklyRateKg;
+          if (!changed) return next;
           const entry = {
             id: uid(),
             dateISO: todayISO(),
