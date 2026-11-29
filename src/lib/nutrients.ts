@@ -71,6 +71,17 @@ export const NUTRIENT_META: Record<keyof MicronutrientValues, NutrientMeta> = {
 
 export const NUTRIENT_KEYS = Object.keys(NUTRIENT_META) as (keyof MicronutrientValues)[];
 
+export const GROUP_LABELS: Record<NutrientGroup, string> = {
+  fat: 'Fat breakdown',
+  other: 'Fiber, Sugar & Cholesterol',
+  mineral: 'Minerals',
+  vitamin: 'Vitamins',
+};
+
+export function nutrientKeysByGroup(group: NutrientGroup): (keyof MicronutrientValues)[] {
+  return NUTRIENT_KEYS.filter((key) => NUTRIENT_META[key].group === group);
+}
+
 export interface EffectiveTargets {
   calories: number;
   proteinG: number;

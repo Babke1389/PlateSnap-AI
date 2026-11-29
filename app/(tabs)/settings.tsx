@@ -168,6 +168,17 @@ export default function Settings() {
           {dirty ? <Button label="Save changes" style={{ marginTop: spacing.md }} onPress={onSave} /> : null}
         </Card>
 
+        <Text style={styles.sectionTitle}>Daily Goals</Text>
+        <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.rowLabel}>Calories, macros &amp; nutrients</Text>
+            <Text style={styles.favoriteMeta}>
+              Override any daily target manually, or leave it calculated.
+            </Text>
+          </View>
+          <Button label="Edit" fullWidth={false} variant="outline" onPress={() => router.push('/goals')} />
+        </Card>
+
         <Text style={styles.sectionTitle}>Profile</Text>
         <Card>
           <Row label="Age" value={`${profile.age} yrs`} />
