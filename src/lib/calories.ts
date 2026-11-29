@@ -1,5 +1,9 @@
 import i18n from '../i18n';
-import { ActivityLevel, GoalDirection, MealType, Profile, Sex, Targets } from './types';
+import { ActivityLevel, GoalDirection, MacroSplit, MealType, PlanSettings, Profile, Sex, Targets } from './types';
+
+export const KCAL_PER_KG = 7700;
+export const DEFAULT_MACRO_SPLIT: MacroSplit = { carbsPct: 45, proteinPct: 20, fatPct: 35 };
+export const DEFAULT_WEEKLY_RATE_KG = 0.5;
 
 const LOCALE_TAG: Record<string, string> = {
   en: 'en-US',
@@ -33,47 +37,64 @@ export function calcTDEE(bmr: number, activityLevel: ActivityLevel): number {
   return bmr * ACTIVITY_MULTIPLIER[activityLevel];
 }
 
-function goalDirectionFor(currentKg: number, goalKg: number): GoalDirection {
+export function goalDirectionFor(currentKg: number, goalKg: number): GoalDirection {
   const diff = goalKg - currentKg;
   if (Math.abs(diff) < 0.5) return 'maintain';
   return diff < 0 ? 'lose' : 'gain';
 }
 
-export function calcTargets(profile: Profile): Targets {
-  const { sex, weightKg, heightCm, age, activityLevel, goalWeightKg } = profile;
-  const bmr = calcBMR(sex, weightKg, heightCm, age);
+export function ageFromDOB(dateOfBirth: string, now: Date = new Date()): number {
+  const [y, m, d] = dateOfBirth.split('-').map(Number);
+  let age = now.getFullYear() - y;
+  if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age -= 1;
+  return Math.max(age, 0);
+}
+
+export function profileAge(profile: Profile): number {
+  return profile.dateOfBirth ? ageFromDOB(profile.dateOfBirth) : profile.age;
+}
+
+export function minCalorieFloor(sex: Sex): number {
+  return sex === 'male' ? 1500 : 1200;
+}
+
+export function calcTargets(profile: Profile, plan?: Pick<PlanSettings, 'weeklyRateKg' | 'macroSplit'>): Targets {
+  const { sex, weightKg, heightCm, activityLevel, goalWeightKg } = profile;
+  const bmr = calcBMR(sex, weightKg, heightCm, profileAge(profile));
   const tdee = calcTDEE(bmr, activityLevel);
   const goalDirection = goalDirectionFor(weightKg, goalWeightKg);
+  const dailyDelta = ((plan?.weeklyRateKg ?? DEFAULT_WEEKLY_RATE_KG) * KCAL_PER_KG) / 7;
 
   let calorieTarget = tdee;
   if (goalDirection === 'lose') {
-    // ~0.45kg/week loss, capped so we never drop below a safe floor
-    calorieTarget = tdee - 500;
-    const floor = sex === 'male' ? 1500 : 1200;
-    calorieTarget = Math.max(calorieTarget, floor);
+    calorieTarget = Math.max(tdee - dailyDelta, minCalorieFloor(sex));
   } else if (goalDirection === 'gain') {
-    calorieTarget = tdee + 350;
+    calorieTarget = tdee + dailyDelta;
   }
-
   calorieTarget = Math.round(calorieTarget);
 
-  // Macro split: protein prioritized by bodyweight, remainder split carbs/fat
-  const proteinG = Math.round(weightKg * 1.8);
-  const proteinCals = proteinG * 4;
-  const fatCals = calorieTarget * 0.28;
-  const fatG = Math.round(fatCals / 9);
-  const carbsCals = Math.max(calorieTarget - proteinCals - fatCals, 0);
-  const carbsG = Math.round(carbsCals / 4);
-
+  const split = plan?.macroSplit ?? DEFAULT_MACRO_SPLIT;
   return {
     bmr: Math.round(bmr),
     tdee: Math.round(tdee),
     calorieTarget,
     goalDirection,
-    proteinG,
-    carbsG,
-    fatG,
+    proteinG: Math.round((calorieTarget * split.proteinPct) / 100 / 4),
+    carbsG: Math.round((calorieTarget * split.carbsPct) / 100 / 4),
+    fatG: Math.round((calorieTarget * split.fatPct) / 100 / 9),
   };
+}
+
+// Days until the goal weight at the planned weekly rate (null when already there).
+export function daysToGoal(currentKg: number, goalKg: number, weeklyRateKg: number): number | null {
+  const diff = Math.abs(goalKg - currentKg);
+  if (diff < 0.5 || weeklyRateKg <= 0) return null;
+  return Math.round((diff / weeklyRateKg) * 7);
+}
+
+export function bmi(weightKg: number, heightCm: number): number {
+  const m = heightCm / 100;
+  return m > 0 ? weightKg / (m * m) : 0;
 }
 
 /** Best-guess meal type from the time of day, used as the default selection

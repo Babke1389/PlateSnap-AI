@@ -20,6 +20,9 @@ export interface Profile {
   activityLevel: ActivityLevel;
   units: UnitSystem;
   createdAt: string;
+  name?: string;
+  // When set, age is derived from it instead of the stored `age`.
+  dateOfBirth?: string;
 }
 
 export interface Targets {
@@ -35,8 +38,8 @@ export interface Targets {
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
 // All optional: an absent key means "no data / not overridden" — meaningfully
-// different from 0 — used for AI-returned per-meal micros, RDA defaults, and
-// manual goal overrides alike.
+// different from 0 — used for per-food micros, RDA defaults, and manual goal
+// overrides alike.
 export interface MicronutrientValues {
   saturatedFatG?: number;
   transFatG?: number;
@@ -65,6 +68,8 @@ export interface MicronutrientValues {
   vitaminB12Mcg?: number;
 }
 
+export type MicroKey = keyof MicronutrientValues;
+
 export interface CustomGoals {
   calories?: number;
   proteinG?: number;
@@ -73,12 +78,36 @@ export interface CustomGoals {
   micros?: MicronutrientValues;
 }
 
+export type MealSource =
+  | 'text'
+  | 'photo'
+  | 'manual'
+  | 'barcode'
+  | 'search'
+  | 'recipe'
+  | 'quick'
+  | 'voice'
+  | 'label'
+  | 'menu'
+  | 'custom'
+  | 'meal'
+  | 'planner';
+
+// One logged food entry. Nutrition is stored already multiplied by `servings`
+// so day totals are a plain sum.
 export interface Meal {
   id: string;
   dateISO: string; // yyyy-mm-dd
   createdAt: string;
-  source: 'text' | 'photo' | 'manual' | 'barcode';
+  source: MealSource;
   description: string;
+  brand?: string;
+  foodId?: string;
+  servings?: number;
+  servingLabel?: string;
+  // Weight of one `servingLabel`, so an entry can be re-edited in grams.
+  servingGrams?: number;
+  emoji?: string;
   photoUri?: string;
   calories: number;
   proteinG: number;
@@ -87,6 +116,66 @@ export interface Meal {
   items?: string[];
   mealType?: MealType;
   micros?: MicronutrientValues;
+}
+
+export interface FoodServing {
+  label: string;
+  grams?: number;
+}
+
+// A catalog food: generic database entry, Open Food Facts product, custom
+// food, or a recipe flattened to "one serving". Nutrition is per `serving`.
+export interface FoodItem {
+  id: string;
+  name: string;
+  brand?: string;
+  category?: string;
+  emoji?: string;
+  barcode?: string;
+  serving: FoodServing;
+  // Other ways to measure it (each with grams, so nutrition can be scaled).
+  servings?: FoodServing[];
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+  micros?: MicronutrientValues;
+}
+
+export interface CustomFood extends FoodItem {
+  createdAt: string;
+}
+
+export interface SavedMealItem {
+  foodId?: string;
+  name: string;
+  brand?: string;
+  servings: number;
+  servingLabel?: string;
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+  micros?: MicronutrientValues;
+}
+
+// "My Meals": a reusable group of foods logged together.
+export interface SavedMeal {
+  id: string;
+  name: string;
+  items: SavedMealItem[];
+  createdAt: string;
+}
+
+export interface UserRecipe {
+  id: string;
+  name: string;
+  servings: number;
+  ingredients: SavedMealItem[];
+  instructions?: string;
+  sourceUrl?: string;
+  emoji?: string;
+  createdAt: string;
 }
 
 export interface WeightEntry {
@@ -110,9 +199,11 @@ export interface FavoriteMeal {
 }
 
 export interface ProgressPhoto {
+  id?: string;
   uri: string;
   dateISO: string;
   weightKg: number;
+  note?: string;
 }
 
 export type WorkoutType = 'cardio' | 'strength';
@@ -128,13 +219,14 @@ export interface Workout {
   createdAt: string;
   type: WorkoutType;
   durationMin: number;
-  // Set when type === 'strength'. exerciseName is a denormalized snapshot of
-  // the exercise's display name at log time, taken independently of
-  // exerciseId, so a later rename/removal in the curated exercise list never
-  // rewrites or breaks how a past workout is displayed.
+  // exerciseName is a denormalized snapshot of the display name at log time,
+  // so a later rename in the curated list never rewrites a past entry.
   exerciseId?: string;
   exerciseName?: string;
   sets?: WorkoutSet[];
+  activityId?: string;
+  caloriesBurned?: number;
+  distanceKm?: number;
 }
 
 export interface Reminder {
@@ -158,6 +250,147 @@ export interface BodyMeasurement {
   thighsCm?: number;
 }
 
+export interface MacroSplit {
+  carbsPct: number;
+  proteinPct: number;
+  fatPct: number;
+}
+
+export interface PlanSettings {
+  // kg per week toward the goal weight (direction comes from the goal).
+  weeklyRateKg: number;
+  // Share of logged exercise calories credited back to the food budget.
+  exerciseBudgetPct: number;
+  // null = the calculated split.
+  macroSplit: MacroSplit | null;
+  dietId: string | null;
+  autopilot: boolean;
+  cyclingEnabled: boolean;
+  // Monday..Sunday multipliers averaging 1.
+  cyclingWeights: number[];
+  trackedNutrients: MicroKey[];
+  weeklyExerciseGoalMin: number;
+  stepsGoal: number;
+  waterGoalMl: number;
+  startDateISO: string | null;
+  startWeightKg: number | null;
+}
+
+export interface PlanHistoryEntry {
+  id: string;
+  dateISO: string;
+  calorieTarget: number;
+  goalWeightKg: number;
+  weeklyRateKg: number;
+  note?: string;
+}
+
+export interface TargetWeightHistoryEntry {
+  dateISO: string;
+  goalWeightKg: number;
+}
+
+export interface AdviceView {
+  id: string;
+  viewedAt: string;
+}
+
+export interface FastingSession {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  targetHours: number;
+}
+
+export interface FastingState {
+  protocolId: string;
+  activeStart: string | null;
+  sessions: FastingSession[];
+}
+
+export interface ShoppingItem {
+  id: string;
+  text: string;
+  checked: boolean;
+  createdAt: string;
+}
+
+export interface PlannedMeal {
+  id: string;
+  dateISO: string;
+  mealType: MealType;
+  name: string;
+  recipeId?: string;
+  foodId?: string;
+  servings: number;
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+}
+
+export interface CustomTimeline {
+  id: string;
+  name: string;
+  metrics: string[];
+}
+
+export interface HealthEntry {
+  id: string;
+  trackerId: string;
+  dateISO: string;
+  time: string; // HH:mm
+  value: number;
+  value2?: number;
+  note?: string;
+}
+
+export interface CoachMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  createdAt: string;
+}
+
+export type DashboardCardId =
+  | 'advice'
+  | 'coach'
+  | 'weight'
+  | 'plan'
+  | 'events'
+  | 'streaks'
+  | 'invite'
+  | 'fasting';
+
+export interface DashboardCardPref {
+  id: DashboardCardId;
+  visible: boolean;
+}
+
+export interface AppSettings {
+  energyUnit: 'kcal' | 'kJ';
+  waterUnit: 'ml' | 'oz';
+  glassMl: number;
+  weekStartsOn: 0 | 1;
+  autoMealType: boolean;
+  showMicrosOnLog: boolean;
+  confirmBeforeDelete: boolean;
+  completenessStreakEnabled: boolean;
+  weighInStreakEnabled: boolean;
+  weighInFrequency: 'daily' | 'weekly';
+  adviceEnabled: boolean;
+  aiCoachEnabled: boolean;
+  aiCoachTone: 'friendly' | 'direct';
+  aiAutoAnalyzeDescribe: boolean;
+  glucoseUnit: 'mg/dL' | 'mmol/L';
+  diabetesMode: boolean;
+  textScale: 'normal' | 'large';
+  haptics: boolean;
+  fastingNotifications: boolean;
+  dailyLogReminder: boolean;
+  weighInReminder: boolean;
+}
+
 export interface AppState {
   profile: Profile | null;
   targets: Targets | null;
@@ -175,4 +408,31 @@ export interface AppState {
   trialEndsAt: string | null;
   onboardingComplete: boolean;
   customGoals: CustomGoals | null;
+
+  customFoods: CustomFood[];
+  favoriteFoods: FoodItem[];
+  savedMeals: SavedMeal[];
+  recipes: UserRecipe[];
+  completedDays: string[];
+  dayNotes: Record<string, string>;
+  dayEvents: Record<string, string[]>;
+  steps: Record<string, number>;
+  plan: PlanSettings;
+  planHistory: PlanHistoryEntry[];
+  targetWeightHistory: TargetWeightHistoryEntry[];
+  adviceViews: AdviceView[];
+  adviceFavorites: string[];
+  fasting: FastingState;
+  shoppingList: ShoppingItem[];
+  plannedMeals: PlannedMeal[];
+  customTimelines: CustomTimeline[];
+  healthEntries: HealthEntry[];
+  enabledTrackers: string[];
+  coachMessages: CoachMessage[];
+  aiUsage: Record<string, number>;
+  dashboardCards: DashboardCardPref[];
+  inviteDismissed: boolean;
+  progressPhotos: ProgressPhoto[];
+  settings: AppSettings;
+  lastBackupAt: string | null;
 }

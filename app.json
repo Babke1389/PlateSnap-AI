@@ -13,12 +13,15 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "Platesnap AI uses your camera to scan a photo of your food and estimate its calories.",
-        "NSPhotoLibraryUsageDescription": "Platesnap AI needs access to your photos so you can pick a picture of your meal to scan."
+        "NSPhotoLibraryUsageDescription": "Platesnap AI needs access to your photos so you can pick a picture of your meal to scan.",
+        "NSMicrophoneUsageDescription": "Platesnap AI uses your microphone so you can log meals by voice."
       }
     },
     "android": {
       "package": "com.platesnapai.app",
-      "permissions": ["android.permission.health.READ_HEART_RATE"],
+      "permissions": [
+        "android.permission.health.READ_HEART_RATE"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#113552",
         "foregroundImage": "./assets/android-icon-foreground.png"
@@ -57,7 +60,15 @@
         }
       ],
       "react-native-health-connect",
-      "./plugins/withHealthConnectQueries.js"
+      "./plugins/withHealthConnectQueries.js",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Platesnap AI uses your microphone so you can log meals by voice.",
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
     ]
   }
 }

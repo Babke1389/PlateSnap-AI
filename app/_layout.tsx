@@ -6,8 +6,11 @@ import { I18nextProvider } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import i18n from '../src/i18n';
+import { AuthProvider } from '../src/lib/auth';
+import { SelectedDateProvider } from '../src/lib/selectedDate';
 import { StoreProvider, useStore } from '../src/lib/store';
 import { colors } from '../src/theme';
+import { DrawerProvider } from '../src/ui/Drawer';
 
 function Gate() {
   const { isLoading } = useStore();
@@ -15,22 +18,20 @@ function Gate() {
   if (isLoading) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator color={colors.lime} size="large" />
+        <ActivityIndicator color={colors.accent} size="large" />
       </View>
     );
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="add-meal" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="log-weight" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="goals" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="add-workout" options={{ presentation: 'modal' }} />
-    </Stack>
+    <DrawerProvider>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" />
+        <Stack.Screen name="paywall" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="scan" options={{ animation: 'slide_from_bottom' }} />
+      </Stack>
+    </DrawerProvider>
   );
 }
 
@@ -52,7 +53,7 @@ export default function RootLayout() {
   if (!i18nReady) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator color={colors.lime} size="large" />
+        <ActivityIndicator color={colors.accent} size="large" />
       </View>
     );
   }
@@ -63,7 +64,11 @@ export default function RootLayout() {
         <SafeAreaProvider>
           <StatusBar style="light" />
           <StoreProvider>
-            <Gate />
+            <AuthProvider>
+              <SelectedDateProvider>
+                <Gate />
+              </SelectedDateProvider>
+            </AuthProvider>
           </StoreProvider>
         </SafeAreaProvider>
       </I18nextProvider>
