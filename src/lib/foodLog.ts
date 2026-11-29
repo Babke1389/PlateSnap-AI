@@ -1,7 +1,8 @@
 import { dbFood, scaleFood } from '../data/foods';
 import { recipeById, recipeNutrition } from '../data/recipes';
 import type { LabelData } from './recognize';
-import { AppState, FoodItem, FoodServing, Meal, MealSource, MealType } from './types';
+import { foodName } from '../food/names';
+import { AppState, FoodItem, FoodServing, Meal, MealSource, MealType, SavedMealItem } from './types';
 
 // Foods that came from outside the bundled catalog (Open Food Facts search,
 // AI recognition) are parked here so the detail screen can open them by id.
@@ -150,3 +151,21 @@ export function takePendingLabel(): LabelData | null {
   pendingLabel = null;
   return l;
 }
+
+// A catalog food as an ingredient line of a saved meal or user recipe.
+export function itemFromFood(f: FoodItem, amount: number): SavedMealItem {
+  const n = scaleFood(f, f.serving, amount);
+  return {
+    foodId: f.id,
+    name: foodName(f),
+    brand: f.brand,
+    servings: amount,
+    servingLabel: f.serving.label,
+    calories: n.calories,
+    proteinG: n.proteinG,
+    carbsG: n.carbsG,
+    fatG: n.fatG,
+    micros: n.micros,
+  };
+}
+

@@ -253,3 +253,34 @@ Return ONLY JSON: {"items": [{"activityId": string | null, "name": string, "minu
   if (!items.length) throw new Error(i18n.t('ai.noExercise', "We couldn't recognize any exercise. Try something like \"40 min brisk walk\"."));
   return items;
 }
+
+// ---- Recipe import -------------------------------------------------------------
+
+export interface ImportedRecipe {
+  name: string;
+  servings: number;
+  emoji?: string;
+  ingredients: RecognizedItem[];
+  steps: string[];
+}
+
+export async function importRecipe(pageText: string): Promise<ImportedRecipe> {
+  const prompt = `Extract the recipe from this web page text and estimate nutrition for each ingredient (for the whole recipe amount).
+Return ONLY JSON: {"isRecipe": boolean, "name": string, "servings": number, "emoji": string, "ingredients": [{"name": string, "portion": string, "grams": number, "calories": number, "proteinG": number, "carbsG": number, "fatG": number, "micros": {}}], "steps": string[]}
+- Keep the recipe's own ingredient amounts in "portion". Write name, portions and steps in ${appLanguageName()}.
+- "micros" may include: ${MICRO_GUIDE}; leave out keys you can't estimate.
+- If the page has no recipe, return {"isRecipe": false}.
+
+Page text:
+${pageText.slice(0, 14000)}`;
+  const raw = hasGroq() ? await groqJSON<any>(prompt, 'Return the JSON now.') : await geminiJSON<any>(prompt);
+  if (!raw || raw.isRecipe === false) throw new Error(i18n.t('ai.noRecipe', "We couldn't find a recipe on that page."));
+  const items = cleanItems({ foodDetected: true, items: raw.ingredients }).items;
+  return {
+    name: String(raw.name ?? '').trim() || i18n.t('recipeEdit.imported', 'Imported recipe'),
+    servings: Math.max(1, Math.round(Number(raw.servings) || 1)),
+    emoji: typeof raw.emoji === 'string' ? raw.emoji.slice(0, 4) : undefined,
+    ingredients: items,
+    steps: (Array.isArray(raw.steps) ? raw.steps : []).map((s: unknown) => String(s)).filter(Boolean),
+  };
+}
