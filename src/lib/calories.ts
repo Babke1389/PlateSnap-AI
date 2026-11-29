@@ -1,4 +1,4 @@
-import { ActivityLevel, GoalDirection, Profile, Sex, Targets } from './types';
+import { ActivityLevel, GoalDirection, MealType, Profile, Sex, Targets } from './types';
 
 const ACTIVITY_MULTIPLIER: Record<ActivityLevel, number> = {
   sedentary: 1.2,
@@ -67,6 +67,16 @@ export function calcTargets(profile: Profile): Targets {
     carbsG,
     fatG,
   };
+}
+
+/** Best-guess meal type from the time of day, used as the default selection
+ * when logging a meal — the user can always override it. */
+export function inferMealType(date: Date = new Date()): MealType {
+  const hour = date.getHours();
+  if (hour < 10) return 'breakfast';
+  if (hour < 15) return 'lunch';
+  if (hour < 21) return 'dinner';
+  return 'snack';
 }
 
 export function kgToLb(kg: number): number {

@@ -7,6 +7,7 @@ import { BodyMeasurementsCard } from '../../src/components/BodyMeasurementsCard'
 import { Card } from '../../src/components/Card';
 import { HeartRateCard } from '../../src/components/HeartRateCard';
 import { MacroBar } from '../../src/components/MacroBar';
+import { MealTypeBadge } from '../../src/components/MealTypeBadge';
 import { ReminderCard } from '../../src/components/ReminderCard';
 import { Ring } from '../../src/components/Ring';
 import { WeekStrip } from '../../src/components/WeekStrip';
@@ -165,6 +166,7 @@ export default function Home() {
                 <Text style={styles.mealDesc} numberOfLines={1}>
                   {meal.description}
                 </Text>
+                {meal.mealType ? <MealTypeBadge type={meal.mealType} /> : null}
                 <Text style={styles.mealMeta}>
                   P {meal.proteinG}g · C {meal.carbsG}g · F {meal.fatG}g
                 </Text>

@@ -27,12 +27,20 @@ import {
   NoFoodDetectedError,
 } from '../src/lib/ai';
 import { BarcodeProduct, lookupBarcode, ProductNotFoundError } from '../src/lib/barcode';
-import { formatDayLabel, todayISO } from '../src/lib/calories';
+import { formatDayLabel, inferMealType, todayISO } from '../src/lib/calories';
 import { FREE_DAILY_PHOTO_SCANS } from '../src/lib/constants';
 import { getErrorMessage } from '../src/lib/errors';
 import { useStore } from '../src/lib/store';
+import { MealType } from '../src/lib/types';
 import { MealAnalysis } from '../src/lib/types-ai';
 import { colors, font, radius, spacing } from '../src/theme';
+
+const MEAL_TYPE_OPTIONS: { label: string; value: MealType }[] = [
+  { label: 'Breakfast', value: 'breakfast' },
+  { label: 'Lunch', value: 'lunch' },
+  { label: 'Dinner', value: 'dinner' },
+  { label: 'Snack', value: 'snack' },
+];
 
 const textAiConfigured = isTextAiConfigured();
 const photoAiConfigured = isPhotoAiConfigured();
@@ -46,6 +54,7 @@ export default function AddMeal() {
   const { isPro, addMeal, favorites, photoScansToday, recordPhotoScan, addFavorite, logFavorite } =
     useStore();
   const [mode, setMode] = useState<Mode>('text');
+  const [mealType, setMealType] = useState<MealType>(() => inferMealType());
 
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
@@ -134,6 +143,7 @@ export default function AddMeal() {
       fatG: barcodeScaled.fatG,
       items: [barcodeProduct.name],
       dateISO: targetDate,
+      mealType,
     });
     if (isPro && saveAsFavorite) {
       addFavorite({
@@ -211,6 +221,7 @@ export default function AddMeal() {
       fatG: result.fatG,
       items: result.items,
       dateISO: targetDate,
+      mealType,
     });
     if (isPro && saveAsFavorite) {
       addFavorite({
@@ -235,7 +246,7 @@ export default function AddMeal() {
       carbsG: Math.round(Number(manualCarbs)) || 0,
       fatG: Math.round(Number(manualFat)) || 0,
     };
-    addMeal({ source: 'manual', ...favorite, dateISO: targetDate });
+    addMeal({ source: 'manual', ...favorite, dateISO: targetDate, mealType });
     if (isPro && saveAsFavorite) {
       addFavorite(favorite);
     }
@@ -245,7 +256,7 @@ export default function AddMeal() {
   const onLogFavorite = (favId: string) => {
     const fav = favorites.find((f) => f.id === favId);
     if (!fav) return;
-    logFavorite(fav, targetDate);
+    logFavorite(fav, targetDate, mealType);
     router.back();
   };
 
@@ -278,6 +289,11 @@ export default function AddMeal() {
               reset();
             }}
           />
+
+          <View style={{ marginTop: spacing.md }}>
+            <Text style={styles.label}>When</Text>
+            <Segmented options={MEAL_TYPE_OPTIONS} value={mealType} onChange={setMealType} accent={colors.blue} />
+          </View>
 
           <View style={{ marginTop: spacing.lg }}>
             {mode === 'text' ? (
@@ -600,6 +616,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   scroll: { padding: spacing.lg },
+  label: {
+    color: colors.textSecondary,
+    fontSize: font.size.sm,
+    fontWeight: '600',
+    marginBottom: spacing.sm,
+  },
   hint: {
     color: colors.textFaint,
     fontSize: font.size.xs,

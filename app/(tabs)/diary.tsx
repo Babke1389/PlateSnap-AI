@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card } from '../../src/components/Card';
+import { MealTypeBadge } from '../../src/components/MealTypeBadge';
 import { addDaysISO, formatDayLabel, todayISO } from '../../src/lib/calories';
 import { useStore } from '../../src/lib/store';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -73,6 +74,7 @@ export default function Diary() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.mealDesc}>{meal.description}</Text>
+                {meal.mealType ? <MealTypeBadge type={meal.mealType} /> : null}
                 <Text style={styles.mealMeta}>
                   P {meal.proteinG}g · C {meal.carbsG}g · F {meal.fatG}g
                 </Text>

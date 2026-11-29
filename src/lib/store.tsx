@@ -9,6 +9,7 @@ import {
   CustomGoals,
   FavoriteMeal,
   Meal,
+  MealType,
   MicronutrientValues,
   Profile,
   ProgressPhoto,
@@ -63,7 +64,7 @@ interface Store extends AppState {
   recordPhotoScan: () => void;
   addFavorite: (favorite: Omit<FavoriteMeal, 'id'>) => void;
   removeFavorite: (id: string) => void;
-  logFavorite: (favorite: FavoriteMeal, dateISO?: string) => void;
+  logFavorite: (favorite: FavoriteMeal, dateISO?: string, mealType?: MealType) => void;
   setProgressPhoto: (which: 'before' | 'after', uri: string) => void;
   clearProgressPhoto: (which: 'before' | 'after') => void;
   addWorkout: (type: WorkoutType, durationMin: number, dateISO?: string) => void;
@@ -224,7 +225,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const removeFavorite = (id: string) =>
     setState((s) => ({ ...s, favorites: s.favorites.filter((f) => f.id !== id) }));
 
-  const logFavorite: Store['logFavorite'] = (favorite, dateISO) => {
+  const logFavorite: Store['logFavorite'] = (favorite, dateISO, mealType) => {
     addMeal({
       source: 'manual',
       description: favorite.description,
@@ -233,6 +234,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       carbsG: favorite.carbsG,
       fatG: favorite.fatG,
       dateISO,
+      mealType,
     });
   };
 
