@@ -7,31 +7,49 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import i18n from '../src/i18n';
 import { AuthProvider } from '../src/lib/auth';
+import { useAutoBackup } from '../src/lib/backup';
 import { SelectedDateProvider } from '../src/lib/selectedDate';
 import { StoreProvider, useStore } from '../src/lib/store';
 import { colors } from '../src/theme';
 import { DrawerProvider } from '../src/ui/Drawer';
+import { TextScaleContext } from '../src/ui/Txt';
 
 function Gate() {
-  const { isLoading } = useStore();
+  const { isLoading, settings } = useStore();
+  useAutoBackup();
 
   if (isLoading) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.bg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <ActivityIndicator color={colors.accent} size="large" />
       </View>
     );
   }
 
   return (
-    <DrawerProvider>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="onboarding" />
-        <Stack.Screen name="paywall" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="scan" options={{ animation: 'slide_from_bottom' }} />
-      </Stack>
-    </DrawerProvider>
+    <TextScaleContext.Provider value={settings.textScale === 'large' ? 1.12 : 1}>
+      <DrawerProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.bg },
+            animation: 'slide_from_right',
+          }}
+        >
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="paywall" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="scan" options={{ animation: 'slide_from_bottom' }} />
+        </Stack>
+      </DrawerProvider>
+    </TextScaleContext.Provider>
   );
 }
 
@@ -52,7 +70,14 @@ export default function RootLayout() {
 
   if (!i18nReady) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.bg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <ActivityIndicator color={colors.accent} size="large" />
       </View>
     );

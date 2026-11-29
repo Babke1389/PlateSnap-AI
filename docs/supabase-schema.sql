@@ -184,6 +184,22 @@ create table if not exists public.backups (
 alter table public.backups enable row level security;
 create policy "backups: own" on public.backups for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- --------------------------------------------------------- account deletion
+-- Lets a signed-in user permanently delete their own account. Profiles,
+-- posts, comments, likes, chats and backups go with it (on delete cascade).
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+
 -- ------------------------------------------------------------------- views
 create or replace view public.post_feed with (security_invoker = true) as
 select p.*, pr.display_name, pr.avatar_emoji,

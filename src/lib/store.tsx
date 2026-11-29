@@ -133,6 +133,13 @@ export function uid(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
+// Plain AppState (no actions) — what gets saved, backed up and restored.
+export function snapshotState(s: AppState): AppState {
+  const out: Record<string, unknown> = {};
+  for (const k of Object.keys(EMPTY_STATE)) out[k] = (s as unknown as Record<string, unknown>)[k];
+  return out as unknown as AppState;
+}
+
 // Persisted state is merged one level deep so installs saved by an older
 // version pick up defaults for every field added since.
 export function hydrate(loaded: Partial<AppState> | null): AppState {

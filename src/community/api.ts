@@ -290,3 +290,16 @@ export async function downloadBackup(): Promise<{ data: unknown; updated_at: str
   if (res.error) throw new Error(res.error.message);
   return res.data as { data: unknown; updated_at: string } | null;
 }
+
+export async function deleteCloudBackup(): Promise<void> {
+  const me = await uid();
+  check(await db().from('backups').delete().eq('user_id', me));
+}
+
+// Permanently deletes the signed-in account and everything it owns.
+export async function deleteMyAccount(): Promise<void> {
+  await uid();
+  const { error } = await db().rpc('delete_my_account');
+  if (error) throw new Error(error.message);
+  await db().auth.signOut();
+}

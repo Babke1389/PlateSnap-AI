@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import {
+  aggregateRecord,
   getGrantedPermissions,
   getSdkStatus,
   initialize,
@@ -82,4 +83,67 @@ export async function getLatestHeartRate(): Promise<HeartRateReading | null> {
 export function openHealthConnectSettings(): void {
   if (!isHeartRateTrackingSupported()) return;
   hcOpenSettings();
+}
+
+export async function hasStepsPermission(): Promise<boolean> {
+  if (!isHeartRateTrackingSupported()) return false;
+  try {
+    const granted = await getGrantedPermissions();
+    return granted.some((p) => p.recordType === 'Steps');
+  } catch {
+    return false;
+  }
+}
+
+/** Asks Health Connect for read access to heart rate and steps in one dialog. */
+export async function connectHealthData(): Promise<{ heartRate: boolean; steps: boolean }> {
+  if (!isHeartRateTrackingSupported()) {
+    throw new Error('Health Connect needs an Android phone.');
+  }
+  const available = await isHealthConnectAvailable();
+  if (!available) {
+    throw new Error(
+      "Health Connect isn't available. Install or update the Health Connect app from the Play Store, then try again."
+    );
+  }
+  await initialize();
+  const granted = await requestPermission([
+    { accessType: 'read', recordType: 'HeartRate' },
+    { accessType: 'read', recordType: 'RestingHeartRate' },
+    { accessType: 'read', recordType: 'Steps' },
+  ]);
+  return {
+    heartRate: granted.some((p) => p.recordType === 'HeartRate'),
+    steps: granted.some((p) => p.recordType === 'Steps'),
+  };
+}
+
+/** Total steps Health Connect has for a local calendar day (yyyy-mm-dd). */
+export async function getStepsForDay(dateISO: string): Promise<number | null> {
+  if (!isHeartRateTrackingSupported()) return null;
+  const [y, m, d] = dateISO.split('-').map(Number);
+  const start = new Date(y, m - 1, d, 0, 0, 0);
+  const end = new Date(y, m - 1, d + 1, 0, 0, 0);
+  const now = new Date();
+  const res = await aggregateRecord({
+    recordType: 'Steps',
+    timeRangeFilter: {
+      operator: 'between',
+      startTime: start.toISOString(),
+      endTime: (end > now ? now : end).toISOString(),
+    },
+  });
+  return Math.round(res.COUNT_TOTAL ?? 0);
+}
+
+/** Average resting-ish heart rate over the last 7 days (lowest daily minimums). */
+export async function getRestingHeartRate(): Promise<number | null> {
+  if (!isHeartRateTrackingSupported()) return null;
+  const end = new Date();
+  const start = new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const { records } = await readRecords('RestingHeartRate', {
+    timeRangeFilter: { operator: 'between', startTime: start.toISOString(), endTime: end.toISOString() },
+  }).catch(() => ({ records: [] as { beatsPerMinute: number }[] }));
+  if (!records.length) return null;
+  return Math.round(records.reduce((a, r) => a + r.beatsPerMinute, 0) / records.length);
 }

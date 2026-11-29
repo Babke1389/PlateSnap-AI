@@ -1,37 +1,25 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { PurchasesPackage } from 'react-native-purchases';
-import { Button } from '../src/components/Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getErrorMessage } from '../src/lib/errors';
-import {
-  getCurrentOffering,
-  isPurchasesConfigured,
-  isUserCancelledError,
-  purchasePackage,
-} from '../src/lib/purchases';
-import { useStore } from '../src/lib/store';
-import { colors, font, radius, spacing } from '../src/theme';
-
-const FEATURE_KEYS = ['scans', 'favorites', 'export', 'beforeAfter', 'trends', 'measurements'] as const;
-const FEATURE_ICON: Record<(typeof FEATURE_KEYS)[number], string> = {
-  scans: 'camera',
-  favorites: 'star',
-  export: 'share-outline',
-  beforeAfter: 'images',
-  trends: 'stats-chart',
-  measurements: 'body',
-};
+import { getCurrentOffering, isPurchasesConfigured, isUserCancelledError, purchasePackage, restorePurchases } from '../src/lib/purchases';
+import { FREE_DAILY_AI_TRIES, FREE_DAILY_COACH_QUESTIONS, useStore } from '../src/lib/store';
+import { colors } from '../src/theme';
+import { Gradient } from '../src/ui/Gradient';
+import { PREMIUM_GRADIENT } from '../src/ui/GoPremium';
+import { Icon, IconBtn, IconName, Link, Touch } from '../src/ui/Touch';
+import { Txt } from '../src/ui/Txt';
 
 const purchasesConfigured = isPurchasesConfigured();
 
 export default function Paywall() {
   const router = useRouter();
   const { t } = useTranslation();
-  const { setPro } = useStore();
+  const insets = useSafeAreaInsets();
+  const { setPro, isPro } = useStore();
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loadingOffer, setLoadingOffer] = useState(purchasesConfigured);
   const [purchasing, setPurchasing] = useState(false);
@@ -53,126 +41,144 @@ export default function Paywall() {
     if (!pkg) return;
     setPurchasing(true);
     try {
-      await purchasePackage(pkg);
+      const st = await purchasePackage(pkg);
+      setPro(st.isPro);
       router.back();
     } catch (err) {
-      if (!isUserCancelledError(err)) {
-        Alert.alert(t('paywall.purchaseFailedTitle'), getErrorMessage(err));
-      }
+      if (!isUserCancelledError(err)) Alert.alert(t('paywall.purchaseFailedTitle', 'Purchase failed'), getErrorMessage(err));
     } finally {
       setPurchasing(false);
     }
   };
 
-  const priceLabel = pkg?.product.priceString ?? '$6.99/mo';
+  const onRestore = async () => {
+    if (!purchasesConfigured) {
+      Alert.alert(t('settings.restoreUnavailable', 'Purchases are not available in this build.'));
+      return;
+    }
+    setPurchasing(true);
+    try {
+      const st = await restorePurchases();
+      setPro(st.isPro);
+      if (st.isPro) router.back();
+      else Alert.alert(t('settings.nothingRestore', 'No previous purchase was found for this Google account.'));
+    } catch (e) {
+      Alert.alert(getErrorMessage(e));
+    } finally {
+      setPurchasing(false);
+    }
+  };
+
+  const benefits: { icon: IconName; title: string; text: string }[] = [
+    {
+      icon: 'camera-iris',
+      title: t('paywall.b.scan', 'Unlimited Meal Scan'),
+      text: t('paywall.b.scanText', 'Photo, nutrition label and restaurant menu scans without a daily limit (free: {{n}} AI tries a day).', { n: FREE_DAILY_AI_TRIES }),
+    },
+    {
+      icon: 'microphone-outline',
+      title: t('paywall.b.describe', 'Unlimited Describe & voice logging'),
+      text: t('paywall.b.describeText', 'Say or type what you ate and let AI log it for you, as often as you like.'),
+    },
+    {
+      icon: 'creation',
+      title: t('paywall.b.coach', 'Unlimited AI Coach'),
+      text: t('paywall.b.coachText', 'Ask as many questions as you want about your food, plan and progress (free: {{n}} a day).', { n: FREE_DAILY_COACH_QUESTIONS }),
+    },
+    {
+      icon: 'heart-outline',
+      title: t('paywall.b.support', 'Support PlateSnap AI'),
+      text: t('paywall.b.supportText', 'Help us keep improving the app, the food database and the AI.'),
+    },
+  ];
+
+  const price = pkg?.product.priceString;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <Pressable style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close" size={22} color={colors.textPrimary} />
-        </Pressable>
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 30 }}>
+        <Gradient colors={PREMIUM_GRADIENT} style={[styles.hero, { paddingTop: insets.top + 8 }]}>
+          <IconBtn name="close" size={28} color="#FFFFFF" onPress={() => router.back()} style={{ alignSelf: 'flex-end', marginRight: 6 }} />
+          <Txt size={64} align="center">
+            🏆
+          </Txt>
+          <Txt size={30} weight="bold" color="#FFFFFF" align="center" style={{ marginTop: 8 }}>
+            {t('paywall.title', 'PlateSnap AI Premium')}
+          </Txt>
+          <Txt size={17} color="#FFFFFF" align="center" lh={23} style={{ marginTop: 8, paddingHorizontal: 28, opacity: 0.95 }}>
+            {t('paywall.subtitle2', 'Log faster with AI and get coaching whenever you need it.')}
+          </Txt>
+        </Gradient>
 
-        <View style={styles.badge}>
-          <Ionicons name="sparkles" size={32} color={colors.lime} />
-        </View>
-        <Text style={styles.title}>Platesnap AI Pro</Text>
-        <Text style={styles.subtitle}>{t('paywall.subtitle')}</Text>
+        {isPro ? (
+          <View style={styles.already}>
+            <Icon name="check-decagram" size={26} color={colors.green} />
+            <Txt size={17} style={{ marginLeft: 10, flex: 1 }}>
+              {t('paywall.already', 'You already have Premium. Thank you!')}
+            </Txt>
+          </View>
+        ) : null}
 
-        <View style={styles.features}>
-          {FEATURE_KEYS.map((key) => (
-            <View key={key} style={styles.featureRow}>
-              <View style={styles.featureIcon}>
-                <Ionicons name={FEATURE_ICON[key] as any} size={18} color={colors.lime} />
+        <View style={{ paddingHorizontal: 20, marginTop: 10 }}>
+          {benefits.map((b) => (
+            <View key={b.title} style={styles.benefit}>
+              <View style={styles.benefitIcon}>
+                <Icon name={b.icon} size={24} color="#F78235" />
               </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.featureLabel}>{t(`paywall.features.${key}.label`)}</Text>
-                <Text style={styles.featureDesc}>{t(`paywall.features.${key}.desc`)}</Text>
+              <View style={{ flex: 1, marginLeft: 14 }}>
+                <Txt size={17} weight="medium">
+                  {b.title}
+                </Txt>
+                <Txt size={14} color={colors.textSecondary} lh={20} style={{ marginTop: 2 }}>
+                  {b.text}
+                </Txt>
               </View>
             </View>
           ))}
         </View>
 
-        <View style={styles.priceCard}>
-          <Text style={styles.priceLabel}>{pkg?.packageType ?? t('paywall.monthly')}</Text>
-          <Text style={styles.price}>{priceLabel}</Text>
-        </View>
-
-        <Button
-          label={purchasing ? t('paywall.processing') : t('common.continue')}
-          onPress={onSubscribe}
-          loading={purchasing}
-          disabled={purchasesConfigured && (loadingOffer || !pkg)}
-          style={{ marginTop: spacing.lg }}
-        />
-        <Button label={t('paywall.notNow')} variant="ghost" onPress={() => router.back()} />
-
-        {!purchasesConfigured ? (
-          <Text style={styles.disclaimer}>{t('paywall.disclaimer')}</Text>
+        {!isPro ? (
+          <View style={{ paddingHorizontal: 20, marginTop: 18 }}>
+            {price ? (
+              <View style={styles.priceCard}>
+                <Txt size={16} color={colors.textSecondary}>
+                  {pkg?.packageType === 'ANNUAL' ? t('paywall.yearly', 'Yearly') : t('paywall.monthly', 'Monthly')}
+                </Txt>
+                <Txt size={22} weight="semibold" color="#F78235">
+                  {price}
+                </Txt>
+              </View>
+            ) : null}
+            <Touch onPress={onSubscribe} disabled={purchasing || (purchasesConfigured && (loadingOffer || !pkg))} style={{ marginTop: 16, opacity: purchasing || (purchasesConfigured && (loadingOffer || !pkg)) ? 0.6 : 1 }}>
+              <Gradient colors={PREMIUM_GRADIENT} direction="horizontal" style={styles.cta}>
+                <Txt size={19} weight="semibold" color="#FFFFFF">
+                  {purchasing ? t('paywall.processing', 'Processing...') : t('premium.go', 'Go Premium')}
+                </Txt>
+              </Gradient>
+            </Touch>
+            <Link label={t('settings.restore', 'Restore Purchases')} size={16} weight="regular" style={{ alignSelf: 'center', marginTop: 18 }} onPress={onRestore} />
+            <Link label={t('paywall.notNow', 'Not now')} size={16} weight="regular" color={colors.textMuted} style={{ alignSelf: 'center', marginTop: 14 }} onPress={() => router.back()} />
+            {purchasesConfigured ? (
+              <Txt size={12} color={colors.textFaint} align="center" lh={17} style={{ marginTop: 18 }}>
+                {t('paywall.terms', 'The subscription renews automatically until you cancel it in Google Play. Cancel at least 24 hours before the end of the period to avoid the next charge.')}
+              </Txt>
+            ) : (
+              <Txt size={12} color={colors.textFaint} align="center" lh={17} style={{ marginTop: 18 }}>
+                {t('paywall.testBuild', "Test build: payments aren't connected yet, so this button unlocks Premium on this phone for free.")}
+              </Txt>
+            )}
+          </View>
         ) : null}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, alignItems: 'center' },
-  closeBtn: {
-    alignSelf: 'flex-end',
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badge: {
-    width: 72,
-    height: 72,
-    borderRadius: 20,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: spacing.md,
-  },
-  title: { color: colors.textPrimary, fontSize: font.size.xxl, fontWeight: '800', marginTop: spacing.md },
-  subtitle: { color: colors.textSecondary, fontSize: font.size.md, marginTop: spacing.xs },
-  features: { width: '100%', marginTop: spacing.xl, gap: spacing.md },
-  featureRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  featureIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.sm,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  featureLabel: { color: colors.textPrimary, fontWeight: '700', fontSize: font.size.sm },
-  featureDesc: { color: colors.textFaint, fontSize: font.size.xs, marginTop: 2 },
-  priceCard: {
-    width: '100%',
-    marginTop: spacing.xl,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.lime,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  priceLabel: { color: colors.textSecondary, fontWeight: '600' },
-  price: { color: colors.lime, fontWeight: '800', fontSize: font.size.lg },
-  disclaimer: {
-    color: colors.textFaint,
-    fontSize: font.size.xs,
-    textAlign: 'center',
-    marginTop: spacing.lg,
-    lineHeight: 16,
-  },
+  hero: { paddingBottom: 30, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
+  already: { flexDirection: 'row', alignItems: 'center', margin: 20, padding: 14, borderRadius: 12, backgroundColor: colors.surface },
+  benefit: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 12 },
+  benefitIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(247,130,53,0.15)', alignItems: 'center', justifyContent: 'center' },
+  priceCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, borderRadius: 14, borderWidth: 2, borderColor: '#F78235', backgroundColor: colors.surface },
+  cta: { height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
 });

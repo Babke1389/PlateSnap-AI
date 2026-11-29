@@ -394,6 +394,8 @@ export interface AppSettings {
   fastingNotifications: boolean;
   dailyLogReminder: boolean;
   weighInReminder: boolean;
+  dailyLogReminderId?: string | null;
+  weighInReminderId?: string | null;
 }
 
 export interface AppState {

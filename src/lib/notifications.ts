@@ -104,3 +104,25 @@ export async function scheduleOnce(title: string, body: string, at: Date): Promi
     return null;
   }
 }
+
+/** Weekly repeating reminder. weekday: 1 = Sunday … 7 = Saturday (expo-notifications convention). */
+export async function scheduleWeeklyReminder(label: string, weekday: number, hour: number, minute: number): Promise<string | null> {
+  if (!notificationsSupported) return null;
+  try {
+    const granted = await requestNotificationPermission();
+    if (!granted) return null;
+    const Notifications = getNotifications();
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('reminders', {
+        name: 'Reminders',
+        importance: Notifications.AndroidImportance.DEFAULT,
+      });
+    }
+    return await Notifications.scheduleNotificationAsync({
+      content: { title: 'Platesnap AI', body: label },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday, hour, minute, channelId: 'reminders' },
+    });
+  } catch {
+    return null;
+  }
+}
