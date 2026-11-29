@@ -173,7 +173,7 @@ export function PlanOverview({ goTab }: { goTab: (t: PlanTab) => void }) {
                 {t('plan.premiumTitle', 'Go Premium, Get Results')}
               </Txt>
               <Txt size={15} color={colors.textSecondary} lh={21} style={{ marginTop: 4 }}>
-                {t('plan.premiumText', 'Unlimited AI scans, AI Coach, premium recipes, menus and more.')}
+                {t('plan.premiumText', 'Unlimited Meal Scan, Describe, voice logging and AI Coach questions.')}
               </Txt>
             </View>
           </View>

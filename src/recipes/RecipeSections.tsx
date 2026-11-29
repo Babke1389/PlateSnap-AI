@@ -30,7 +30,7 @@ export function searchRecipes(q: string): Recipe[] {
   const qq = norm(q.trim());
   if (!qq) return [];
   return RECIPES.filter(
-    (r) => norm(i18n.t(`recipes.${r.id}.name`, r.name)).includes(qq) || norm(r.name).includes(qq) || r.ingredients.some((i) => norm(i.label).includes(qq))
+    (r) => norm(i18n.t(`recipes.${r.id}.name`, r.name)).includes(qq) || norm(r.name).includes(qq) || r.ingredients.some((i, idx) => norm(i.label).includes(qq) || norm(i18n.t(`recipes.${r.id}.ing${idx}`, i.label)).includes(qq))
   );
 }
 

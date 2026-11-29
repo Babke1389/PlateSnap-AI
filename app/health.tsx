@@ -165,10 +165,10 @@ export default function HealthScreen() {
           ) : adding.dual ? (
             <View style={{ flexDirection: 'row' }}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Field label={t(`trackers.${adding.id}.l1`, adding.dual.label1)} value={value} onChangeText={setValue} keyboardType="number-pad" autoFocus notchBg={colors.surface} />
+                <Field label={t(`trackerLabels.${adding.id}.l1`, adding.dual.label1)} value={value} onChangeText={setValue} keyboardType="number-pad" autoFocus notchBg={colors.surface} />
               </View>
               <View style={{ flex: 1, marginLeft: 8 }}>
-                <Field label={t(`trackers.${adding.id}.l2`, adding.dual.label2)} value={value2} onChangeText={setValue2} keyboardType="number-pad" notchBg={colors.surface} suffix={adding.unit} />
+                <Field label={t(`trackerLabels.${adding.id}.l2`, adding.dual.label2)} value={value2} onChangeText={setValue2} keyboardType="number-pad" notchBg={colors.surface} suffix={adding.unit} />
               </View>
             </View>
           ) : (

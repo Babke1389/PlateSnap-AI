@@ -54,19 +54,21 @@ export default function RecipeDetail() {
   const food = recipeAsFood(r.id)!;
   const fav = store.isFavoriteFood(food.id);
   const name = t(`recipes.${r.id}.name`, r.name);
+  const ingLabel = (idx: number) => t(`recipes.${r.id}.ing${idx}`, r.ingredients[idx].label);
+  const stepText = (idx: number) => t(`recipes.${r.id}.step${idx}`, r.steps[idx]);
 
   const addToShopping = () => {
-    store.addShoppingItems(r.ingredients.map((i) => i.label));
+    store.addShoppingItems(r.ingredients.map((_, idx) => ingLabel(idx)));
     Alert.alert(t('recipes.addedShopping', 'Added to Shopping List'), t('recipes.addedShoppingBody', '{{n}} ingredients added.', { n: r.ingredients.length }));
   };
 
   const copyCustomize = () => {
-    const ingredients: SavedMealItem[] = r.ingredients.map((i) => {
+    const ingredients: SavedMealItem[] = r.ingredients.map((i, idx) => {
       const f = dbFood(i.food)!;
       const s = scaleFood(f, { label: 'g', grams: i.grams }, 1);
-      return { foodId: f.id, name: i.label, servings: 1, servingLabel: `${i.grams} g`, calories: s.calories, proteinG: s.proteinG, carbsG: s.carbsG, fatG: s.fatG, micros: s.micros };
+      return { foodId: f.id, name: ingLabel(idx), servings: 1, servingLabel: `${i.grams} g`, calories: s.calories, proteinG: s.proteinG, carbsG: s.carbsG, fatG: s.fatG, micros: s.micros };
     });
-    const copy = store.addRecipe({ name: `${name} (${t('recipes.copy', 'my version')})`, servings: r.servings, ingredients, instructions: r.steps.join('\n'), emoji: r.emoji });
+    const copy = store.addRecipe({ name: `${name} (${t('recipes.copy', 'my version')})`, servings: r.servings, ingredients, instructions: r.steps.map((_, idx) => stepText(idx)).join('\n'), emoji: r.emoji });
     router.push(`/recipe-edit?id=${copy.id}`);
   };
 
@@ -85,7 +87,7 @@ export default function RecipeDetail() {
               items={[
                 { label: t('recipes.toShopping', 'Add to Shopping List'), onPress: addToShopping },
                 { label: t('recipes.toPlanner', 'Add to Meal Planner'), onPress: () => router.push(`/planner?recipe=${r.id}`) },
-                { label: t('recipes.share', 'Share Recipe'), onPress: () => Share.share({ message: `${name}\n\n${r.ingredients.map((i) => `• ${i.label}`).join('\n')}\n\n${r.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}` }).catch(() => {}) },
+                { label: t('recipes.share', 'Share Recipe'), onPress: () => Share.share({ message: `${name}\n\n${r.ingredients.map((_, idx) => `• ${ingLabel(idx)}`).join('\n')}\n\n${r.steps.map((_, idx) => `${idx + 1}. ${stepText(idx)}`).join('\n')}` }).catch(() => {}) },
               ]}
             />
           </View>
@@ -117,13 +119,13 @@ export default function RecipeDetail() {
           <Txt size={13} color={colors.textMuted}>
             {t('recipes.meta', '{{s}} servings · {{m}} min', { s: r.servings, m: r.minutes })}
           </Txt>
-          {r.ingredients.map((i) => (
+          {r.ingredients.map((i, idx) => (
             <View key={i.food + i.label} style={styles.ing}>
               <Txt size={26} style={{ width: 44 }}>
                 {dbFood(i.food)?.emoji ?? '🥄'}
               </Txt>
               <Txt size={17} style={{ flex: 1 }}>
-                {i.label}
+                {ingLabel(idx)}
               </Txt>
             </View>
           ))}
@@ -231,7 +233,7 @@ export default function RecipeDetail() {
 
       <Sheet visible={review} onClose={() => setReview(false)} title={t('recipes.review', 'Review Ingredients')}>
         <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ padding: 16 }}>
-          {r.ingredients.map((i) => {
+          {r.ingredients.map((i, idx) => {
             const f = dbFood(i.food);
             const s = f ? scaleFood(f, { label: 'g', grams: i.grams }, 1) : null;
             return (
@@ -240,7 +242,7 @@ export default function RecipeDetail() {
                   {f?.emoji ?? '🥄'}
                 </Txt>
                 <View style={{ flex: 1 }}>
-                  <Txt size={15}>{i.label}</Txt>
+                  <Txt size={15}>{ingLabel(idx)}</Txt>
                   <Txt size={12} color={colors.textMuted}>
                     {i.grams} g{s ? ` · P ${s.proteinG} · C ${s.carbsG} · F ${s.fatG}` : ''}
                   </Txt>

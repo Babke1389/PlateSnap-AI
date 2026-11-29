@@ -78,7 +78,7 @@ export default function PlannerScreen() {
     const items: string[] = [];
     for (const p of store.plannedMeals.filter((x) => x.dateISO >= week[0] && x.dateISO <= week[6])) {
       const r = p.recipeId ? recipeById(p.recipeId) : undefined;
-      if (r) items.push(...r.ingredients.map((i) => i.label));
+      if (r) items.push(...r.ingredients.map((i, idx) => t(`recipes.${r.id}.ing${idx}`, i.label)));
       else items.push(p.name);
     }
     store.addShoppingItems(items);

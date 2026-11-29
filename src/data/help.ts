@@ -142,7 +142,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     body: [
       'Be kind and supportive. Everyone is at a different point in their journey.',
       'Do not share medical advice as fact, promote products, post spam or share other people\'s private information.',
-      'You can report posts or comments that break these rules, and block people you do not want to hear from.',
+      'If someone breaks these rules, do not engage. You can remove people from your friends and leave any group at any time.',
     ],
   },
   {
