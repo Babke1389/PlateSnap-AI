@@ -81,3 +81,26 @@ export async function cancelReminder(notificationId: string): Promise<void> {
     // already gone — nothing to clean up
   }
 }
+
+/** Schedules a one-time local notification. Returns its id, or null when notifications can't run. */
+export async function scheduleOnce(title: string, body: string, at: Date): Promise<string | null> {
+  if (!notificationsSupported) return null;
+  if (at.getTime() <= Date.now() + 5000) return null;
+  try {
+    const granted = await requestNotificationPermission();
+    if (!granted) return null;
+    const Notifications = getNotifications();
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('reminders', {
+        name: 'Reminders',
+        importance: Notifications.AndroidImportance.DEFAULT,
+      });
+    }
+    return await Notifications.scheduleNotificationAsync({
+      content: { title, body },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: 'reminders' },
+    });
+  } catch {
+    return null;
+  }
+}

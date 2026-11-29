@@ -5,6 +5,7 @@ import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { dailyAdvice, Advice } from '../data/advice';
 import { eventById } from '../data/events';
 import { recipeOfTheDay } from '../data/recipes';
+import { adviceTitle } from '../lib/adviceText';
 import { todayISO } from '../lib/calories';
 import { fmtNum, kgToDisplay, shortDate } from '../lib/format';
 import { completeLogStreak, latestWeight, weighInStreakDays } from '../lib/selectors';
@@ -27,7 +28,7 @@ function AdviceTile({ a, onPress }: { a: Advice; onPress: () => void }) {
   return (
     <Touch onPress={onPress} style={[styles.tile, { backgroundColor: a.bg }]}>
       <Txt size={13.5} weight="semibold" color={a.fg} lh={17} numberOfLines={3}>
-        {a.title}
+        {adviceTitle(a)}
       </Txt>
       <Txt size={42} style={styles.tileEmoji}>
         {a.emoji}
@@ -81,7 +82,7 @@ export function AdviceSection({ dateISO }: { dateISO: string }) {
               </Txt>
             </View>
             <Txt size={14} weight="semibold" color="#FFFFFF" lh={17} numberOfLines={3} style={{ marginTop: 6 }}>
-              {recipe.name}
+              {t(`recipes.${recipe.id}.name`, recipe.name)}
             </Txt>
             <Txt size={40} style={styles.tileEmoji}>
               {recipe.emoji}

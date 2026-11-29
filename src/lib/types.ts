@@ -308,6 +308,8 @@ export interface FastingState {
   protocolId: string;
   activeStart: string | null;
   sessions: FastingSession[];
+  // Scheduled "fast complete" notification for the running fast.
+  notificationId?: string | null;
 }
 
 export interface ShoppingItem {
@@ -383,6 +385,7 @@ export interface AppSettings {
   adviceEnabled: boolean;
   aiCoachEnabled: boolean;
   aiCoachTone: 'friendly' | 'direct';
+  coachDisclaimerDismissed?: boolean;
   aiAutoAnalyzeDescribe: boolean;
   glucoseUnit: 'mg/dL' | 'mmol/L';
   diabetesMode: boolean;
