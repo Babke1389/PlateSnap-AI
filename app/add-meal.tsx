@@ -7,15 +7,16 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { ErrorCard } from '../src/components/ErrorCard';
 import { Segmented } from '../src/components/Segmented';
 import { TextField } from '../src/components/TextField';
 import {
@@ -28,6 +29,7 @@ import {
 import { BarcodeProduct, lookupBarcode, ProductNotFoundError } from '../src/lib/barcode';
 import { formatDayLabel, todayISO } from '../src/lib/calories';
 import { FREE_DAILY_PHOTO_SCANS } from '../src/lib/constants';
+import { getErrorMessage } from '../src/lib/errors';
 import { useStore } from '../src/lib/store';
 import { MealAnalysis } from '../src/lib/types-ai';
 import { colors, font, radius, spacing } from '../src/theme';
@@ -93,9 +95,7 @@ export default function AddMeal() {
       setBarcodeError(
         err instanceof ProductNotFoundError
           ? "Couldn't find this product in the database — try Manual entry instead."
-          : err instanceof Error
-          ? err.message
-          : 'Something went wrong looking up this barcode.'
+          : getErrorMessage(err, 'Something went wrong looking up this barcode.')
       );
     } finally {
       setBarcodeLoading(false);
@@ -156,7 +156,7 @@ export default function AddMeal() {
       const analysis = await analyzeMealText(description.trim());
       setResult(analysis);
     } catch (err) {
-      setErrorText(err instanceof Error ? err.message : 'Something went wrong analyzing this.');
+      setErrorText(getErrorMessage(err, 'Something went wrong analyzing this.'));
     } finally {
       setLoading(false);
     }
@@ -191,7 +191,7 @@ export default function AddMeal() {
         setErrorText("Didn't spot any food in this photo — try a clearer shot of your plate.");
         recordPhotoScan();
       } else {
-        setErrorText(err instanceof Error ? err.message : 'Something went wrong analyzing this photo.');
+        setErrorText(getErrorMessage(err, 'Something went wrong analyzing this photo.'));
       }
     } finally {
       setLoading(false);
@@ -409,10 +409,7 @@ export default function AddMeal() {
                   <Button label="Grant camera access" onPress={requestPermission} />
                 </Card>
               ) : barcodeError ? (
-                <Card style={styles.warnCard}>
-                  <Ionicons name="alert-circle" size={18} color={colors.red} />
-                  <Text style={styles.warnText}>{barcodeError}</Text>
-                </Card>
+                <ErrorCard message={barcodeError} />
               ) : barcodeProduct && barcodeScaled ? (
                 <Card style={styles.resultCard}>
                   <Text style={styles.resultTitle}>{barcodeProduct.name}</Text>
@@ -532,12 +529,7 @@ export default function AddMeal() {
             )}
           </View>
 
-          {errorText ? (
-            <Card style={styles.warnCard}>
-              <Ionicons name="alert-circle" size={18} color={colors.red} />
-              <Text style={styles.warnText}>{errorText}</Text>
-            </Card>
-          ) : null}
+          {errorText ? <ErrorCard message={errorText} /> : null}
 
           {result ? (
             <Card style={styles.resultCard}>

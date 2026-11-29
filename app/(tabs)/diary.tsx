@@ -10,11 +10,12 @@ import { colors, font, radius, spacing } from '../../src/theme';
 
 export default function Diary() {
   const router = useRouter();
-  const { mealsForDate, totalsForDate, removeMeal, targets } = useStore();
+  const { mealsForDate, totalsForDate, removeMeal, effectiveTargets } = useStore();
   const [dateISO, setDateISO] = useState(todayISO());
 
   const meals = mealsForDate(dateISO);
   const totals = totalsForDate(dateISO);
+  const goals = effectiveTargets();
   const isToday = dateISO === todayISO();
 
   const confirmDelete = (id: string, desc: string) => {
@@ -42,7 +43,7 @@ export default function Diary() {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <Card style={styles.summaryCard}>
-          <SummaryStat label="Calories" value={totals.calories} color={colors.lime} target={targets?.calorieTarget} />
+          <SummaryStat label="Calories" value={totals.calories} color={colors.lime} target={goals.calories} />
           <SummaryStat label="Protein" value={totals.proteinG} color={colors.protein} unit="g" />
           <SummaryStat label="Carbs" value={totals.carbsG} color={colors.carbs} unit="g" />
           <SummaryStat label="Fat" value={totals.fatG} color={colors.fat} unit="g" />

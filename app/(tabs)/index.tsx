@@ -20,8 +20,17 @@ const WATER_STEP_ML = 250;
 
 export default function Home() {
   const router = useRouter();
-  const { profile, targets, isPro, totalsForDate, mealsForDate, waterForDate, addWater, streakDays } =
-    useStore();
+  const {
+    profile,
+    targets,
+    isPro,
+    totalsForDate,
+    mealsForDate,
+    waterForDate,
+    addWater,
+    streakDays,
+    effectiveTargets,
+  } = useStore();
   const [selectedDate, setSelectedDate] = useState(todayISO());
   const totals = totalsForDate(selectedDate);
   const meals = mealsForDate(selectedDate).slice(0, 4);
@@ -31,8 +40,9 @@ export default function Home() {
 
   if (!profile || !targets) return null;
 
-  const remaining = Math.max(targets.calorieTarget - totals.calories, 0);
-  const progress = totals.calories / targets.calorieTarget;
+  const goals = effectiveTargets();
+  const remaining = Math.max(goals.calories - totals.calories, 0);
+  const progress = totals.calories / goals.calories;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -78,16 +88,16 @@ export default function Home() {
           />
           <View style={styles.ringStatsRow}>
             <Stat label="Eaten" value={totals.calories} />
-            <Stat label="Goal" value={targets.calorieTarget} />
+            <Stat label="Goal" value={goals.calories} />
             <Stat label="Base" value={targets.tdee} />
           </View>
         </Card>
 
         <Card style={{ marginTop: spacing.md }}>
           <Text style={styles.sectionTitle}>Macros</Text>
-          <MacroBar label="Protein" color={colors.protein} valueG={totals.proteinG} targetG={targets.proteinG} />
-          <MacroBar label="Carbs" color={colors.carbs} valueG={totals.carbsG} targetG={targets.carbsG} />
-          <MacroBar label="Fat" color={colors.fat} valueG={totals.fatG} targetG={targets.fatG} />
+          <MacroBar label="Protein" color={colors.protein} valueG={totals.proteinG} targetG={goals.proteinG} />
+          <MacroBar label="Carbs" color={colors.carbs} valueG={totals.carbsG} targetG={goals.carbsG} />
+          <MacroBar label="Fat" color={colors.fat} valueG={totals.fatG} targetG={goals.fatG} />
         </Card>
 
         <Card style={{ marginTop: spacing.md }}>

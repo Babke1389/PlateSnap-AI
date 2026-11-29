@@ -32,6 +32,47 @@ export interface Targets {
   fatG: number;
 }
 
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+// All optional: an absent key means "no data / not overridden" — meaningfully
+// different from 0 — used for AI-returned per-meal micros, RDA defaults, and
+// manual goal overrides alike.
+export interface MicronutrientValues {
+  saturatedFatG?: number;
+  transFatG?: number;
+  polyunsaturatedFatG?: number;
+  monounsaturatedFatG?: number;
+  fiberG?: number;
+  sugarG?: number;
+  cholesterolMg?: number;
+  sodiumMg?: number;
+  potassiumMg?: number;
+  calciumMg?: number;
+  ironMg?: number;
+  magnesiumMg?: number;
+  zincMg?: number;
+  phosphorusMg?: number;
+  vitaminAMcg?: number;
+  vitaminCMg?: number;
+  vitaminDMcg?: number;
+  vitaminEMg?: number;
+  vitaminKMcg?: number;
+  vitaminB1Mg?: number;
+  vitaminB2Mg?: number;
+  vitaminB3Mg?: number;
+  vitaminB6Mg?: number;
+  vitaminB9Mcg?: number;
+  vitaminB12Mcg?: number;
+}
+
+export interface CustomGoals {
+  calories?: number;
+  proteinG?: number;
+  carbsG?: number;
+  fatG?: number;
+  micros?: MicronutrientValues;
+}
+
 export interface Meal {
   id: string;
   dateISO: string; // yyyy-mm-dd
@@ -44,6 +85,8 @@ export interface Meal {
   carbsG: number;
   fatG: number;
   items?: string[];
+  mealType?: MealType;
+  micros?: MicronutrientValues;
 }
 
 export interface WeightEntry {
@@ -74,12 +117,24 @@ export interface ProgressPhoto {
 
 export type WorkoutType = 'cardio' | 'strength';
 
+export interface WorkoutSet {
+  reps: number;
+  weightKg?: number;
+}
+
 export interface Workout {
   id: string;
   dateISO: string;
   createdAt: string;
   type: WorkoutType;
   durationMin: number;
+  // Set when type === 'strength'. exerciseName is a denormalized snapshot of
+  // the exercise's display name at log time, taken independently of
+  // exerciseId, so a later rename/removal in the curated exercise list never
+  // rewrites or breaks how a past workout is displayed.
+  exerciseId?: string;
+  exerciseName?: string;
+  sets?: WorkoutSet[];
 }
 
 export interface Reminder {
@@ -119,4 +174,5 @@ export interface AppState {
   isPro: boolean;
   trialEndsAt: string | null;
   onboardingComplete: boolean;
+  customGoals: CustomGoals | null;
 }

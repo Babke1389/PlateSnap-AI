@@ -5,6 +5,7 @@ import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesPackage } from 'react-native-purchases';
 import { Button } from '../../src/components/Button';
+import { getErrorMessage } from '../../src/lib/errors';
 import {
   getCurrentOffering,
   isPurchasesConfigured,
@@ -62,10 +63,7 @@ export default function Trial() {
       enterApp();
     } catch (err) {
       if (!isUserCancelledError(err)) {
-        Alert.alert(
-          'Could not start trial',
-          err instanceof Error ? err.message : 'Something went wrong. Please try again.'
-        );
+        Alert.alert('Could not start trial', getErrorMessage(err));
       }
     } finally {
       setStarting(false);

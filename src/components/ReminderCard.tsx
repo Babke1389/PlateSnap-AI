@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { getErrorMessage } from '../lib/errors';
 import { useStore } from '../lib/store';
 import {
   cancelReminder,
@@ -53,7 +54,7 @@ export function ReminderCard() {
       setLabel('');
       setShowForm(false);
     } catch (err) {
-      Alert.alert('Could not set reminder', err instanceof Error ? err.message : 'Something went wrong.');
+      Alert.alert('Could not set reminder', getErrorMessage(err, 'Something went wrong.'));
     } finally {
       setSaving(false);
     }

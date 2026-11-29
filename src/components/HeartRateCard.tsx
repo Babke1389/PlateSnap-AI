@@ -9,9 +9,11 @@ import {
   isHeartRateTrackingSupported,
   openHealthConnectSettings,
 } from '../lib/healthConnect';
+import { getErrorMessage } from '../lib/errors';
 import { colors, font, radius, spacing } from '../theme';
 import { Button } from './Button';
 import { Card } from './Card';
+import { ErrorCard } from './ErrorCard';
 
 type Status = 'checking' | 'disconnected' | 'connecting' | 'connected';
 
@@ -33,7 +35,7 @@ export function HeartRateCard() {
       const latest = await getLatestHeartRate();
       setReading(latest);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Could not read heart rate data.');
+      setErrorMsg(getErrorMessage(err, 'Could not read heart rate data.'));
     }
   }, []);
 
@@ -66,7 +68,7 @@ export function HeartRateCard() {
       }
     } catch (err) {
       setStatus('disconnected');
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong connecting.');
+      setErrorMsg(getErrorMessage(err, 'Something went wrong connecting.'));
     }
   };
 
@@ -82,7 +84,7 @@ export function HeartRateCard() {
         <Text style={styles.connectSub}>
           Sync heart rate from Wear OS, Galaxy Watch, Mi Band and more via Health Connect.
         </Text>
-        {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
+        {errorMsg ? <ErrorCard message={errorMsg} /> : null}
         <Button
           label={status === 'connecting' ? 'Connecting...' : 'Connect'}
           onPress={onConnect}
@@ -157,7 +159,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
     lineHeight: 16,
   },
-  errorText: { color: colors.red, fontSize: font.size.xs, marginBottom: spacing.sm },
   readingRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: spacing.md },
   bpm: { color: colors.pink, fontSize: 40, fontWeight: '800', lineHeight: 44 },
   bpmUnit: { color: colors.textSecondary, fontWeight: '600', fontSize: font.size.sm },

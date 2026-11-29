@@ -9,6 +9,7 @@ import { Segmented } from '../../src/components/Segmented';
 import { TextField } from '../../src/components/TextField';
 import { ACTIVITY_LABEL } from '../../src/lib/calories';
 import { exportDataAsCsv } from '../../src/lib/csv';
+import { getErrorMessage } from '../../src/lib/errors';
 import { isPurchasesConfigured, restorePurchases } from '../../src/lib/purchases';
 import { useStore } from '../../src/lib/store';
 import { ActivityLevel } from '../../src/lib/types';
@@ -51,7 +52,7 @@ export default function Settings() {
           : "We couldn't find an active subscription for this account."
       );
     } catch (err) {
-      Alert.alert('Restore failed', err instanceof Error ? err.message : 'Something went wrong.');
+      Alert.alert('Restore failed', getErrorMessage(err, 'Something went wrong.'));
     } finally {
       setRestoring(false);
     }
@@ -81,7 +82,7 @@ export default function Settings() {
     try {
       await exportDataAsCsv(meals, weightLog);
     } catch (err) {
-      Alert.alert('Export failed', err instanceof Error ? err.message : 'Something went wrong.');
+      Alert.alert('Export failed', getErrorMessage(err, 'Something went wrong.'));
     } finally {
       setExporting(false);
     }

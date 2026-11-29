@@ -1,12 +1,15 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { calcTargets, toLocalISODate, todayISO } from './calories';
+import { EffectiveTargets, getEffectiveTargets } from './nutrients';
 import { addProStatusListener, getProStatus, isPurchasesConfigured } from './purchases';
 import { loadState, saveState } from './storage';
 import {
   AppState,
   BodyMeasurement,
+  CustomGoals,
   FavoriteMeal,
   Meal,
+  MicronutrientValues,
   Profile,
   ProgressPhoto,
   Reminder,
@@ -32,6 +35,7 @@ const EMPTY_STATE: AppState = {
   isPro: false,
   trialEndsAt: null,
   onboardingComplete: false,
+  customGoals: null,
 };
 
 const TRIAL_DAYS = 7;
@@ -70,6 +74,10 @@ interface Store extends AppState {
   updateReminder: (id: string, patch: Partial<Reminder>) => void;
   addBodyMeasurement: (entry: Omit<BodyMeasurement, 'id' | 'dateISO'> & { dateISO?: string }) => void;
   removeBodyMeasurement: (id: string) => void;
+  updateCustomGoals: (patch: Partial<Pick<CustomGoals, 'calories' | 'proteinG' | 'carbsG' | 'fatG'>>) => void;
+  updateCustomMicro: (key: keyof MicronutrientValues, value: number | undefined) => void;
+  resetCustomGoals: () => void;
+  effectiveTargets: () => EffectiveTargets;
 }
 
 const StoreContext = createContext<Store | null>(null);
@@ -295,6 +303,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const removeBodyMeasurement = (id: string) =>
     setState((s) => ({ ...s, bodyMeasurements: s.bodyMeasurements.filter((m) => m.id !== id) }));
 
+  const updateCustomGoals: Store['updateCustomGoals'] = (patch) => {
+    setState((s) => ({ ...s, customGoals: { ...(s.customGoals ?? {}), ...patch } }));
+  };
+
+  const updateCustomMicro: Store['updateCustomMicro'] = (key, value) => {
+    setState((s) => {
+      const current = s.customGoals ?? {};
+      const micros: MicronutrientValues = { ...current.micros };
+      if (value == null) {
+        delete micros[key];
+      } else {
+        micros[key] = value;
+      }
+      return { ...s, customGoals: { ...current, micros } };
+    });
+  };
+
+  const resetCustomGoals = () => setState((s) => ({ ...s, customGoals: null }));
+
+  const effectiveTargets: Store['effectiveTargets'] = () =>
+    getEffectiveTargets(state.targets, state.customGoals);
+
   const value = useMemo<Store>(
     () => ({
       ...state,
@@ -327,6 +357,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateReminder,
       addBodyMeasurement,
       removeBodyMeasurement,
+      updateCustomGoals,
+      updateCustomMicro,
+      resetCustomGoals,
+      effectiveTargets,
     }),
     [state, isLoading]
   );

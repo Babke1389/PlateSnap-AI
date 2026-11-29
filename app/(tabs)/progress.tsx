@@ -14,7 +14,7 @@ import { colors, font, spacing } from '../../src/theme';
 
 export default function Progress() {
   const router = useRouter();
-  const { profile, targets, isPro, weightLog, totalsForDate, streakDays } = useStore();
+  const { profile, isPro, weightLog, totalsForDate, streakDays, effectiveTargets } = useStore();
 
   if (!profile) return null;
 
@@ -69,12 +69,12 @@ export default function Progress() {
         </Card>
 
         <View style={{ marginTop: spacing.md }}>
-          {isPro && targets ? (
+          {isPro ? (
             <Card style={{ alignItems: 'center' }}>
               <View style={styles.chartHeader}>
                 <Text style={styles.sectionTitle}>Calorie trend (14 days)</Text>
               </View>
-              <CalorieTrendChart totalsForDate={totalsForDate} goalCalories={targets.calorieTarget} />
+              <CalorieTrendChart totalsForDate={totalsForDate} goalCalories={effectiveTargets().calories} />
             </Card>
           ) : (
             <Card style={styles.lockedCard}>

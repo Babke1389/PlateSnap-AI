@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesPackage } from 'react-native-purchases';
 import { Button } from '../src/components/Button';
+import { getErrorMessage } from '../src/lib/errors';
 import {
   getCurrentOffering,
   isPurchasesConfigured,
@@ -77,10 +78,7 @@ export default function Paywall() {
       router.back();
     } catch (err) {
       if (!isUserCancelledError(err)) {
-        Alert.alert(
-          'Purchase failed',
-          err instanceof Error ? err.message : 'Something went wrong. Please try again.'
-        );
+        Alert.alert('Purchase failed', getErrorMessage(err));
       }
     } finally {
       setPurchasing(false);
