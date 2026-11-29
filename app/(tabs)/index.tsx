@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BodyMeasurementsCard } from '../../src/components/BodyMeasurementsCard';
@@ -12,7 +13,7 @@ import { ReminderCard } from '../../src/components/ReminderCard';
 import { Ring } from '../../src/components/Ring';
 import { WeekStrip } from '../../src/components/WeekStrip';
 import { WorkoutCard } from '../../src/components/WorkoutCard';
-import { formatDayLabel, todayISO } from '../../src/lib/calories';
+import { currentLocaleTag, formatDayLabel, todayISO } from '../../src/lib/calories';
 import { useStore } from '../../src/lib/store';
 import { colors, font, radius, spacing } from '../../src/theme';
 
@@ -21,6 +22,7 @@ const WATER_STEP_ML = 250;
 
 export default function Home() {
   const router = useRouter();
+  const { t } = useTranslation();
   const {
     profile,
     targets,
@@ -52,7 +54,7 @@ export default function Home() {
           <View>
             <Text style={styles.greeting}>{formatDayLabel(selectedDate)}</Text>
             <Text style={styles.date}>
-              {new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {
+              {new Date(selectedDate + 'T00:00:00').toLocaleDateString(currentLocaleTag(), {
                 weekday: 'long',
                 month: 'short',
                 day: 'numeric',
@@ -62,7 +64,7 @@ export default function Home() {
           <View style={styles.headerRight}>
             {!isPro ? (
               <Pressable style={styles.premiumPill} onPress={() => router.push('/paywall')}>
-                <Text style={styles.premiumPillText}>Try Premium</Text>
+                <Text style={styles.premiumPillText}>{t('home.tryPremium')}</Text>
               </Pressable>
             ) : null}
             {streak > 0 ? (
@@ -85,25 +87,25 @@ export default function Home() {
             progress={progress}
             color={progress > 1 ? colors.red : colors.lime}
             label={`${remaining}`}
-            sublabel={progress > 1 ? 'kcal over' : 'kcal left'}
+            sublabel={progress > 1 ? t('home.kcalOver') : t('home.kcalLeft')}
           />
           <View style={styles.ringStatsRow}>
-            <Stat label="Eaten" value={totals.calories} />
-            <Stat label="Goal" value={goals.calories} />
-            <Stat label="Base" value={targets.tdee} />
+            <Stat label={t('home.eaten')} value={totals.calories} />
+            <Stat label={t('common.goal')} value={goals.calories} />
+            <Stat label={t('home.base')} value={targets.tdee} />
           </View>
         </Card>
 
         <Card style={{ marginTop: spacing.md }}>
-          <Text style={styles.sectionTitle}>Macros</Text>
-          <MacroBar label="Protein" color={colors.protein} valueG={totals.proteinG} targetG={goals.proteinG} />
-          <MacroBar label="Carbs" color={colors.carbs} valueG={totals.carbsG} targetG={goals.carbsG} />
-          <MacroBar label="Fat" color={colors.fat} valueG={totals.fatG} targetG={goals.fatG} />
+          <Text style={styles.sectionTitle}>{t('home.macros')}</Text>
+          <MacroBar label={t('common.protein')} color={colors.protein} valueG={totals.proteinG} targetG={goals.proteinG} />
+          <MacroBar label={t('common.carbs')} color={colors.carbs} valueG={totals.carbsG} targetG={goals.carbsG} />
+          <MacroBar label={t('common.fat')} color={colors.fat} valueG={totals.fatG} targetG={goals.fatG} />
         </Card>
 
         <Card style={{ marginTop: spacing.md }}>
           <View style={styles.waterHeader}>
-            <Text style={styles.sectionTitle}>Water</Text>
+            <Text style={styles.sectionTitle}>{t('home.water')}</Text>
             <Text style={styles.waterAmount}>
               {(water / 1000).toFixed(2)}L <Text style={styles.waterGoal}>/ {(WATER_GOAL_ML / 1000).toFixed(1)}L</Text>
             </Text>
@@ -120,7 +122,7 @@ export default function Home() {
             <Pressable style={styles.waterBtn} onPress={() => addWater(-WATER_STEP_ML, selectedDate)}>
               <Ionicons name="remove" size={18} color={colors.textPrimary} />
             </Pressable>
-            <Text style={styles.waterStep}>{WATER_STEP_ML}ml glass</Text>
+            <Text style={styles.waterStep}>{t('home.waterGlass', { ml: WATER_STEP_ML })}</Text>
             <Pressable
               style={[styles.waterBtn, styles.waterBtnAdd]}
               onPress={() => addWater(WATER_STEP_ML, selectedDate)}
@@ -147,16 +149,18 @@ export default function Home() {
         </View>
 
         <View style={styles.mealsHeader}>
-          <Text style={styles.sectionTitle}>{isToday ? "Today's meals" : `${formatDayLabel(selectedDate)}'s meals`}</Text>
+          <Text style={styles.sectionTitle}>
+            {isToday ? t('home.todaysMeals') : t('home.daysMeals', { day: formatDayLabel(selectedDate) })}
+          </Text>
           <Pressable onPress={() => router.push('/(tabs)/diary')}>
-            <Text style={styles.viewAll}>View all</Text>
+            <Text style={styles.viewAll}>{t('common.viewAll')}</Text>
           </Pressable>
         </View>
 
         {meals.length === 0 ? (
           <Card>
             <Text style={styles.emptyText}>
-              {isToday ? 'No meals logged yet. Tap + to add your first meal.' : 'No meals logged this day.'}
+              {isToday ? t('home.noMealsToday') : t('home.noMealsDay')}
             </Text>
           </Card>
         ) : (
@@ -168,7 +172,7 @@ export default function Home() {
                 </Text>
                 {meal.mealType ? <MealTypeBadge type={meal.mealType} /> : null}
                 <Text style={styles.mealMeta}>
-                  P {meal.proteinG}g · C {meal.carbsG}g · F {meal.fatG}g
+                  {t('common.macroAbbrev', { p: meal.proteinG, c: meal.carbsG, f: meal.fatG })}
                 </Text>
               </View>
               <Text style={styles.mealCals}>{meal.calories}</Text>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Line, Rect } from 'react-native-svg';
 import { addDaysISO, todayISO } from '../lib/calories';
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function CalorieTrendChart({ totalsForDate, goalCalories, days = 14 }: Props) {
+  const { t } = useTranslation();
   const width = 320;
   const height = 160;
   const padding = 8;
@@ -55,17 +57,17 @@ export function CalorieTrendChart({ totalsForDate, goalCalories, days = 14 }: Pr
         })}
       </Svg>
       <View style={styles.legendRow}>
-        <Text style={styles.legendText}>{days} days ago</Text>
-        <Text style={styles.legendText}>Today</Text>
+        <Text style={styles.legendText}>{t('calorieTrendChart.daysAgo', { count: days })}</Text>
+        <Text style={styles.legendText}>{t('common.today')}</Text>
       </View>
       <View style={styles.keyRow}>
         <View style={styles.keyItem}>
           <View style={[styles.keyDot, { backgroundColor: colors.lime }]} />
-          <Text style={styles.legendText}>At or under goal</Text>
+          <Text style={styles.legendText}>{t('calorieTrendChart.atOrUnderGoal')}</Text>
         </View>
         <View style={styles.keyItem}>
           <View style={[styles.keyDot, { backgroundColor: colors.orange }]} />
-          <Text style={styles.legendText}>Over goal</Text>
+          <Text style={styles.legendText}>{t('calorieTrendChart.overGoal')}</Text>
         </View>
       </View>
     </View>

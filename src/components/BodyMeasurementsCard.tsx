@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useStore } from '../lib/store';
 import { MeasurementType } from '../lib/types';
@@ -10,14 +11,6 @@ import { Card } from './Card';
 import { Segmented } from './Segmented';
 import { SimpleLineChart } from './SimpleLineChart';
 import { TextField } from './TextField';
-
-const TYPE_LABEL: Record<MeasurementType, string> = {
-  waist: 'Waist',
-  chest: 'Chest',
-  hips: 'Hips',
-  arms: 'Arms',
-  thighs: 'Thighs',
-};
 
 const TYPE_FIELD: Record<MeasurementType, 'waistCm' | 'chestCm' | 'hipsCm' | 'armsCm' | 'thighsCm'> = {
   waist: 'waistCm',
@@ -31,6 +24,7 @@ const TYPES: MeasurementType[] = ['waist', 'chest', 'hips', 'arms', 'thighs'];
 
 export function BodyMeasurementsCard() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { isPro, bodyMeasurements, addBodyMeasurement } = useStore();
   const [selected, setSelected] = useState<MeasurementType>('waist');
   const [showForm, setShowForm] = useState(false);
@@ -44,11 +38,9 @@ export function BodyMeasurementsCard() {
     return (
       <Card style={styles.lockedCard}>
         <Ionicons name="body" size={28} color={colors.orange} />
-        <Text style={styles.lockedTitle}>Body measurements are a Pro feature</Text>
-        <Text style={styles.lockedSub}>
-          Track waist, chest, hips, arms and thighs over time, with a trend line for each.
-        </Text>
-        <Button label="Unlock Pro" onPress={() => router.push('/paywall')} />
+        <Text style={styles.lockedTitle}>{t('measurements.lockedTitle')}</Text>
+        <Text style={styles.lockedSub}>{t('measurements.lockedSub')}</Text>
+        <Button label={t('common.unlockPro')} onPress={() => router.push('/paywall')} />
       </Card>
     );
   }
@@ -84,28 +76,30 @@ export function BodyMeasurementsCard() {
   return (
     <Card>
       <View style={styles.header}>
-        <Text style={styles.title}>Body Measurements</Text>
+        <Text style={styles.title}>{t('measurements.title')}</Text>
         <Pressable onPress={() => setShowForm((v) => !v)}>
           <Ionicons name={showForm ? 'close' : 'add-circle-outline'} size={22} color={colors.lime} />
         </Pressable>
       </View>
 
       <Segmented
-        options={TYPES.map((t) => ({ label: TYPE_LABEL[t], value: t }))}
+        options={TYPES.map((ty) => ({ label: t(`measurements.type.${ty}`), value: ty }))}
         value={selected}
         onChange={setSelected}
       />
 
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
-          <Text style={styles.statValue}>{current != null ? `${current} cm` : '—'}</Text>
-          <Text style={styles.statLabel}>Current</Text>
+          <Text style={styles.statValue}>
+            {current != null ? t('measurements.cmValue', { cm: current }) : '—'}
+          </Text>
+          <Text style={styles.statLabel}>{t('measurements.current')}</Text>
         </View>
         <View style={styles.statBox}>
           <Text style={[styles.statValue, { color: delta == null ? colors.textPrimary : delta <= 0 ? colors.lime : colors.orange }]}>
-            {delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta} cm`}
+            {delta == null ? '—' : t('measurements.cmValue', { cm: `${delta > 0 ? '+' : ''}${delta}` })}
           </Text>
-          <Text style={styles.statLabel}>Since start</Text>
+          <Text style={styles.statLabel}>{t('common.sinceStart')}</Text>
         </View>
       </View>
 
@@ -113,31 +107,31 @@ export function BodyMeasurementsCard() {
         <SimpleLineChart
           entries={entries}
           color={colors.blue}
-          emptyMessage={`Log ${TYPE_LABEL[selected].toLowerCase()} a couple of times to see a trend line.`}
+          emptyMessage={t('measurements.trendHint', { type: t(`measurements.type.${selected}`).toLowerCase() })}
         />
       </View>
 
       {showForm ? (
         <View style={{ marginTop: spacing.md }}>
-          <Text style={styles.formHint}>Leave any field blank to skip it for today.</Text>
+          <Text style={styles.formHint}>{t('measurements.formHint')}</Text>
           <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <View style={{ flex: 1 }}>
-              <TextField label="Waist" keyboardType="decimal-pad" suffix="cm" value={waist} onChangeText={setWaist} />
+              <TextField label={t('measurements.type.waist')} keyboardType="decimal-pad" suffix="cm" value={waist} onChangeText={setWaist} />
             </View>
             <View style={{ flex: 1 }}>
-              <TextField label="Chest" keyboardType="decimal-pad" suffix="cm" value={chest} onChangeText={setChest} />
+              <TextField label={t('measurements.type.chest')} keyboardType="decimal-pad" suffix="cm" value={chest} onChangeText={setChest} />
             </View>
           </View>
           <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <View style={{ flex: 1 }}>
-              <TextField label="Hips" keyboardType="decimal-pad" suffix="cm" value={hips} onChangeText={setHips} />
+              <TextField label={t('measurements.type.hips')} keyboardType="decimal-pad" suffix="cm" value={hips} onChangeText={setHips} />
             </View>
             <View style={{ flex: 1 }}>
-              <TextField label="Arms" keyboardType="decimal-pad" suffix="cm" value={arms} onChangeText={setArms} />
+              <TextField label={t('measurements.type.arms')} keyboardType="decimal-pad" suffix="cm" value={arms} onChangeText={setArms} />
             </View>
           </View>
-          <TextField label="Thighs" keyboardType="decimal-pad" suffix="cm" value={thighs} onChangeText={setThighs} />
-          <Button label="Save measurements" onPress={onSave} disabled={!canSave} />
+          <TextField label={t('measurements.type.thighs')} keyboardType="decimal-pad" suffix="cm" value={thighs} onChangeText={setThighs} />
+          <Button label={t('measurements.saveMeasurements')} onPress={onSave} disabled={!canSave} />
         </View>
       ) : null}
     </Card>

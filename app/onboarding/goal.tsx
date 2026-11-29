@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import { Button } from '../../src/components/Button';
 import { OnboardingScreen } from '../../src/components/OnboardingScreen';
 import { TextField } from '../../src/components/TextField';
-import { ACTIVITY_LABEL, lbToKg } from '../../src/lib/calories';
+import { lbToKg } from '../../src/lib/calories';
 import { useOnboarding } from '../../src/lib/onboarding-context';
 import { ActivityLevel } from '../../src/lib/types';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -14,6 +15,7 @@ const LEVELS: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 've
 
 export default function Goal() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { draft, update } = useOnboarding();
   const isImperial = draft.units === 'imperial';
   const [goalLb, setGoalLb] = useState('');
@@ -31,12 +33,12 @@ export default function Goal() {
     <OnboardingScreen
       step={2}
       totalSteps={3}
-      title="What's your goal?"
-      subtitle="Set a target weight and how active you typically are."
-      footer={<Button label="Calculate my plan" onPress={onContinue} disabled={!canContinue} />}
+      title={t('onboarding.goal.title')}
+      subtitle={t('onboarding.goal.subtitle')}
+      footer={<Button label={t('onboarding.goal.calculate')} onPress={onContinue} disabled={!canContinue} />}
     >
       <TextField
-        label="Goal weight"
+        label={t('onboarding.goal.goalWeight')}
         placeholder={isImperial ? 'e.g. 150' : 'e.g. 68'}
         keyboardType="decimal-pad"
         suffix={isImperial ? 'lb' : 'kg'}
@@ -44,7 +46,7 @@ export default function Goal() {
         onChangeText={isImperial ? setGoalLb : (goalWeightKg) => update({ goalWeightKg })}
       />
 
-      <Text style={styles.sectionLabel}>Activity level</Text>
+      <Text style={styles.sectionLabel}>{t('onboarding.goal.activityLevel')}</Text>
       {LEVELS.map((level) => {
         const active = draft.activityLevel === level;
         return (
@@ -55,7 +57,7 @@ export default function Goal() {
           >
             <View style={[styles.radio, active && styles.radioActive]} />
             <Text style={[styles.optionText, active && styles.optionTextActive]}>
-              {ACTIVITY_LABEL[level]}
+              {t(`activityLevel.full.${level}`)}
             </Text>
           </Pressable>
         );

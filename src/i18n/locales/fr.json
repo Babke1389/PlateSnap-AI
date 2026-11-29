@@ -1,0 +1,427 @@
+{
+  "tabs": {
+    "today": "Aujourd'hui",
+    "diary": "Journal",
+    "progress": "Progrès",
+    "settings": "Réglages"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "remove": "Supprimer",
+    "reset": "Réinitialiser",
+    "save": "Enregistrer",
+    "continue": "Continuer",
+    "edit": "Modifier",
+    "analyze": "Analyser",
+    "connect": "Connecter",
+    "time": "Heure",
+    "weight": "Poids",
+    "calories": "Calories",
+    "protein": "Protéines",
+    "carbs": "Glucides",
+    "fat": "Lipides",
+    "male": "Homme",
+    "female": "Femme",
+    "metric": "Métrique",
+    "imperial": "Impérial",
+    "goal": "Objectif",
+    "viewAll": "Tout afficher",
+    "sinceStart": "Depuis le début",
+    "unlockPro": "Débloquer Pro",
+    "upgrade": "Mettre à niveau",
+    "upgradeToPro": "Passer à Pro",
+    "saveChanges": "Enregistrer les modifications",
+    "logWorkout": "Enregistrer l'entraînement",
+    "loggingTo": "Enregistrement pour {{day}}",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "kcalPerDay": "kcal / jour",
+    "macroAbbrev": "P {{p}}g · G {{c}}g · L {{f}}g"
+  },
+  "diary": {
+    "removeMealTitle": "Supprimer le repas",
+    "removeMealMessage": "Supprimer « {{desc}} » de ton journal ?",
+    "noMealsOnThisDay": "Aucun repas enregistré ce jour-là."
+  },
+  "home": {
+    "tryPremium": "Essayer Premium",
+    "kcalOver": "kcal en trop",
+    "kcalLeft": "kcal restantes",
+    "eaten": "Consommé",
+    "base": "Base",
+    "macros": "Macronutriments",
+    "water": "Eau",
+    "waterGlass": "Verre de {{ml}}ml",
+    "todaysMeals": "Repas d'aujourd'hui",
+    "daysMeals": "Repas du {{day}}",
+    "noMealsToday": "Aucun repas enregistré encore. Appuie sur + pour ajouter ton premier repas.",
+    "noMealsDay": "Aucun repas enregistré ce jour-là."
+  },
+  "progress": {
+    "title": "Progrès",
+    "currentKg": "Actuel kg",
+    "kgPastGoal": "kg au-delà de l'objectif",
+    "kgToGoal": "kg avant l'objectif",
+    "weightTrend": "Tendance du poids",
+    "logTodaysWeight": "Enregistrer le poids d'aujourd'hui",
+    "dayStreak": "Série de {{count}} jours",
+    "streakSub": "Continue à enregistrer tes repas chaque jour pour maintenir ta série.",
+    "calorieTrend": "Tendance des calories (14 jours)",
+    "calorieTrendsLockedTitle": "Les tendances des calories sont une fonctionnalité Pro",
+    "calorieTrendsLockedSub": "Consulte tes calories quotidiennes des deux dernières semaines par rapport à ton objectif, d'un coup d'œil."
+  },
+  "settings": {
+    "title": "Réglages",
+    "restore": {
+      "restoredTitle": "Restauré",
+      "nothingTitle": "Rien à restaurer",
+      "restoredMessage": "Ton abonnement Pro est actif sur cet appareil.",
+      "nothingMessage": "Nous n'avons trouvé aucun abonnement actif pour ce compte.",
+      "failedTitle": "Échec de la restauration"
+    },
+    "export": {
+      "failedTitle": "Échec de l'exportation"
+    },
+    "resetData": {
+      "title": "Réinitialiser toutes les données",
+      "message": "Cela supprime ton profil, tes repas et ton historique de cet appareil."
+    },
+    "pro": {
+      "trialActive": "Essai gratuit actif",
+      "freePlan": "Plan gratuit",
+      "trialSub_one": "Il reste {{count}} jour de ton essai — toutes les fonctionnalités Pro sont débloquées.",
+      "trialSub_other": "Il reste {{count}} jours de ton essai — toutes les fonctionnalités Pro sont débloquées.",
+      "allUnlocked": "Toutes les fonctionnalités Pro sont débloquées : scans illimités, favoris, exportation, photos, tendances et mesures corporelles.",
+      "unlockCopy": "Débloque les scans illimités, les favoris, l'exportation de données, les photos Avant et Après, les tendances de calories et les mesures corporelles."
+    },
+    "turnOffProTesting": "Désactiver Pro (test)",
+    "restoringEllipsis": "Restauration en cours...",
+    "restorePurchases": "Restaurer les achats",
+    "goal": "Objectif",
+    "goalWeightKg": "Poids cible (kg)",
+    "activityLevel": "Niveau d'activité",
+    "dailyGoals": "Objectifs quotidiens",
+    "dailyGoalsRowTitle": "Calories, macronutriments et nutriments",
+    "dailyGoalsRowSub": "Ajuste manuellement n'importe quel objectif quotidien, ou laisse-le calculé.",
+    "language": "Langue",
+    "profile": "Profil",
+    "age": "Âge",
+    "ageValue": "{{age}} ans",
+    "height": "Taille",
+    "heightValue": "{{cm}} cm",
+    "currentWeightKg": "Poids actuel",
+    "weightValue": "{{kg}} kg",
+    "sex": "Sexe",
+    "favorites": "Favoris",
+    "favoriteMeta": "{{cal}} kcal · P {{p}}g · G {{c}}g · L {{f}}g",
+    "data": "Données",
+    "exportingEllipsis": "Exportation en cours...",
+    "exportCsv": "Exporter les données (CSV)",
+    "exportCsvPro": "Exporter les données (CSV) — Pro",
+    "footerNote": "Les estimations de calories des repas sont générées par l'IA et peuvent ne pas être parfaitement précises. Utilise-les comme guide, pas comme avis médical."
+  },
+  "addMeal": {
+    "title": "Ajouter un repas",
+    "nutritionDetails": "Détails nutritionnels",
+    "barcodeNotFound": "Nous n'avons pas trouvé ce produit dans la base de données — essaie plutôt la saisie Manuelle.",
+    "noFoodDetected": "Nous n'avons repéré aucun aliment sur cette photo — essaie une photo plus nette de ton assiette.",
+    "errors": {
+      "barcodeLookupFailed": "Un problème est survenu lors de la recherche de ce code-barres.",
+      "analyzeTextFailed": "Un problème est survenu lors de l'analyse.",
+      "analyzePhotoFailed": "Un problème est survenu lors de l'analyse de cette photo."
+    },
+    "mode": {
+      "describe": "Décrire",
+      "manual": "Manuel",
+      "photo": "Photo",
+      "photoPro": "Photo (Pro)",
+      "barcode": "Code-barres"
+    },
+    "when": "Quand",
+    "whatDidYouEat": "Qu'as-tu mangé ?",
+    "textPlaceholder": "p. ex. Poitrine de poulet grillée, riz et brocoli à la vapeur",
+    "hintAiText": "Analysé par l'IA pour une estimation réelle — toujours approximatif, pas exact au gramme.",
+    "hintNoAiText": "Compare avec des aliments courants d'un tableau pour une estimation approximative — pas une vraie base de données nutritionnelle. Pour des chiffres exacts, utilise « Manuel ».",
+    "analyzingEllipsis": "Analyse en cours...",
+    "favoritesTapToLog": "Favoris — appuie pour enregistrer instantanément",
+    "favoriteKcal": "{{cal}} kcal",
+    "proFavoritesInfo": "Pro permet d'enregistrer des repas comme favoris pour les ré-enregistrer instantanément en un seul geste.",
+    "manualPlaceholder": "p. ex. Pudding protéiné",
+    "saveAsFavorite": "Enregistrer comme favori pour la prochaine fois",
+    "logThisMeal": "Enregistrer ce repas",
+    "cameraAccessNeeded": "Accès à la caméra requis",
+    "cameraAccessSub": "Autorise l'accès à la caméra pour scanner le code-barres d'un produit.",
+    "grantCameraAccess": "Autoriser l'accès à la caméra",
+    "amountEaten": "Quantité consommée",
+    "macroLine": "Protéines {{p}}g · Glucides {{c}}g · Lipides {{f}}g",
+    "per100g": "Pour 100g : {{cal}} kcal · {{macros}} — via Open Food Facts.",
+    "scanDifferentProduct": "Scanner un autre produit",
+    "lookingUpProduct": "Recherche du produit...",
+    "pointCameraAtBarcode": "Pointe la caméra vers le code-barres d'un produit.",
+    "freePhotoScanUsed": "Tu as déjà utilisé ton scan photo gratuit d'aujourd'hui",
+    "freePhotoScanUsedSub": "Le plan gratuit inclut {{count}} scan photo par jour. Passe à Pro pour des scans illimités, ou reviens demain.",
+    "aiPhotoScanningOn": "Le scan photo par IA est activé — il vérifiera s'il y a de la nourriture sur la photo et estimera les calories et macronutriments selon ce qu'il voit.",
+    "demoPhotoWarning": "Mode démo : le scan photo n'est pas encore connecté à une véritable IA de vision, donc il ne peut pas vraiment voir ce qu'il y a sur ta photo (ni remarquer l'absence de nourriture) — le nombre ci-dessous est une estimation d'exemple. Utilise « Décrire » ou « Manuel » pour tout ce qui doit être précis.",
+    "freeScanNote": "Voici ton scan photo gratuit pour aujourd'hui ({{used}}/{{total}} utilisés) — plus de scans nécessitent Pro.",
+    "takePhoto": "Prendre une photo",
+    "choosePhoto": "Choisir une photo",
+    "scanningPlate": "Analyse de ton assiette...",
+    "confidenceAi": "Estimation IA",
+    "confidenceMatched": "Estimation",
+    "confidenceGuess": "Estimation approximative",
+    "detectedLine": "Détecté : {{items}} — estimation IA, peut ne pas être exacte.",
+    "matchedLine": "Correspondance : {{items}} — toujours approximatif, pas exact au gramme.",
+    "genericGuessLine": "Nous n'avons pas reconnu d'aliments spécifiques, donc c'est une estimation générique, pas une estimation réelle."
+  },
+  "mealType": {
+    "breakfast": "Petit-déjeuner",
+    "lunch": "Déjeuner",
+    "dinner": "Dîner",
+    "snack": "Collation"
+  },
+  "addWorkout": {
+    "title": "Enregistrer l'entraînement",
+    "category": "Catégorie",
+    "exercise": "Exercice",
+    "other": "Autre",
+    "exerciseName": "Nom de l'exercice",
+    "exerciseNamePlaceholder": "p. ex. Machine à rameur",
+    "sets": "Séries",
+    "reps": "Répétitions",
+    "weight": "Poids",
+    "addSet": "+ Ajouter une série",
+    "totalDuration": "Durée totale"
+  },
+  "exercises": {
+    "category": {
+      "chest": "Pectoraux",
+      "back": "Dos",
+      "legs": "Jambes",
+      "shoulders": "Épaules",
+      "arms": "Bras",
+      "core": "Abdos"
+    }
+  },
+  "workoutCard": {
+    "title": "Entraînement",
+    "type": {
+      "cardio": "Cardio",
+      "strength": "Force"
+    },
+    "noWorkoutLogged": "Aucun entraînement enregistré pour ce jour.",
+    "setsCount_one": "{{count}} série",
+    "setsCount_other": "{{count}} séries",
+    "topWeightSuffix": " · max {{kg}} kg",
+    "durationMin": "{{min}} min",
+    "duration": "Durée",
+    "pickExerciseAndLog": "Choisir un exercice et enregistrer"
+  },
+  "goals": {
+    "title": "Objectifs quotidiens",
+    "subtitle": "Les calories et macronutriments sont calculés à partir de ton profil ; tout le reste utilise par défaut des valeurs quotidiennes standard. Modifie n'importe quel nombre ci-dessous — il reste jusqu'à ce que tu le réinitialises.",
+    "resetAllToCalculated": "Tout réinitialiser aux valeurs calculées",
+    "caloriesAndMacros": "Calories et macronutriments",
+    "group": {
+      "fat": "Répartition des lipides",
+      "other": "Fibres, sucre et cholestérol",
+      "mineral": "Minéraux",
+      "vitamin": "Vitamines"
+    }
+  },
+  "logWeight": {
+    "title": "Enregistrer le poids d'aujourd'hui",
+    "subtitle": "Tes objectifs quotidiens se recalculent automatiquement."
+  },
+  "onboarding": {
+    "welcome": {
+      "subtitle": "Dis-lui ce que tu as mangé, ou prends une photo, et laisse l'IA s'occuper du suivi. Nous te créerons un plan de calories et de macronutriments selon tes objectifs.",
+      "getStarted": "Commencer"
+    },
+    "aboutYou": {
+      "title": "Parle-nous de toi",
+      "subtitle": "Nous utilisons ceci pour calculer tes besoins caloriques personnels avec la formule de Mifflin-St Jeor.",
+      "age": "Âge",
+      "agePlaceholder": "p. ex. 28",
+      "height": "Taille",
+      "heightPlaceholder": "p. ex. 175",
+      "currentWeight": "Poids actuel"
+    },
+    "goal": {
+      "title": "Quel est ton objectif ?",
+      "subtitle": "Définis un poids cible et ton niveau d'activité habituel.",
+      "calculate": "Calculer mon plan",
+      "goalWeight": "Poids cible",
+      "activityLevel": "Niveau d'activité"
+    },
+    "result": {
+      "goalLose": "un déficit stable pour perdre du poids",
+      "goalGain": "un surplus pour prendre du poids",
+      "goalMaintain": "le maintien pour garder ton poids",
+      "title": "Ton plan est prêt",
+      "subtitle": "D'après tes données, voici {{goal}}.",
+      "startTracking": "Commencer le suivi",
+      "dailyCalorieTarget": "Objectif calorique quotidien",
+      "bmr": "Métabolisme basal",
+      "maintenance": "Maintien",
+      "suggestedMacros": "Macronutriments suggérés"
+    },
+    "trial": {
+      "couldNotStartTrialTitle": "Impossible de démarrer l'essai",
+      "titleStart": "C'est le moment de transformer tes",
+      "titleAccent": "habitudes en résultats.",
+      "features": {
+        "logging": {
+          "label": "Un suivi sans effort",
+          "desc": "Scanne un code-barres, prends une photo, ou décris-le — l'enregistrement prend quelques secondes."
+        },
+        "goals": {
+          "label": "Des objectifs adaptés à ta vie",
+          "desc": "Définis des objectifs personnalisés de calories et macronutriments selon ton plan."
+        },
+        "insights": {
+          "label": "Des informations pour t'aider à progresser",
+          "desc": "Reste concentré grâce à une série quotidienne et aux tendances nutritionnelles."
+        }
+      },
+      "starting": "Démarrage...",
+      "tryFree": "Essaie gratuitement pendant 7 jours",
+      "noThanks": "Non merci",
+      "disclaimer": "Mode démo : aucun moyen de paiement requis et rien n'est facturé — démarrer l'essai débloque simplement Pro sur cet appareil pendant 7 jours à des fins de test. Configure une vraie facturation avant le lancement."
+    }
+  },
+  "activityLevel": {
+    "full": {
+      "sedentary": "Sédentaire (peu ou pas d'exercice)",
+      "light": "Légèrement actif (1-3 jours/semaine)",
+      "moderate": "Modérément actif (3-5 jours/semaine)",
+      "active": "Actif (6-7 jours/semaine)",
+      "veryActive": "Très actif (athlète / travail physique)"
+    },
+    "short": {
+      "sedentary": "Sédentaire",
+      "light": "Léger",
+      "moderate": "Modéré",
+      "active": "Actif",
+      "veryActive": "Très actif"
+    }
+  },
+  "paywall": {
+    "purchaseFailedTitle": "Échec de l'achat",
+    "subtitle": "Débloque la façon la plus rapide d'enregistrer tes repas.",
+    "features": {
+      "scans": {
+        "label": "Scans photo illimités",
+        "desc": "Le plan gratuit inclut 1 scan photo par IA par jour — Pro supprime la limite."
+      },
+      "favorites": {
+        "label": "Enregistrer des repas favoris",
+        "desc": "Ré-enregistre en un geste les repas que tu manges souvent, sans retaper."
+      },
+      "export": {
+        "label": "Exporter tes données",
+        "desc": "Télécharge ton historique complet de repas et de poids au format CSV."
+      },
+      "beforeAfter": {
+        "label": "Photos Avant et Après",
+        "desc": "Enregistre une photo au départ et une autre à l'atteinte de ton objectif, côte à côte."
+      },
+      "trends": {
+        "label": "Tendances des calories",
+        "desc": "Consulte tes calories quotidiennes des deux dernières semaines par rapport à ton objectif, d'un coup d'œil."
+      },
+      "measurements": {
+        "label": "Mesures corporelles",
+        "desc": "Suis ta taille, ta poitrine, tes hanches, tes bras et tes cuisses au fil du temps, avec une courbe de tendance pour chacun."
+      }
+    },
+    "monthly": "Mensuel",
+    "processing": "Traitement en cours...",
+    "notNow": "Pas maintenant",
+    "disclaimer": "Mode démo : cet écran n'est pas encore connecté à un véritable processeur de paiement, donc appuyer sur Continuer débloque simplement Pro sur cet appareil pour les tests. Configure Play Billing ici avant le lancement."
+  },
+  "beforeAfter": {
+    "kgValue": "{{kg}} kg",
+    "addPhotoOf": "Ajouter une photo « {{label}} »",
+    "addPhotoActionTitle": "Ajouter une photo",
+    "takePhoto": "Prendre une photo",
+    "chooseFromLibrary": "Choisir depuis la galerie",
+    "removePhotoTitle": "Supprimer la photo",
+    "removePhotoMessage": "Supprimer cette photo de progression ?",
+    "lockedTitle": "Avant et Après est une fonctionnalité Pro",
+    "lockedSub": "Enregistre une photo au départ et une autre à l'atteinte de ton objectif.",
+    "title": "Avant et Après",
+    "subtitle": "Prends-en une au départ, et une autre une fois ton objectif atteint.",
+    "before": "Avant",
+    "after": "Après",
+    "deltaKgBetweenPhotos": "{{delta}} kg entre les photos"
+  },
+  "measurements": {
+    "lockedTitle": "Les mesures corporelles sont une fonctionnalité Pro",
+    "lockedSub": "Suis ta taille, ta poitrine, tes hanches, tes bras et tes cuisses au fil du temps, avec une courbe de tendance pour chacun.",
+    "title": "Mesures corporelles",
+    "type": {
+      "waist": "Taille",
+      "chest": "Poitrine",
+      "hips": "Hanches",
+      "arms": "Bras",
+      "thighs": "Cuisses"
+    },
+    "cmValue": "{{cm}} cm",
+    "current": "Actuel",
+    "trendHint": "Enregistre {{type}} quelques fois pour voir une courbe de tendance.",
+    "formHint": "Laisse un champ vide pour le passer aujourd'hui.",
+    "saveMeasurements": "Enregistrer les mesures"
+  },
+  "calorieTrendChart": {
+    "daysAgo": "Il y a {{count}} jours",
+    "atOrUnderGoal": "Dans ou sous l'objectif",
+    "overGoal": "Au-dessus de l'objectif"
+  },
+  "exerciseProgress": {
+    "lockedTitle": "Le suivi des exercices est une fonctionnalité Pro",
+    "lockedSub": "Suis ton poids maximal pour chaque exercice au fil du temps, avec une courbe de tendance pour chacun.",
+    "title": "Progrès des exercices",
+    "emptyHint": "Enregistre un exercice de force avec un poids pour commencer à suivre tes progrès ici.",
+    "topSet": "Meilleure série",
+    "sinceFirstLog": "Depuis le premier enregistrement",
+    "kgValue": "{{kg}} kg",
+    "trendHint": "Enregistre {{name}} encore quelques fois pour voir une courbe de tendance.",
+    "thisExerciseFallback": "cet exercice"
+  },
+  "heartRate": {
+    "justNow": "à l'instant",
+    "minAgo": "il y a {{count}} min",
+    "hAgo": "il y a {{count}}h",
+    "errors": {
+      "readFailed": "Impossible de lire les données de fréquence cardiaque.",
+      "connectFailed": "Un problème est survenu lors de la connexion."
+    },
+    "permissionNotGranted": "L'autorisation pour la fréquence cardiaque n'a pas été accordée dans Health Connect.",
+    "connectSmartwatch": "Connecte ta montre connectée",
+    "connectSub": "Synchronise la fréquence cardiaque depuis Wear OS, Galaxy Watch, Mi Band et plus via Health Connect.",
+    "connectingEllipsis": "Connexion en cours...",
+    "title": "Fréquence cardiaque",
+    "noReadingYet": "Aucune fréquence cardiaque synchronisée au cours des dernières 24h — assure-toi que l'app de ta montre se synchronise avec Health Connect."
+  },
+  "reminders": {
+    "notificationsOffTitle": "Les notifications sont désactivées",
+    "notificationsOffMessage": "Active les notifications pour cette app dans les réglages de ton téléphone pour utiliser les rappels.",
+    "couldNotSetTitle": "Impossible de définir le rappel",
+    "title": "Rappels",
+    "notSupportedBody": "Les rappels nécessitent une vraie version compilée de l'app pour fonctionner sur Android — ils ne peuvent pas encore s'exécuter dans Expo Go. Cela fonctionnera une fois l'app réellement compilée.",
+    "noneYet": "Aucun rappel encore — crée-en un pour l'eau, l'entraînement, la préparation des repas, n'importe quoi.",
+    "dailyAt": "{{time}} tous les jours",
+    "remindMeTo": "Me rappeler de...",
+    "remindPlaceholder": "p. ex. Boire de l'eau",
+    "saveReminder": "Enregistrer le rappel"
+  },
+  "weightChart": {
+    "emptyMessage": "Enregistre ton poids quelques fois pour voir une courbe de tendance."
+  },
+  "simpleLineChart": {
+    "defaultEmptyMessage": "Enregistre ceci quelques fois pour voir une courbe de tendance."
+  },
+  "errors": {
+    "somethingWrong": "Un problème est survenu. Réessaie."
+  }
+}

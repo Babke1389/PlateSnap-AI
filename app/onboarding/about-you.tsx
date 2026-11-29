@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Button } from '../../src/components/Button';
 import { OnboardingScreen } from '../../src/components/OnboardingScreen';
@@ -11,6 +12,7 @@ import { spacing } from '../../src/theme';
 
 export default function AboutYou() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { draft, update } = useOnboarding();
 
   const [ft, setFt] = useState('');
@@ -36,15 +38,15 @@ export default function AboutYou() {
     <OnboardingScreen
       step={1}
       totalSteps={3}
-      title="Tell us about you"
-      subtitle="We use this to calculate your personal calorie needs with the Mifflin-St Jeor formula."
-      footer={<Button label="Continue" onPress={onContinue} disabled={!canContinue} />}
+      title={t('onboarding.aboutYou.title')}
+      subtitle={t('onboarding.aboutYou.subtitle')}
+      footer={<Button label={t('common.continue')} onPress={onContinue} disabled={!canContinue} />}
     >
       <View style={{ marginBottom: spacing.md }}>
         <Segmented
           options={[
-            { label: 'Male', value: 'male' },
-            { label: 'Female', value: 'female' },
+            { label: t('common.male'), value: 'male' },
+            { label: t('common.female'), value: 'female' },
           ]}
           value={draft.sex}
           onChange={(sex) => update({ sex })}
@@ -55,8 +57,8 @@ export default function AboutYou() {
         <Segmented
           accent="#3DD6FF"
           options={[
-            { label: 'Metric', value: 'metric' },
-            { label: 'Imperial', value: 'imperial' },
+            { label: t('common.metric'), value: 'metric' },
+            { label: t('common.imperial'), value: 'imperial' },
           ]}
           value={draft.units}
           onChange={(units) => update({ units })}
@@ -64,8 +66,8 @@ export default function AboutYou() {
       </View>
 
       <TextField
-        label="Age"
-        placeholder="e.g. 28"
+        label={t('onboarding.aboutYou.age')}
+        placeholder={t('onboarding.aboutYou.agePlaceholder')}
         keyboardType="number-pad"
         suffix="yrs"
         value={draft.age}
@@ -76,7 +78,7 @@ export default function AboutYou() {
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
           <View style={{ flex: 1 }}>
             <TextField
-              label="Height"
+              label={t('onboarding.aboutYou.height')}
               placeholder="5"
               keyboardType="number-pad"
               suffix="ft"
@@ -97,8 +99,8 @@ export default function AboutYou() {
         </View>
       ) : (
         <TextField
-          label="Height"
-          placeholder="e.g. 175"
+          label={t('onboarding.aboutYou.height')}
+          placeholder={t('onboarding.aboutYou.heightPlaceholder')}
           keyboardType="number-pad"
           suffix="cm"
           value={draft.heightCm}
@@ -107,7 +109,7 @@ export default function AboutYou() {
       )}
 
       <TextField
-        label="Current weight"
+        label={t('onboarding.aboutYou.currentWeight')}
         placeholder={isImperial ? 'e.g. 165' : 'e.g. 75'}
         keyboardType="decimal-pad"
         suffix={isImperial ? 'lb' : 'kg'}

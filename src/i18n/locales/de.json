@@ -1,0 +1,427 @@
+{
+  "tabs": {
+    "today": "Heute",
+    "diary": "Tagebuch",
+    "progress": "Fortschritt",
+    "settings": "Einstellungen"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "remove": "Entfernen",
+    "reset": "Zurücksetzen",
+    "save": "Speichern",
+    "continue": "Weiter",
+    "edit": "Bearbeiten",
+    "analyze": "Analysieren",
+    "connect": "Verbinden",
+    "time": "Uhrzeit",
+    "weight": "Gewicht",
+    "calories": "Kalorien",
+    "protein": "Eiweiß",
+    "carbs": "Kohlenhydrate",
+    "fat": "Fett",
+    "male": "Männlich",
+    "female": "Weiblich",
+    "metric": "Metrisch",
+    "imperial": "Imperial",
+    "goal": "Ziel",
+    "viewAll": "Alle anzeigen",
+    "sinceStart": "Seit Beginn",
+    "unlockPro": "Pro freischalten",
+    "upgrade": "Upgrade",
+    "upgradeToPro": "Auf Pro upgraden",
+    "saveChanges": "Änderungen speichern",
+    "logWorkout": "Training eintragen",
+    "loggingTo": "Eintrag für {{day}}",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "kcalPerDay": "kcal / Tag",
+    "macroAbbrev": "P {{p}}g · K {{c}}g · F {{f}}g"
+  },
+  "diary": {
+    "removeMealTitle": "Mahlzeit entfernen",
+    "removeMealMessage": "\"{{desc}}\" aus deinem Tagebuch entfernen?",
+    "noMealsOnThisDay": "Keine Mahlzeiten für diesen Tag erfasst."
+  },
+  "home": {
+    "tryPremium": "Premium testen",
+    "kcalOver": "kcal zu viel",
+    "kcalLeft": "kcal übrig",
+    "eaten": "Gegessen",
+    "base": "Basis",
+    "macros": "Makronährstoffe",
+    "water": "Wasser",
+    "waterGlass": "Glas mit {{ml}}ml",
+    "todaysMeals": "Heutige Mahlzeiten",
+    "daysMeals": "Mahlzeiten vom {{day}}",
+    "noMealsToday": "Noch keine Mahlzeiten erfasst. Tippe auf +, um deine erste Mahlzeit hinzuzufügen.",
+    "noMealsDay": "Keine Mahlzeiten für diesen Tag erfasst."
+  },
+  "progress": {
+    "title": "Fortschritt",
+    "currentKg": "Aktuell kg",
+    "kgPastGoal": "kg über dem Ziel",
+    "kgToGoal": "kg bis zum Ziel",
+    "weightTrend": "Gewichtstrend",
+    "logTodaysWeight": "Heutiges Gewicht eintragen",
+    "dayStreak": "{{count}} Tage in Folge",
+    "streakSub": "Erfasse täglich Mahlzeiten, um deine Serie fortzusetzen.",
+    "calorieTrend": "Kalorientrend (14 Tage)",
+    "calorieTrendsLockedTitle": "Kalorientrends sind eine Pro-Funktion",
+    "calorieTrendsLockedSub": "Sieh deine täglichen Kalorien der letzten zwei Wochen im Vergleich zu deinem Ziel auf einen Blick."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "restore": {
+      "restoredTitle": "Wiederhergestellt",
+      "nothingTitle": "Nichts wiederherzustellen",
+      "restoredMessage": "Dein Pro-Abonnement ist auf diesem Gerät aktiv.",
+      "nothingMessage": "Wir konnten kein aktives Abonnement für dieses Konto finden.",
+      "failedTitle": "Wiederherstellung fehlgeschlagen"
+    },
+    "export": {
+      "failedTitle": "Export fehlgeschlagen"
+    },
+    "resetData": {
+      "title": "Alle Daten zurücksetzen",
+      "message": "Dadurch werden dein Profil, deine Mahlzeiten und dein Verlauf von diesem Gerät gelöscht."
+    },
+    "pro": {
+      "trialActive": "Kostenlose Testphase aktiv",
+      "freePlan": "Kostenloser Plan",
+      "trialSub_one": "Noch {{count}} Tag deiner Testphase übrig — alle Pro-Funktionen sind freigeschaltet.",
+      "trialSub_other": "Noch {{count}} Tage deiner Testphase übrig — alle Pro-Funktionen sind freigeschaltet.",
+      "allUnlocked": "Alle Pro-Funktionen sind freigeschaltet: unbegrenzte Scans, Favoriten, Export, Fotos, Trends & Körpermaße.",
+      "unlockCopy": "Schalte unbegrenzte Scans, Favoriten, Datenexport, Vorher-Nachher-Fotos, Kalorientrends und Körpermaße frei."
+    },
+    "turnOffProTesting": "Pro ausschalten (Test)",
+    "restoringEllipsis": "Wird wiederhergestellt...",
+    "restorePurchases": "Käufe wiederherstellen",
+    "goal": "Ziel",
+    "goalWeightKg": "Zielgewicht (kg)",
+    "activityLevel": "Aktivitätslevel",
+    "dailyGoals": "Tagesziele",
+    "dailyGoalsRowTitle": "Kalorien, Makros & Nährstoffe",
+    "dailyGoalsRowSub": "Passe jedes Tagesziel manuell an, oder lasse es berechnet.",
+    "language": "Sprache",
+    "profile": "Profil",
+    "age": "Alter",
+    "ageValue": "{{age}} Jahre",
+    "height": "Größe",
+    "heightValue": "{{cm}} cm",
+    "currentWeightKg": "Aktuelles Gewicht",
+    "weightValue": "{{kg}} kg",
+    "sex": "Geschlecht",
+    "favorites": "Favoriten",
+    "favoriteMeta": "{{cal}} kcal · P {{p}}g · K {{c}}g · F {{f}}g",
+    "data": "Daten",
+    "exportingEllipsis": "Wird exportiert...",
+    "exportCsv": "Daten exportieren (CSV)",
+    "exportCsvPro": "Daten exportieren (CSV) — Pro",
+    "footerNote": "Kalorienschätzungen für Mahlzeiten werden von KI erstellt und sind möglicherweise nicht ganz genau. Nutze sie als Orientierung, nicht als medizinischen Rat."
+  },
+  "addMeal": {
+    "title": "Mahlzeit hinzufügen",
+    "nutritionDetails": "Nährwertdetails",
+    "barcodeNotFound": "Dieses Produkt wurde nicht in der Datenbank gefunden — versuche es stattdessen mit Manuell.",
+    "noFoodDetected": "Auf diesem Foto wurde kein Essen erkannt — versuche ein klareres Foto deines Tellers.",
+    "errors": {
+      "barcodeLookupFailed": "Beim Nachschlagen dieses Barcodes ist etwas schiefgelaufen.",
+      "analyzeTextFailed": "Bei der Analyse ist etwas schiefgelaufen.",
+      "analyzePhotoFailed": "Bei der Analyse dieses Fotos ist etwas schiefgelaufen."
+    },
+    "mode": {
+      "describe": "Beschreiben",
+      "manual": "Manuell",
+      "photo": "Foto",
+      "photoPro": "Foto (Pro)",
+      "barcode": "Barcode"
+    },
+    "when": "Wann",
+    "whatDidYouEat": "Was hast du gegessen?",
+    "textPlaceholder": "z. B. Gegrillte Hähnchenbrust, Reis und gedämpfter Brokkoli",
+    "hintAiText": "Von KI für eine echte Schätzung analysiert — immer noch ungefähr, nicht grammgenau.",
+    "hintNoAiText": "Vergleicht mit gängigen Lebensmitteln aus einer Tabelle für eine grobe Schätzung — keine echte Nährwertdatenbank. Für genaue Werte verwende \"Manuell\".",
+    "analyzingEllipsis": "Wird analysiert...",
+    "favoritesTapToLog": "Favoriten — tippen, um sofort einzutragen",
+    "favoriteKcal": "{{cal}} kcal",
+    "proFavoritesInfo": "Mit Pro kannst du Mahlzeiten als Favoriten speichern, um sie mit einem Tipp sofort erneut einzutragen.",
+    "manualPlaceholder": "z. B. Proteinpudding",
+    "saveAsFavorite": "Als Favorit für das nächste Mal speichern",
+    "logThisMeal": "Diese Mahlzeit eintragen",
+    "cameraAccessNeeded": "Kamerazugriff erforderlich",
+    "cameraAccessSub": "Erlaube den Kamerazugriff, um den Barcode eines Produkts zu scannen.",
+    "grantCameraAccess": "Kamerazugriff erlauben",
+    "amountEaten": "Verzehrte Menge",
+    "macroLine": "Eiweiß {{p}}g · Kohlenhydrate {{c}}g · Fett {{f}}g",
+    "per100g": "Pro 100g: {{cal}} kcal · {{macros}} — von Open Food Facts.",
+    "scanDifferentProduct": "Anderes Produkt scannen",
+    "lookingUpProduct": "Produkt wird gesucht...",
+    "pointCameraAtBarcode": "Richte die Kamera auf den Barcode eines Produkts.",
+    "freePhotoScanUsed": "Du hast deinen kostenlosen Foto-Scan für heute bereits genutzt",
+    "freePhotoScanUsedSub": "Der kostenlose Plan umfasst {{count}} Foto-Scan pro Tag. Upgrade auf Pro für unbegrenzte Scans, oder komm morgen wieder.",
+    "aiPhotoScanningOn": "Foto-Scan mit KI ist aktiviert — es wird geprüft, ob auf dem Foto Essen zu sehen ist, und Kalorien und Makros werden anhand dessen geschätzt.",
+    "demoPhotoWarning": "Demo-Modus: Der Foto-Scan ist noch nicht mit einer echten Bild-KI verbunden und kann daher nicht wirklich erkennen, was auf deinem Foto ist (oder bemerken, wenn gar kein Essen vorhanden ist) — die Zahl unten ist nur ein Platzhalter. Nutze \"Beschreiben\" oder \"Manuell\" für alles, was genau sein muss.",
+    "freeScanNote": "Das ist dein kostenloser Foto-Scan für heute ({{used}}/{{total}} genutzt) — weitere Scans benötigen Pro.",
+    "takePhoto": "Foto aufnehmen",
+    "choosePhoto": "Foto auswählen",
+    "scanningPlate": "Dein Teller wird gescannt...",
+    "confidenceAi": "KI-Schätzung",
+    "confidenceMatched": "Schätzung",
+    "confidenceGuess": "Grobe Schätzung",
+    "detectedLine": "Erkannt: {{items}} — KI-Schätzung, eventuell nicht exakt.",
+    "matchedLine": "Gefunden: {{items}} — immer noch ungefähr, nicht grammgenau.",
+    "genericGuessLine": "Keine bestimmten Lebensmittel erkannt, daher ist dies eine generische Platzhalterschätzung, keine echte Schätzung."
+  },
+  "mealType": {
+    "breakfast": "Frühstück",
+    "lunch": "Mittagessen",
+    "dinner": "Abendessen",
+    "snack": "Snack"
+  },
+  "addWorkout": {
+    "title": "Training eintragen",
+    "category": "Kategorie",
+    "exercise": "Übung",
+    "other": "Andere",
+    "exerciseName": "Name der Übung",
+    "exerciseNamePlaceholder": "z. B. Rudergerät",
+    "sets": "Sätze",
+    "reps": "Wiederholungen",
+    "weight": "Gewicht",
+    "addSet": "+ Satz hinzufügen",
+    "totalDuration": "Gesamtdauer"
+  },
+  "exercises": {
+    "category": {
+      "chest": "Brust",
+      "back": "Rücken",
+      "legs": "Beine",
+      "shoulders": "Schultern",
+      "arms": "Arme",
+      "core": "Rumpf"
+    }
+  },
+  "workoutCard": {
+    "title": "Training",
+    "type": {
+      "cardio": "Cardio",
+      "strength": "Kraft"
+    },
+    "noWorkoutLogged": "Kein Training für diesen Tag erfasst.",
+    "setsCount_one": "{{count}} Satz",
+    "setsCount_other": "{{count}} Sätze",
+    "topWeightSuffix": " · max. {{kg}} kg",
+    "durationMin": "{{min}} Min.",
+    "duration": "Dauer",
+    "pickExerciseAndLog": "Übung wählen & eintragen"
+  },
+  "goals": {
+    "title": "Tagesziele",
+    "subtitle": "Kalorien und Makros werden aus deinem Profil berechnet; alles andere verwendet standardmäßig allgemeine Tageswerte. Überschreibe jede Zahl unten — sie bleibt, bis du sie zurücksetzt.",
+    "resetAllToCalculated": "Alles auf berechnet zurücksetzen",
+    "caloriesAndMacros": "Kalorien & Makros",
+    "group": {
+      "fat": "Fettaufschlüsselung",
+      "other": "Ballaststoffe, Zucker & Cholesterin",
+      "mineral": "Mineralstoffe",
+      "vitamin": "Vitamine"
+    }
+  },
+  "logWeight": {
+    "title": "Heutiges Gewicht eintragen",
+    "subtitle": "Deine Tagesziele werden automatisch neu berechnet."
+  },
+  "onboarding": {
+    "welcome": {
+      "subtitle": "Sag, was du gegessen hast, oder mach ein Foto, und lass die KI die Verfolgung übernehmen. Wir erstellen dir einen Kalorien- und Makroplan basierend auf deinen Zielen.",
+      "getStarted": "Los geht's"
+    },
+    "aboutYou": {
+      "title": "Erzähl uns von dir",
+      "subtitle": "Das nutzen wir, um deinen persönlichen Kalorienbedarf mit der Mifflin-St-Jeor-Formel zu berechnen.",
+      "age": "Alter",
+      "agePlaceholder": "z. B. 28",
+      "height": "Größe",
+      "heightPlaceholder": "z. B. 175",
+      "currentWeight": "Aktuelles Gewicht"
+    },
+    "goal": {
+      "title": "Was ist dein Ziel?",
+      "subtitle": "Lege ein Zielgewicht fest und wie aktiv du normalerweise bist.",
+      "calculate": "Meinen Plan berechnen",
+      "goalWeight": "Zielgewicht",
+      "activityLevel": "Aktivitätslevel"
+    },
+    "result": {
+      "goalLose": "ein stetiges Defizit zum Abnehmen",
+      "goalGain": "einen Überschuss zum Zunehmen",
+      "goalMaintain": "Erhaltung, um dein Gewicht zu halten",
+      "title": "Dein Plan ist fertig",
+      "subtitle": "Basierend auf deinen Werten, hier ist {{goal}}.",
+      "startTracking": "Tracking starten",
+      "dailyCalorieTarget": "Tägliches Kalorienziel",
+      "bmr": "Grundumsatz",
+      "maintenance": "Erhaltungsbedarf",
+      "suggestedMacros": "Empfohlene Makros"
+    },
+    "trial": {
+      "couldNotStartTrialTitle": "Testphase konnte nicht gestartet werden",
+      "titleStart": "Jetzt ist der Moment, Gewohnheiten",
+      "titleAccent": "in Ergebnisse zu verwandeln.",
+      "features": {
+        "logging": {
+          "label": "Mühelose Protokollierung",
+          "desc": "Scanne einen Barcode, mach ein Foto oder beschreibe es — das Eintragen dauert Sekunden."
+        },
+        "goals": {
+          "label": "Ziele, die zu deinem Leben passen",
+          "desc": "Lege individuelle Kalorien- und Makroziele passend zu deinem Plan fest."
+        },
+        "insights": {
+          "label": "Erkenntnisse, die dir beim Wachsen helfen",
+          "desc": "Bleib fokussiert mit einer täglichen Serie und Ernährungstrends."
+        }
+      },
+      "starting": "Wird gestartet...",
+      "tryFree": "7 Tage kostenlos testen",
+      "noThanks": "Nein, danke",
+      "disclaimer": "Demo-Modus: Es ist keine Zahlungsmethode erforderlich und es wird nichts berechnet — das Starten der Testphase schaltet Pro auf diesem Gerät nur für 7 Tage zu Testzwecken frei. Richte vor der Veröffentlichung eine echte Abrechnung ein."
+    }
+  },
+  "activityLevel": {
+    "full": {
+      "sedentary": "Sitzend (wenig oder keine Bewegung)",
+      "light": "Leicht aktiv (1-3 Tage/Woche)",
+      "moderate": "Mäßig aktiv (3-5 Tage/Woche)",
+      "active": "Aktiv (6-7 Tage/Woche)",
+      "veryActive": "Sehr aktiv (Sportler / körperliche Arbeit)"
+    },
+    "short": {
+      "sedentary": "Sitzend",
+      "light": "Leicht",
+      "moderate": "Mäßig",
+      "active": "Aktiv",
+      "veryActive": "Sehr aktiv"
+    }
+  },
+  "paywall": {
+    "purchaseFailedTitle": "Kauf fehlgeschlagen",
+    "subtitle": "Schalte den schnellsten Weg frei, Mahlzeiten einzutragen.",
+    "features": {
+      "scans": {
+        "label": "Unbegrenzte Foto-Scans",
+        "desc": "Der kostenlose Plan umfasst 1 KI-Foto-Scan pro Tag — Pro entfernt das Limit."
+      },
+      "favorites": {
+        "label": "Lieblingsmahlzeiten speichern",
+        "desc": "Trage Mahlzeiten, die du oft isst, mit einem Tipp erneut ein, ohne erneut zu tippen."
+      },
+      "export": {
+        "label": "Deine Daten exportieren",
+        "desc": "Lade deinen kompletten Mahlzeiten- und Gewichtsverlauf als CSV-Datei herunter."
+      },
+      "beforeAfter": {
+        "label": "Vorher-Nachher-Fotos",
+        "desc": "Speichere ein Foto am Anfang und ein weiteres bei Erreichen deines Ziels, nebeneinander."
+      },
+      "trends": {
+        "label": "Kalorientrends",
+        "desc": "Sieh deine täglichen Kalorien der letzten zwei Wochen im Vergleich zu deinem Ziel auf einen Blick."
+      },
+      "measurements": {
+        "label": "Körpermaße",
+        "desc": "Verfolge Taille, Brust, Hüfte, Arme und Oberschenkel über die Zeit, mit einer Trendlinie für jedes."
+      }
+    },
+    "monthly": "Monatlich",
+    "processing": "Wird verarbeitet...",
+    "notNow": "Nicht jetzt",
+    "disclaimer": "Demo-Modus: Dieser Bildschirm ist noch nicht mit einem echten Zahlungsabwickler verbunden, daher schaltet ein Tipp auf Weiter Pro nur auf diesem Gerät zu Testzwecken frei. Richte hier Play Billing ein, bevor du veröffentlichst."
+  },
+  "beforeAfter": {
+    "kgValue": "{{kg}} kg",
+    "addPhotoOf": "{{label}}-Foto hinzufügen",
+    "addPhotoActionTitle": "Foto hinzufügen",
+    "takePhoto": "Foto aufnehmen",
+    "chooseFromLibrary": "Aus der Galerie wählen",
+    "removePhotoTitle": "Foto entfernen",
+    "removePhotoMessage": "Dieses Fortschrittsfoto entfernen?",
+    "lockedTitle": "Vorher-Nachher ist eine Pro-Funktion",
+    "lockedSub": "Speichere ein Foto beim Start und ein weiteres, wenn du dein Ziel erreichst.",
+    "title": "Vorher & Nachher",
+    "subtitle": "Mach eins, wenn du startest, und ein weiteres, sobald du dein Ziel erreichst.",
+    "before": "Vorher",
+    "after": "Nachher",
+    "deltaKgBetweenPhotos": "{{delta}} kg zwischen den Fotos"
+  },
+  "measurements": {
+    "lockedTitle": "Körpermaße sind eine Pro-Funktion",
+    "lockedSub": "Verfolge Taille, Brust, Hüfte, Arme und Oberschenkel über die Zeit, mit einer Trendlinie für jedes.",
+    "title": "Körpermaße",
+    "type": {
+      "waist": "Taille",
+      "chest": "Brust",
+      "hips": "Hüfte",
+      "arms": "Arme",
+      "thighs": "Oberschenkel"
+    },
+    "cmValue": "{{cm}} cm",
+    "current": "Aktuell",
+    "trendHint": "Erfasse {{type}} ein paar Mal, um eine Trendlinie zu sehen.",
+    "formHint": "Lasse ein Feld leer, um es heute zu überspringen.",
+    "saveMeasurements": "Maße speichern"
+  },
+  "calorieTrendChart": {
+    "daysAgo": "Vor {{count}} Tagen",
+    "atOrUnderGoal": "Im oder unter dem Ziel",
+    "overGoal": "Über dem Ziel"
+  },
+  "exerciseProgress": {
+    "lockedTitle": "Übungsfortschritt ist eine Pro-Funktion",
+    "lockedSub": "Verfolge dein Höchstgewicht für jede Übung über die Zeit, mit einer Trendlinie für jede.",
+    "title": "Übungsfortschritt",
+    "emptyHint": "Erfasse eine Kraftübung mit einem Gewicht, um hier deinen Fortschritt zu verfolgen.",
+    "topSet": "Bester Satz",
+    "sinceFirstLog": "Seit erstem Eintrag",
+    "kgValue": "{{kg}} kg",
+    "trendHint": "Erfasse {{name}} noch ein paar Mal mehr, um eine Trendlinie zu sehen.",
+    "thisExerciseFallback": "diese Übung"
+  },
+  "heartRate": {
+    "justNow": "gerade jetzt",
+    "minAgo": "vor {{count}} Min.",
+    "hAgo": "vor {{count}}h",
+    "errors": {
+      "readFailed": "Herzfrequenzdaten konnten nicht gelesen werden.",
+      "connectFailed": "Beim Verbinden ist etwas schiefgelaufen."
+    },
+    "permissionNotGranted": "Die Berechtigung für die Herzfrequenz wurde in Health Connect nicht erteilt.",
+    "connectSmartwatch": "Verbinde deine Smartwatch",
+    "connectSub": "Synchronisiere die Herzfrequenz von Wear OS, Galaxy Watch, Mi Band und mehr über Health Connect.",
+    "connectingEllipsis": "Wird verbunden...",
+    "title": "Herzfrequenz",
+    "noReadingYet": "In den letzten 24h wurde noch keine Herzfrequenz synchronisiert — stelle sicher, dass deine Uhren-App mit Health Connect synchronisiert."
+  },
+  "reminders": {
+    "notificationsOffTitle": "Benachrichtigungen sind deaktiviert",
+    "notificationsOffMessage": "Aktiviere Benachrichtigungen für diese App in den Telefoneinstellungen, um Erinnerungen zu nutzen.",
+    "couldNotSetTitle": "Erinnerung konnte nicht gesetzt werden",
+    "title": "Erinnerungen",
+    "notSupportedBody": "Erinnerungen benötigen einen echten App-Build, um auf Android zu funktionieren — sie können hier noch nicht innerhalb von Expo Go laufen. Das funktioniert, sobald die App richtig gebaut wird.",
+    "noneYet": "Noch keine Erinnerungen — lege eine für Wasser, Training, Essensvorbereitung, alles an.",
+    "dailyAt": "{{time}} täglich",
+    "remindMeTo": "Erinnere mich an...",
+    "remindPlaceholder": "z. B. Wasser trinken",
+    "saveReminder": "Erinnerung speichern"
+  },
+  "weightChart": {
+    "emptyMessage": "Erfasse dein Gewicht ein paar Mal, um eine Trendlinie zu sehen."
+  },
+  "simpleLineChart": {
+    "defaultEmptyMessage": "Erfasse dies ein paar Mal, um eine Trendlinie zu sehen."
+  },
+  "errors": {
+    "somethingWrong": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  }
+}

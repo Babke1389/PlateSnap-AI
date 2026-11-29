@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card } from '../../src/components/Card';
@@ -11,6 +12,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 
 export default function Diary() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { mealsForDate, totalsForDate, removeMeal, effectiveTargets } = useStore();
   const [dateISO, setDateISO] = useState(todayISO());
 
@@ -19,9 +21,9 @@ export default function Diary() {
   const goals = effectiveTargets();
 
   const confirmDelete = (id: string, desc: string) => {
-    Alert.alert('Remove meal', `Remove "${desc}" from your diary?`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: () => removeMeal(id) },
+    Alert.alert(t('diary.removeMealTitle'), t('diary.removeMealMessage', { desc }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.remove'), style: 'destructive', onPress: () => removeMeal(id) },
     ]);
   };
 
@@ -39,15 +41,15 @@ export default function Diary() {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <Card style={styles.summaryCard}>
-          <SummaryStat label="Calories" value={totals.calories} color={colors.lime} target={goals.calories} />
-          <SummaryStat label="Protein" value={totals.proteinG} color={colors.protein} unit="g" />
-          <SummaryStat label="Carbs" value={totals.carbsG} color={colors.carbs} unit="g" />
-          <SummaryStat label="Fat" value={totals.fatG} color={colors.fat} unit="g" />
+          <SummaryStat label={t('common.calories')} value={totals.calories} color={colors.lime} target={goals.calories} />
+          <SummaryStat label={t('common.protein')} value={totals.proteinG} color={colors.protein} unit="g" />
+          <SummaryStat label={t('common.carbs')} value={totals.carbsG} color={colors.carbs} unit="g" />
+          <SummaryStat label={t('common.fat')} value={totals.fatG} color={colors.fat} unit="g" />
         </Card>
 
         {meals.length === 0 ? (
           <Card style={{ marginTop: spacing.md }}>
-            <Text style={styles.emptyText}>No meals logged on this day.</Text>
+            <Text style={styles.emptyText}>{t('diary.noMealsOnThisDay')}</Text>
           </Card>
         ) : (
           meals.map((meal) => (
@@ -71,7 +73,7 @@ export default function Diary() {
                 <Text style={styles.mealDesc}>{meal.description}</Text>
                 {meal.mealType ? <MealTypeBadge type={meal.mealType} /> : null}
                 <Text style={styles.mealMeta}>
-                  P {meal.proteinG}g · C {meal.carbsG}g · F {meal.fatG}g
+                  {t('common.macroAbbrev', { p: meal.proteinG, c: meal.carbsG, f: meal.fatG })}
                 </Text>
               </View>
               <Text style={styles.mealCals}>{meal.calories}</Text>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 import { WeightEntry } from '../lib/types';
@@ -11,13 +12,14 @@ interface Props {
 }
 
 export function WeightChart({ entries, goalWeightKg, height = 180 }: Props) {
+  const { t } = useTranslation();
   const width = 320;
   const padding = 16;
 
   if (entries.length < 2) {
     return (
       <View style={[styles.empty, { height }]}>
-        <Text style={styles.emptyText}>Log your weight a couple of times to see a trend line.</Text>
+        <Text style={styles.emptyText}>{t('weightChart.emptyMessage')}</Text>
       </View>
     );
   }

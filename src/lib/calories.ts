@@ -1,4 +1,19 @@
+import i18n from '../i18n';
 import { ActivityLevel, GoalDirection, MealType, Profile, Sex, Targets } from './types';
+
+const LOCALE_TAG: Record<string, string> = {
+  en: 'en-US',
+  sr: 'sr-RS',
+  es: 'es-ES',
+  de: 'de-DE',
+  fr: 'fr-FR',
+};
+
+/** The full locale tag (e.g. 'sr-RS') matching the app's current language,
+ * for native Intl/Date formatting — falls back to 'en-US'. */
+export function currentLocaleTag(): string {
+  return LOCALE_TAG[i18n.language] ?? 'en-US';
+}
 
 const ACTIVITY_MULTIPLIER: Record<ActivityLevel, number> = {
   sedentary: 1.2,
@@ -6,14 +21,6 @@ const ACTIVITY_MULTIPLIER: Record<ActivityLevel, number> = {
   moderate: 1.55,
   active: 1.725,
   veryActive: 1.9,
-};
-
-export const ACTIVITY_LABEL: Record<ActivityLevel, string> = {
-  sedentary: 'Sedentary (little or no exercise)',
-  light: 'Lightly active (1-3 days/week)',
-  moderate: 'Moderately active (3-5 days/week)',
-  active: 'Active (6-7 days/week)',
-  veryActive: 'Very active (athlete / physical job)',
 };
 
 // Mifflin-St Jeor equation
@@ -123,9 +130,9 @@ export function addDaysISO(dateISO: string, delta: number): string {
 
 export function formatDayLabel(dateISO: string): string {
   const today = todayISO();
-  if (dateISO === today) return 'Today';
-  if (dateISO === addDaysISO(today, -1)) return 'Yesterday';
-  return new Date(dateISO + 'T00:00:00').toLocaleDateString('en-US', {
+  if (dateISO === today) return i18n.t('common.today');
+  if (dateISO === addDaysISO(today, -1)) return i18n.t('common.yesterday');
+  return new Date(dateISO + 'T00:00:00').toLocaleDateString(currentLocaleTag(), {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

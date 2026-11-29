@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesPackage } from 'react-native-purchases';
@@ -15,43 +16,21 @@ import {
 import { useStore } from '../src/lib/store';
 import { colors, font, radius, spacing } from '../src/theme';
 
-const FEATURES = [
-  {
-    icon: 'camera',
-    label: 'Unlimited photo scans',
-    desc: 'Free plan includes 1 AI photo scan per day — Pro removes the limit.',
-  },
-  {
-    icon: 'star',
-    label: 'Save favorite meals',
-    desc: 'One-tap re-log meals you eat often, no retyping.',
-  },
-  {
-    icon: 'share-outline',
-    label: 'Export your data',
-    desc: 'Download your full meal & weight history as a CSV file.',
-  },
-  {
-    icon: 'images',
-    label: 'Before & After photos',
-    desc: 'Save a photo at the start and another at your goal, side by side.',
-  },
-  {
-    icon: 'stats-chart',
-    label: 'Calorie trends',
-    desc: 'See your daily calories over the last two weeks against your goal, at a glance.',
-  },
-  {
-    icon: 'body',
-    label: 'Body measurements',
-    desc: 'Track waist, chest, hips, arms and thighs over time, with a trend line for each.',
-  },
-] as const;
+const FEATURE_KEYS = ['scans', 'favorites', 'export', 'beforeAfter', 'trends', 'measurements'] as const;
+const FEATURE_ICON: Record<(typeof FEATURE_KEYS)[number], string> = {
+  scans: 'camera',
+  favorites: 'star',
+  export: 'share-outline',
+  beforeAfter: 'images',
+  trends: 'stats-chart',
+  measurements: 'body',
+};
 
 const purchasesConfigured = isPurchasesConfigured();
 
 export default function Paywall() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { setPro } = useStore();
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loadingOffer, setLoadingOffer] = useState(purchasesConfigured);
@@ -78,7 +57,7 @@ export default function Paywall() {
       router.back();
     } catch (err) {
       if (!isUserCancelledError(err)) {
-        Alert.alert('Purchase failed', getErrorMessage(err));
+        Alert.alert(t('paywall.purchaseFailedTitle'), getErrorMessage(err));
       }
     } finally {
       setPurchasing(false);
@@ -98,42 +77,38 @@ export default function Paywall() {
           <Ionicons name="sparkles" size={32} color={colors.lime} />
         </View>
         <Text style={styles.title}>Platesnap AI Pro</Text>
-        <Text style={styles.subtitle}>Unlock the fastest way to log meals.</Text>
+        <Text style={styles.subtitle}>{t('paywall.subtitle')}</Text>
 
         <View style={styles.features}>
-          {FEATURES.map((f) => (
-            <View key={f.label} style={styles.featureRow}>
+          {FEATURE_KEYS.map((key) => (
+            <View key={key} style={styles.featureRow}>
               <View style={styles.featureIcon}>
-                <Ionicons name={f.icon as any} size={18} color={colors.lime} />
+                <Ionicons name={FEATURE_ICON[key] as any} size={18} color={colors.lime} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.featureLabel}>{f.label}</Text>
-                <Text style={styles.featureDesc}>{f.desc}</Text>
+                <Text style={styles.featureLabel}>{t(`paywall.features.${key}.label`)}</Text>
+                <Text style={styles.featureDesc}>{t(`paywall.features.${key}.desc`)}</Text>
               </View>
             </View>
           ))}
         </View>
 
         <View style={styles.priceCard}>
-          <Text style={styles.priceLabel}>{pkg?.packageType ?? 'Monthly'}</Text>
+          <Text style={styles.priceLabel}>{pkg?.packageType ?? t('paywall.monthly')}</Text>
           <Text style={styles.price}>{priceLabel}</Text>
         </View>
 
         <Button
-          label={purchasing ? 'Processing...' : 'Continue'}
+          label={purchasing ? t('paywall.processing') : t('common.continue')}
           onPress={onSubscribe}
           loading={purchasing}
           disabled={purchasesConfigured && (loadingOffer || !pkg)}
           style={{ marginTop: spacing.lg }}
         />
-        <Button label="Not now" variant="ghost" onPress={() => router.back()} />
+        <Button label={t('paywall.notNow')} variant="ghost" onPress={() => router.back()} />
 
         {!purchasesConfigured ? (
-          <Text style={styles.disclaimer}>
-            Demo mode: this screen isn't connected to a real payment processor yet, so tapping
-            Continue just unlocks Pro on this device for testing. Wire up Play Billing here before
-            shipping.
-          </Text>
+          <Text style={styles.disclaimer}>{t('paywall.disclaimer')}</Text>
         ) : null}
       </ScrollView>
     </SafeAreaView>

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import { useStore } from '../lib/store';
@@ -35,6 +36,7 @@ function PhotoSlot({
   onAdd: () => void;
   onClear: () => void;
 }) {
+  const { t } = useTranslation();
   if (photo) {
     return (
       <View style={styles.slot}>
@@ -43,7 +45,7 @@ function PhotoSlot({
           <Ionicons name="close" size={14} color="#fff" />
         </Pressable>
         <View style={styles.slotBadge}>
-          <Text style={styles.slotBadgeText}>{Math.round(photo.weightKg)} kg</Text>
+          <Text style={styles.slotBadgeText}>{t('beforeAfter.kgValue', { kg: Math.round(photo.weightKg) })}</Text>
         </View>
         <Text style={styles.slotLabel}>{label}</Text>
       </View>
@@ -53,39 +55,40 @@ function PhotoSlot({
   return (
     <Pressable style={[styles.slot, styles.slotEmpty]} onPress={onAdd}>
       <Ionicons name="add-circle-outline" size={28} color={colors.textFaint} />
-      <Text style={styles.slotEmptyText}>Add {label.toLowerCase()} photo</Text>
+      <Text style={styles.slotEmptyText}>{t('beforeAfter.addPhotoOf', { label: label.toLowerCase() })}</Text>
     </Pressable>
   );
 }
 
 export function BeforeAfterPhotos() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { isPro, beforePhoto, afterPhoto, setProgressPhoto, clearProgressPhoto } = useStore();
 
   const choosePhoto = (which: 'before' | 'after') => {
-    Alert.alert('Add photo', undefined, [
+    Alert.alert(t('beforeAfter.addPhotoActionTitle'), undefined, [
       {
-        text: 'Take photo',
+        text: t('beforeAfter.takePhoto'),
         onPress: async () => {
           const uri = await pickImage(true);
           if (uri) setProgressPhoto(which, uri);
         },
       },
       {
-        text: 'Choose from library',
+        text: t('beforeAfter.chooseFromLibrary'),
         onPress: async () => {
           const uri = await pickImage(false);
           if (uri) setProgressPhoto(which, uri);
         },
       },
-      { text: 'Cancel', style: 'cancel' },
+      { text: t('common.cancel'), style: 'cancel' },
     ]);
   };
 
   const confirmClear = (which: 'before' | 'after') => {
-    Alert.alert('Remove photo', 'Remove this progress photo?', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: () => clearProgressPhoto(which) },
+    Alert.alert(t('beforeAfter.removePhotoTitle'), t('beforeAfter.removePhotoMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.remove'), style: 'destructive', onPress: () => clearProgressPhoto(which) },
     ]);
   };
 
@@ -96,30 +99,26 @@ export function BeforeAfterPhotos() {
     return (
       <Card style={styles.lockedCard}>
         <Ionicons name="lock-closed" size={28} color={colors.orange} />
-        <Text style={styles.lockedTitle}>Before & After is a Pro feature</Text>
-        <Text style={styles.lockedSub}>
-          Save a photo when you start and another when you hit your goal, side by side.
-        </Text>
-        <Button label="Unlock Pro" onPress={() => router.push('/paywall')} />
+        <Text style={styles.lockedTitle}>{t('beforeAfter.lockedTitle')}</Text>
+        <Text style={styles.lockedSub}>{t('beforeAfter.lockedSub')}</Text>
+        <Button label={t('common.unlockPro')} onPress={() => router.push('/paywall')} />
       </Card>
     );
   }
 
   return (
     <Card>
-      <Text style={styles.title}>Before & After</Text>
-      <Text style={styles.subtitle}>
-        Snap one when you start, and another once you hit your goal.
-      </Text>
+      <Text style={styles.title}>{t('beforeAfter.title')}</Text>
+      <Text style={styles.subtitle}>{t('beforeAfter.subtitle')}</Text>
       <View style={styles.row}>
         <PhotoSlot
-          label="Before"
+          label={t('beforeAfter.before')}
           photo={beforePhoto}
           onAdd={() => choosePhoto('before')}
           onClear={() => confirmClear('before')}
         />
         <PhotoSlot
-          label="After"
+          label={t('beforeAfter.after')}
           photo={afterPhoto}
           onAdd={() => choosePhoto('after')}
           onClear={() => confirmClear('after')}
@@ -127,8 +126,7 @@ export function BeforeAfterPhotos() {
       </View>
       {delta !== null ? (
         <Text style={[styles.delta, { color: delta <= 0 ? colors.lime : colors.orange }]}>
-          {delta > 0 ? '+' : ''}
-          {delta} kg between photos
+          {t('beforeAfter.deltaKgBetweenPhotos', { delta: `${delta > 0 ? '+' : ''}${delta}` })}
         </Text>
       ) : null}
     </Card>

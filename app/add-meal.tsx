@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   KeyboardAvoidingView,
@@ -45,11 +46,12 @@ import { MealAnalysis } from '../src/lib/types-ai';
 import { colors, font, radius, spacing } from '../src/theme';
 
 function MicrosSummary({ micros }: { micros: MicronutrientValues }) {
+  const { t } = useTranslation();
   const entries = NUTRIENT_KEYS.filter((k) => micros[k] != null);
   if (entries.length === 0) return null;
   return (
     <View style={styles.microsWrap}>
-      <Text style={styles.microsTitle}>Nutrition details</Text>
+      <Text style={styles.microsTitle}>{t('addMeal.nutritionDetails')}</Text>
       <View style={styles.microsGrid}>
         {entries.map((k) => (
           <View key={k} style={styles.microChip}>
@@ -64,13 +66,6 @@ function MicrosSummary({ micros }: { micros: MicronutrientValues }) {
   );
 }
 
-const MEAL_TYPE_OPTIONS: { label: string; value: MealType }[] = [
-  { label: 'Breakfast', value: 'breakfast' },
-  { label: 'Lunch', value: 'lunch' },
-  { label: 'Dinner', value: 'dinner' },
-  { label: 'Snack', value: 'snack' },
-];
-
 const textAiConfigured = isTextAiConfigured();
 const photoAiConfigured = isPhotoAiConfigured();
 
@@ -78,6 +73,7 @@ type Mode = 'text' | 'photo' | 'manual' | 'barcode';
 
 export default function AddMeal() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { date: dateParam } = useLocalSearchParams<{ date?: string }>();
   const targetDate = typeof dateParam === 'string' ? dateParam : undefined;
   const [logDateISO, setLogDateISO] = useState(() => targetDate ?? todayISO());
@@ -107,6 +103,13 @@ export default function AddMeal() {
   const [barcodeError, setBarcodeError] = useState<string | null>(null);
   const scannedRef = useRef(false);
 
+  const MEAL_TYPE_OPTIONS: { label: string; value: MealType }[] = [
+    { label: t('mealType.breakfast'), value: 'breakfast' },
+    { label: t('mealType.lunch'), value: 'lunch' },
+    { label: t('mealType.dinner'), value: 'dinner' },
+    { label: t('mealType.snack'), value: 'snack' },
+  ];
+
   const photoScansUsedToday = photoScansToday();
   const canUsePhotoFree = photoScansUsedToday < FREE_DAILY_PHOTO_SCANS;
   const canUsePhoto = isPro || canUsePhotoFree;
@@ -134,8 +137,8 @@ export default function AddMeal() {
     } catch (err) {
       setBarcodeError(
         err instanceof ProductNotFoundError
-          ? "Couldn't find this product in the database — try Manual entry instead."
-          : getErrorMessage(err, 'Something went wrong looking up this barcode.')
+          ? t('addMeal.barcodeNotFound')
+          : getErrorMessage(err, t('addMeal.errors.barcodeLookupFailed'))
       );
     } finally {
       setBarcodeLoading(false);
@@ -198,7 +201,7 @@ export default function AddMeal() {
       const analysis = await analyzeMealText(description.trim());
       setResult(analysis);
     } catch (err) {
-      setErrorText(getErrorMessage(err, 'Something went wrong analyzing this.'));
+      setErrorText(getErrorMessage(err, t('addMeal.errors.analyzeTextFailed')));
     } finally {
       setLoading(false);
     }
@@ -238,10 +241,10 @@ export default function AddMeal() {
       recordPhotoScan();
     } catch (err) {
       if (err instanceof NoFoodDetectedError) {
-        setErrorText("Didn't spot any food in this photo — try a clearer shot of your plate.");
+        setErrorText(t('addMeal.noFoodDetected'));
         recordPhotoScan();
       } else {
-        setErrorText(getErrorMessage(err, 'Something went wrong analyzing this photo.'));
+        setErrorText(getErrorMessage(err, t('addMeal.errors.analyzePhotoFailed')));
       }
     } finally {
       setLoading(false);
@@ -305,7 +308,7 @@ export default function AddMeal() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.title}>Add a meal</Text>
+          <Text style={styles.title}>{t('addMeal.title')}</Text>
           <Pressable
             style={styles.dateToggle}
             onPress={() => setShowDatePicker((v) => !v)}
@@ -313,7 +316,7 @@ export default function AddMeal() {
           >
             <Ionicons name="calendar-outline" size={13} color={colors.textFaint} />
             <Text style={styles.headerSubtitle}>
-              Logging to {logDateISO === todayISO() ? 'Today' : formatDayLabel(logDateISO)}
+              {t('common.loggingTo', { day: formatDayLabel(logDateISO) })}
             </Text>
             <Ionicons
               name={showDatePicker ? 'chevron-up' : 'chevron-down'}
@@ -338,10 +341,10 @@ export default function AddMeal() {
 
           <Segmented
             options={[
-              { label: 'Describe', value: 'text' },
-              { label: 'Manual', value: 'manual' },
-              { label: canUsePhoto ? 'Photo' : 'Photo (Pro)', value: 'photo' },
-              { label: 'Barcode', value: 'barcode' },
+              { label: t('addMeal.mode.describe'), value: 'text' },
+              { label: t('addMeal.mode.manual'), value: 'manual' },
+              { label: canUsePhoto ? t('addMeal.mode.photo') : t('addMeal.mode.photoPro'), value: 'photo' },
+              { label: t('addMeal.mode.barcode'), value: 'barcode' },
             ]}
             value={mode}
             onChange={(m) => {
@@ -351,7 +354,7 @@ export default function AddMeal() {
           />
 
           <View style={{ marginTop: spacing.md }}>
-            <Text style={styles.label}>When</Text>
+            <Text style={styles.label}>{t('addMeal.when')}</Text>
             <Segmented options={MEAL_TYPE_OPTIONS} value={mealType} onChange={setMealType} accent={colors.blue} />
           </View>
 
@@ -359,24 +362,22 @@ export default function AddMeal() {
             {mode === 'text' ? (
               <>
                 <TextField
-                  label="What did you eat?"
-                  placeholder="e.g. Grilled chicken breast, rice and steamed broccoli"
+                  label={t('addMeal.whatDidYouEat')}
+                  placeholder={t('addMeal.textPlaceholder')}
                   multiline
                   numberOfLines={4}
                   style={{ minHeight: 90, textAlignVertical: 'top' }}
                   value={description}
-                  onChangeText={(t) => {
-                    setDescription(t);
+                  onChangeText={(txt) => {
+                    setDescription(txt);
                     setResult(null);
                   }}
                 />
                 <Text style={styles.hint}>
-                  {textAiConfigured
-                    ? 'Analyzed by AI for a real estimate — still approximate, not gram-exact.'
-                    : 'Matches common foods from a lookup table for a rough estimate — not a real nutrition database. For exact numbers, use "Manual" instead.'}
+                  {textAiConfigured ? t('addMeal.hintAiText') : t('addMeal.hintNoAiText')}
                 </Text>
                 <Button
-                  label={loading ? 'Analyzing...' : 'Analyze'}
+                  label={loading ? t('addMeal.analyzingEllipsis') : t('common.analyze')}
                   onPress={onAnalyzeText}
                   disabled={!description.trim()}
                   loading={loading}
@@ -387,7 +388,7 @@ export default function AddMeal() {
               <>
                 {isPro && favorites.length > 0 ? (
                   <View style={{ marginBottom: spacing.md }}>
-                    <Text style={styles.favoritesLabel}>Favorites — tap to log instantly</Text>
+                    <Text style={styles.favoritesLabel}>{t('addMeal.favoritesTapToLog')}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                         {favorites.map((fav) => (
@@ -399,7 +400,9 @@ export default function AddMeal() {
                             <Text style={styles.favoriteChipTitle} numberOfLines={1}>
                               {fav.description}
                             </Text>
-                            <Text style={styles.favoriteChipCals}>{fav.calories} kcal</Text>
+                            <Text style={styles.favoriteChipCals}>
+                              {t('addMeal.favoriteKcal', { cal: fav.calories })}
+                            </Text>
                           </Pressable>
                         ))}
                       </View>
@@ -408,20 +411,18 @@ export default function AddMeal() {
                 ) : !isPro ? (
                   <Card style={styles.infoCard}>
                     <Ionicons name="star" size={16} color={colors.lime} />
-                    <Text style={styles.infoText}>
-                      Pro unlocks saving meals as favorites for instant one-tap re-logging.
-                    </Text>
+                    <Text style={styles.infoText}>{t('addMeal.proFavoritesInfo')}</Text>
                   </Card>
                 ) : null}
                 <TextField
-                  label="What did you eat?"
-                  placeholder="e.g. Protein pudding"
+                  label={t('addMeal.whatDidYouEat')}
+                  placeholder={t('addMeal.manualPlaceholder')}
                   value={manualDesc}
                   onChangeText={setManualDesc}
                 />
                 <TextField
-                  label="Calories"
-                  placeholder="e.g. 160"
+                  label={t('common.calories')}
+                  placeholder="160"
                   keyboardType="number-pad"
                   suffix="kcal"
                   value={manualCals}
@@ -430,7 +431,7 @@ export default function AddMeal() {
                 <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                   <View style={{ flex: 1 }}>
                     <TextField
-                      label="Protein"
+                      label={t('common.protein')}
                       placeholder="20"
                       keyboardType="number-pad"
                       suffix="g"
@@ -440,7 +441,7 @@ export default function AddMeal() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <TextField
-                      label="Carbs"
+                      label={t('common.carbs')}
                       placeholder="0"
                       keyboardType="number-pad"
                       suffix="g"
@@ -450,7 +451,7 @@ export default function AddMeal() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <TextField
-                      label="Fat"
+                      label={t('common.fat')}
                       placeholder="0"
                       keyboardType="number-pad"
                       suffix="g"
@@ -469,20 +470,18 @@ export default function AddMeal() {
                       size={18}
                       color={saveAsFavorite ? colors.lime : colors.textFaint}
                     />
-                    <Text style={styles.favoriteToggleText}>Save as favorite for next time</Text>
+                    <Text style={styles.favoriteToggleText}>{t('addMeal.saveAsFavorite')}</Text>
                   </Pressable>
                 ) : null}
-                <Button label="Log this meal" onPress={onLogManual} disabled={!canLogManual} />
+                <Button label={t('addMeal.logThisMeal')} onPress={onLogManual} disabled={!canLogManual} />
               </>
             ) : mode === 'barcode' ? (
               !permission ? null : !permission.granted ? (
                 <Card style={styles.lockedCard}>
                   <Ionicons name="barcode" size={28} color={colors.orange} />
-                  <Text style={styles.lockedTitle}>Camera access needed</Text>
-                  <Text style={styles.lockedSub}>
-                    Allow camera access to scan a product's barcode.
-                  </Text>
-                  <Button label="Grant camera access" onPress={requestPermission} />
+                  <Text style={styles.lockedTitle}>{t('addMeal.cameraAccessNeeded')}</Text>
+                  <Text style={styles.lockedSub}>{t('addMeal.cameraAccessSub')}</Text>
+                  <Button label={t('addMeal.grantCameraAccess')} onPress={requestPermission} />
                 </Card>
               ) : barcodeError ? (
                 <ErrorCard message={barcodeError} />
@@ -494,7 +493,7 @@ export default function AddMeal() {
                   ) : null}
                   <View style={{ width: '100%', marginTop: spacing.md }}>
                     <TextField
-                      label="Amount eaten"
+                      label={t('addMeal.amountEaten')}
                       keyboardType="number-pad"
                       suffix="g"
                       value={barcodeGrams}
@@ -503,13 +502,21 @@ export default function AddMeal() {
                   </View>
                   <Text style={styles.resultCals}>{barcodeScaled.calories} kcal</Text>
                   <Text style={styles.resultMacros}>
-                    Protein {barcodeScaled.proteinG}g · Carbs {barcodeScaled.carbsG}g · Fat{' '}
-                    {barcodeScaled.fatG}g
+                    {t('addMeal.macroLine', {
+                      p: barcodeScaled.proteinG,
+                      c: barcodeScaled.carbsG,
+                      f: barcodeScaled.fatG,
+                    })}
                   </Text>
                   <Text style={styles.resultDisclaimer}>
-                    Per 100g: {barcodeProduct.per100g.calories} kcal · P {barcodeProduct.per100g.proteinG}g
-                    · C {barcodeProduct.per100g.carbsG}g · F {barcodeProduct.per100g.fatG}g — from Open
-                    Food Facts.
+                    {t('addMeal.per100g', {
+                      cal: barcodeProduct.per100g.calories,
+                      macros: t('common.macroAbbrev', {
+                        p: barcodeProduct.per100g.proteinG,
+                        c: barcodeProduct.per100g.carbsG,
+                        f: barcodeProduct.per100g.fatG,
+                      }),
+                    })}
                   </Text>
                   {isPro ? (
                     <Pressable style={styles.favoriteToggle} onPress={() => setSaveAsFavorite((v) => !v)}>
@@ -518,16 +525,16 @@ export default function AddMeal() {
                         size={18}
                         color={saveAsFavorite ? colors.lime : colors.textFaint}
                       />
-                      <Text style={styles.favoriteToggleText}>Save as favorite for next time</Text>
+                      <Text style={styles.favoriteToggleText}>{t('addMeal.saveAsFavorite')}</Text>
                     </Pressable>
                   ) : null}
                   <Button
-                    label="Log this meal"
+                    label={t('addMeal.logThisMeal')}
                     onPress={onLogBarcode}
                     disabled={barcodeGramsNum <= 0}
                     style={{ marginTop: spacing.md }}
                   />
-                  <Button label="Scan a different product" variant="ghost" onPress={rescanBarcode} />
+                  <Button label={t('addMeal.scanDifferentProduct')} variant="ghost" onPress={rescanBarcode} />
                 </Card>
               ) : (
                 <>
@@ -543,47 +550,38 @@ export default function AddMeal() {
                     <View style={styles.scannerFrame} pointerEvents="none" />
                   </View>
                   <Text style={styles.hint}>
-                    {barcodeLoading
-                      ? 'Looking up product...'
-                      : "Point your camera at a product's barcode."}
+                    {barcodeLoading ? t('addMeal.lookingUpProduct') : t('addMeal.pointCameraAtBarcode')}
                   </Text>
                 </>
               )
             ) : !canUsePhoto ? (
               <Card style={styles.lockedCard}>
                 <Ionicons name="lock-closed" size={28} color={colors.orange} />
-                <Text style={styles.lockedTitle}>You've used today's free photo scan</Text>
+                <Text style={styles.lockedTitle}>{t('addMeal.freePhotoScanUsed')}</Text>
                 <Text style={styles.lockedSub}>
-                  Free plan includes {FREE_DAILY_PHOTO_SCANS} photo scan per day. Upgrade to Pro
-                  for unlimited scans, or come back tomorrow.
+                  {t('addMeal.freePhotoScanUsedSub', { count: FREE_DAILY_PHOTO_SCANS })}
                 </Text>
-                <Button label="Upgrade to Pro" onPress={() => router.push('/paywall')} />
+                <Button label={t('common.upgradeToPro')} onPress={() => router.push('/paywall')} />
               </Card>
             ) : (
               <>
                 {photoAiConfigured ? (
                   <Card style={styles.infoCard}>
                     <Ionicons name="sparkles" size={18} color={colors.lime} />
-                    <Text style={styles.infoText}>
-                      AI photo scanning is on — it'll check whether there's food in the photo and
-                      estimate calories and macros from what it sees.
-                    </Text>
+                    <Text style={styles.infoText}>{t('addMeal.aiPhotoScanningOn')}</Text>
                   </Card>
                 ) : (
                   <Card style={styles.warnCard}>
                     <Ionicons name="warning" size={18} color={colors.orange} />
-                    <Text style={styles.warnText}>
-                      Demo mode: photo scanning isn't connected to a real vision AI yet, so it can't
-                      actually see what's in your photo (or notice when there's no food at all) —
-                      the number below is a placeholder guess. Use "Describe" or "Manual" for
-                      anything you need to be accurate.
-                    </Text>
+                    <Text style={styles.warnText}>{t('addMeal.demoPhotoWarning')}</Text>
                   </Card>
                 )}
                 {!isPro ? (
                   <Text style={styles.freeScanNote}>
-                    This is your free photo scan for today ({photoScansUsedToday}/
-                    {FREE_DAILY_PHOTO_SCANS} used) — more scans need Pro.
+                    {t('addMeal.freeScanNote', {
+                      used: photoScansUsedToday,
+                      total: FREE_DAILY_PHOTO_SCANS,
+                    })}
                   </Text>
                 ) : null}
                 {photoUri ? (
@@ -592,15 +590,15 @@ export default function AddMeal() {
                   <View style={styles.photoButtons}>
                     <Pressable style={styles.photoBtn} onPress={() => pickPhoto(true)}>
                       <Ionicons name="camera" size={26} color={colors.textPrimary} />
-                      <Text style={styles.photoBtnLabel}>Take photo</Text>
+                      <Text style={styles.photoBtnLabel}>{t('addMeal.takePhoto')}</Text>
                     </Pressable>
                     <Pressable style={styles.photoBtn} onPress={() => pickPhoto(false)}>
                       <Ionicons name="images" size={26} color={colors.textPrimary} />
-                      <Text style={styles.photoBtnLabel}>Choose photo</Text>
+                      <Text style={styles.photoBtnLabel}>{t('addMeal.choosePhoto')}</Text>
                     </Pressable>
                   </View>
                 )}
-                {loading ? <Text style={styles.analyzing}>Scanning your plate...</Text> : null}
+                {loading ? <Text style={styles.analyzing}>{t('addMeal.scanningPlate')}</Text> : null}
               </>
             )}
           </View>
@@ -611,27 +609,26 @@ export default function AddMeal() {
             <Card style={styles.resultCard}>
               <Text style={styles.resultTitle}>
                 {result.confidence === 'ai'
-                  ? 'AI estimate'
+                  ? t('addMeal.confidenceAi')
                   : result.confidence === 'matched'
-                  ? 'Estimate'
-                  : 'Rough guess'}
+                  ? t('addMeal.confidenceMatched')
+                  : t('addMeal.confidenceGuess')}
               </Text>
               <Text style={styles.resultCals}>{result.calories} kcal</Text>
               <Text style={styles.resultMacros}>
-                Protein {result.proteinG}g · Carbs {result.carbsG}g · Fat {result.fatG}g
+                {t('addMeal.macroLine', { p: result.proteinG, c: result.carbsG, f: result.fatG })}
               </Text>
               {result.confidence === 'ai' ? (
                 <Text style={styles.resultDisclaimer}>
-                  Detected: {result.items.join(', ')} — AI estimate, may not be exact.
+                  {t('addMeal.detectedLine', { items: result.items.join(', ') })}
                 </Text>
               ) : result.confidence === 'matched' ? (
                 <Text style={styles.resultDisclaimer}>
-                  Matched: {result.items.join(', ')} — still approximate, not gram-exact.
+                  {t('addMeal.matchedLine', { items: result.items.join(', ') })}
                 </Text>
               ) : (
                 <Text style={[styles.resultDisclaimer, { color: colors.orange }]}>
-                  Didn't recognize specific foods, so this is a generic placeholder guess, not a
-                  real estimate.
+                  {t('addMeal.genericGuessLine')}
                 </Text>
               )}
               <MicrosSummary micros={result.micros} />
@@ -645,10 +642,10 @@ export default function AddMeal() {
                     size={18}
                     color={saveAsFavorite ? colors.lime : colors.textFaint}
                   />
-                  <Text style={styles.favoriteToggleText}>Save as favorite for next time</Text>
+                  <Text style={styles.favoriteToggleText}>{t('addMeal.saveAsFavorite')}</Text>
                 </Pressable>
               ) : null}
-              <Button label="Log this meal" onPress={onLog} style={{ marginTop: spacing.md }} />
+              <Button label={t('addMeal.logThisMeal')} onPress={onLog} style={{ marginTop: spacing.md }} />
             </Card>
           ) : null}
         </ScrollView>

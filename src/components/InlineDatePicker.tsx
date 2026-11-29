@@ -1,5 +1,7 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { currentLocaleTag } from '../lib/calories';
 import { radius, spacing } from '../theme';
 import { ITEM_HEIGHT, PICKER_HEIGHT, WheelColumn } from './WheelColumn';
 
@@ -14,10 +16,15 @@ interface Props {
   onChange: (value: DateValue) => void;
 }
 
-const MONTHS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
+// Short month names from the device's own locale data (matching the
+// weekday-letter approach in WeekStrip/WorkoutWeekRow) rather than a
+// hand-translated list — more accurate per-language abbreviations for free.
+function monthNames(): string[] {
+  const locale = currentLocaleTag();
+  return Array.from({ length: 12 }, (_, m) =>
+    new Date(2000, m, 1).toLocaleDateString(locale, { month: 'short' })
+  );
+}
 
 // How many years before/after the current one the Year column offers —
 // generous enough for "any past or future date" without an unbounded wheel.
@@ -42,6 +49,11 @@ function FadeMask({ position }: { position: 'top' | 'bottom' }) {
 }
 
 export function InlineDatePicker({ value, onChange }: Props) {
+  // Subscribes this component to i18next's language-change event, so the
+  // locale-derived month names below re-render when the user switches
+  // language elsewhere in the app (the `t` itself isn't used here).
+  useTranslation();
+  const months = monthNames();
   const thisYear = new Date().getFullYear();
   const years = Array.from({ length: YEAR_SPAN * 2 + 1 }, (_, i) => thisYear - YEAR_SPAN + i);
   const maxDay = daysInMonth(value.year, value.month);
@@ -61,7 +73,7 @@ export function InlineDatePicker({ value, onChange }: Props) {
       <View style={styles.row}>
         <View style={styles.pill} pointerEvents="none" />
         <WheelColumn
-          items={MONTHS}
+          items={months}
           selectedIndex={value.month - 1}
           onChange={(i) => commit({ month: i + 1 })}
         />

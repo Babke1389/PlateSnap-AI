@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
@@ -12,6 +13,7 @@ import { colors, font, spacing } from '../../src/theme';
 
 export default function Result() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { draft } = useOnboarding();
   const { completeOnboarding } = useStore();
 
@@ -33,10 +35,10 @@ export default function Result() {
 
   const goalCopy =
     targets.goalDirection === 'lose'
-      ? 'a steady deficit to lose weight'
+      ? t('onboarding.result.goalLose')
       : targets.goalDirection === 'gain'
-      ? 'a surplus to gain weight'
-      : 'maintenance to hold your weight';
+      ? t('onboarding.result.goalGain')
+      : t('onboarding.result.goalMaintain');
 
   const onStart = () => {
     completeOnboarding(profile);
@@ -47,33 +49,33 @@ export default function Result() {
     <OnboardingScreen
       step={3}
       totalSteps={3}
-      title="Your plan is ready"
-      subtitle={`Based on your stats, here's ${goalCopy}.`}
-      footer={<Button label="Start tracking" onPress={onStart} />}
+      title={t('onboarding.result.title')}
+      subtitle={t('onboarding.result.subtitle', { goal: goalCopy })}
+      footer={<Button label={t('onboarding.result.startTracking')} onPress={onStart} />}
     >
       <Card style={styles.heroCard}>
-        <Text style={styles.heroLabel}>Daily calorie target</Text>
+        <Text style={styles.heroLabel}>{t('onboarding.result.dailyCalorieTarget')}</Text>
         <Text style={styles.heroValue}>{targets.calorieTarget}</Text>
-        <Text style={styles.heroUnit}>kcal / day</Text>
+        <Text style={styles.heroUnit}>{t('common.kcalPerDay')}</Text>
       </Card>
 
       <View style={styles.grid}>
         <Card style={styles.gridCard}>
-          <Text style={styles.gridLabel}>BMR</Text>
+          <Text style={styles.gridLabel}>{t('onboarding.result.bmr')}</Text>
           <Text style={styles.gridValue}>{targets.bmr}</Text>
         </Card>
         <Card style={styles.gridCard}>
-          <Text style={styles.gridLabel}>Maintenance</Text>
+          <Text style={styles.gridLabel}>{t('onboarding.result.maintenance')}</Text>
           <Text style={styles.gridValue}>{targets.tdee}</Text>
         </Card>
       </View>
 
       <Card style={{ marginTop: spacing.md }}>
-        <Text style={styles.macroTitle}>Suggested macros</Text>
+        <Text style={styles.macroTitle}>{t('onboarding.result.suggestedMacros')}</Text>
         <View style={styles.macroRow}>
-          <MacroPill color={colors.protein} label="Protein" value={targets.proteinG} />
-          <MacroPill color={colors.carbs} label="Carbs" value={targets.carbsG} />
-          <MacroPill color={colors.fat} label="Fat" value={targets.fatG} />
+          <MacroPill color={colors.protein} label={t('common.protein')} value={targets.proteinG} />
+          <MacroPill color={colors.carbs} label={t('common.carbs')} value={targets.carbsG} />
+          <MacroPill color={colors.fat} label={t('common.fat')} value={targets.fatG} />
         </View>
       </Card>
     </OnboardingScreen>

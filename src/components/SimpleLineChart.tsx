@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
+import i18n from '../i18n';
 import { colors, font } from '../theme';
 
 interface Point {
@@ -19,7 +20,7 @@ export function SimpleLineChart({
   entries,
   height = 160,
   color = colors.lime,
-  emptyMessage = 'Log this a couple of times to see a trend line.',
+  emptyMessage = i18n.t('simpleLineChart.defaultEmptyMessage'),
 }: Props) {
   const width = 320;
   const padding = 16;

@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import i18n from '../i18n';
 import {
   connectHeartRate,
   getLatestHeartRate,
@@ -19,13 +21,14 @@ type Status = 'checking' | 'disconnected' | 'connecting' | 'connected';
 
 function minutesAgo(iso: string): string {
   const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins} min ago`;
+  if (mins < 1) return i18n.t('heartRate.justNow');
+  if (mins < 60) return i18n.t('heartRate.minAgo', { count: mins });
   const hours = Math.round(mins / 60);
-  return `${hours}h ago`;
+  return i18n.t('heartRate.hAgo', { count: hours });
 }
 
 export function HeartRateCard() {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<Status>('checking');
   const [reading, setReading] = useState<HeartRateReading | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -35,9 +38,9 @@ export function HeartRateCard() {
       const latest = await getLatestHeartRate();
       setReading(latest);
     } catch (err) {
-      setErrorMsg(getErrorMessage(err, 'Could not read heart rate data.'));
+      setErrorMsg(getErrorMessage(err, t('heartRate.errors.readFailed')));
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!isHeartRateTrackingSupported()) return;
@@ -64,11 +67,11 @@ export function HeartRateCard() {
         await refresh();
       } else {
         setStatus('disconnected');
-        setErrorMsg('Heart rate permission was not granted in Health Connect.');
+        setErrorMsg(t('heartRate.permissionNotGranted'));
       }
     } catch (err) {
       setStatus('disconnected');
-      setErrorMsg(getErrorMessage(err, 'Something went wrong connecting.'));
+      setErrorMsg(getErrorMessage(err, t('heartRate.errors.connectFailed')));
     }
   };
 
@@ -80,13 +83,11 @@ export function HeartRateCard() {
         <View style={styles.iconBadge}>
           <Ionicons name="heart" size={22} color={colors.pink} />
         </View>
-        <Text style={styles.connectTitle}>Connect your smartwatch</Text>
-        <Text style={styles.connectSub}>
-          Sync heart rate from Wear OS, Galaxy Watch, Mi Band and more via Health Connect.
-        </Text>
+        <Text style={styles.connectTitle}>{t('heartRate.connectSmartwatch')}</Text>
+        <Text style={styles.connectSub}>{t('heartRate.connectSub')}</Text>
         {errorMsg ? <ErrorCard message={errorMsg} /> : null}
         <Button
-          label={status === 'connecting' ? 'Connecting...' : 'Connect'}
+          label={status === 'connecting' ? t('heartRate.connectingEllipsis') : t('common.connect')}
           onPress={onConnect}
           loading={status === 'connecting'}
         />
@@ -101,7 +102,7 @@ export function HeartRateCard() {
           <View style={styles.iconBadgeSmall}>
             <Ionicons name="heart" size={16} color={colors.pink} />
           </View>
-          <Text style={styles.title}>Heart rate</Text>
+          <Text style={styles.title}>{t('heartRate.title')}</Text>
         </View>
         <Pressable onPress={openHealthConnectSettings}>
           <Ionicons name="ellipsis-horizontal" size={18} color={colors.textFaint} />
@@ -120,10 +121,7 @@ export function HeartRateCard() {
           </Pressable>
         </View>
       ) : (
-        <Text style={styles.emptyText}>
-          No heart rate synced in the last 24h yet — make sure your watch app is syncing to Health
-          Connect.
-        </Text>
+        <Text style={styles.emptyText}>{t('heartRate.noReadingYet')}</Text>
       )}
     </Card>
   );

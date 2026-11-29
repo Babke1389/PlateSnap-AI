@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { getErrorMessage } from '../lib/errors';
 import { useStore } from '../lib/store';
@@ -28,6 +29,7 @@ function formatTime(hour: number, minute: number): string {
 }
 
 export function ReminderCard() {
+  const { t } = useTranslation();
   const { reminders, addReminder, removeReminder, updateReminder } = useStore();
   const [showForm, setShowForm] = useState(false);
   const [label, setLabel] = useState('');
@@ -42,10 +44,7 @@ export function ReminderCard() {
     try {
       const granted = await requestNotificationPermission();
       if (!granted) {
-        Alert.alert(
-          'Notifications are off',
-          'Enable notifications for this app in your phone Settings to use reminders.'
-        );
+        Alert.alert(t('reminders.notificationsOffTitle'), t('reminders.notificationsOffMessage'));
         return;
       }
       const { hour: h, minute: m } = to24Hour(time);
@@ -54,7 +53,7 @@ export function ReminderCard() {
       setLabel('');
       setShowForm(false);
     } catch (err) {
-      Alert.alert('Could not set reminder', getErrorMessage(err, 'Something went wrong.'));
+      Alert.alert(t('reminders.couldNotSetTitle'), getErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -84,14 +83,11 @@ export function ReminderCard() {
     return (
       <Card>
         <View style={styles.header}>
-          <Text style={styles.title}>Reminders</Text>
+          <Text style={styles.title}>{t('reminders.title')}</Text>
         </View>
         <View style={styles.unsupportedRow}>
           <Ionicons name="information-circle-outline" size={18} color={colors.textFaint} />
-          <Text style={styles.emptyText}>
-            Reminders need a real app build to work on Android — they can't run inside Expo Go
-            here yet. This will work once the app is built for real.
-          </Text>
+          <Text style={styles.emptyText}>{t('reminders.notSupportedBody')}</Text>
         </View>
       </Card>
     );
@@ -100,23 +96,21 @@ export function ReminderCard() {
   return (
     <Card>
       <View style={styles.header}>
-        <Text style={styles.title}>Reminders</Text>
+        <Text style={styles.title}>{t('reminders.title')}</Text>
         <Pressable onPress={() => setShowForm((v) => !v)}>
           <Ionicons name={showForm ? 'close' : 'add-circle-outline'} size={22} color={colors.lime} />
         </Pressable>
       </View>
 
       {reminders.length === 0 && !showForm ? (
-        <Text style={styles.emptyText}>
-          No reminders yet — set one for water, workouts, meal prep, anything.
-        </Text>
+        <Text style={styles.emptyText}>{t('reminders.noneYet')}</Text>
       ) : (
         reminders.map((r) => (
           <View key={r.id} style={styles.row}>
             <Ionicons name="notifications-outline" size={18} color={colors.textFaint} />
             <View style={{ flex: 1, marginLeft: spacing.sm }}>
               <Text style={styles.rowLabel}>{r.label}</Text>
-              <Text style={styles.rowTime}>{formatTime(r.hour, r.minute)} daily</Text>
+              <Text style={styles.rowTime}>{t('reminders.dailyAt', { time: formatTime(r.hour, r.minute) })}</Text>
             </View>
             <Switch
               value={r.enabled}
@@ -134,14 +128,14 @@ export function ReminderCard() {
       {showForm ? (
         <View style={{ marginTop: spacing.md }}>
           <TextField
-            label="Remind me to..."
-            placeholder="e.g. Drink water"
+            label={t('reminders.remindMeTo')}
+            placeholder={t('reminders.remindPlaceholder')}
             value={label}
             onChangeText={setLabel}
           />
-          <Text style={styles.label}>Time</Text>
+          <Text style={styles.label}>{t('common.time')}</Text>
           <InlineTimePicker value={time} onChange={setTime} />
-          <Button label="Save reminder" onPress={onAdd} disabled={!canSave} loading={saving} />
+          <Button label={t('reminders.saveReminder')} onPress={onAdd} disabled={!canSave} loading={saving} />
         </View>
       ) : null}
     </Card>

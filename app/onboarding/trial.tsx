@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesPackage } from 'react-native-purchases';
@@ -17,26 +18,16 @@ import { colors, font, radius, spacing } from '../../src/theme';
 
 const purchasesConfigured = isPurchasesConfigured();
 
-const FEATURES = [
-  {
-    icon: 'barcode',
-    label: 'Logging made effortless',
-    desc: 'Scan a barcode, snap a photo, or describe it — logging takes seconds.',
-  },
-  {
-    icon: 'pie-chart',
-    label: 'Goals that fit your life',
-    desc: 'Set custom calorie and macro targets tailored to your plan.',
-  },
-  {
-    icon: 'bar-chart',
-    label: 'Insights to help you grow',
-    desc: 'Stay focused with a daily streak and nutrition trends.',
-  },
-] as const;
+const FEATURE_KEYS = ['logging', 'goals', 'insights'] as const;
+const FEATURE_ICON: Record<(typeof FEATURE_KEYS)[number], string> = {
+  logging: 'barcode',
+  goals: 'pie-chart',
+  insights: 'bar-chart',
+};
 
 export default function Trial() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { startTrial } = useStore();
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [starting, setStarting] = useState(false);
@@ -63,7 +54,7 @@ export default function Trial() {
       enterApp();
     } catch (err) {
       if (!isUserCancelledError(err)) {
-        Alert.alert('Could not start trial', getErrorMessage(err));
+        Alert.alert(t('onboarding.trial.couldNotStartTrialTitle'), getErrorMessage(err));
       }
     } finally {
       setStarting(false);
@@ -74,7 +65,8 @@ export default function Trial() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.title}>
-          This is your moment to turn <Text style={styles.titleAccent}>habits into results.</Text>
+          {t('onboarding.trial.titleStart')}{' '}
+          <Text style={styles.titleAccent}>{t('onboarding.trial.titleAccent')}</Text>
         </Text>
 
         <View style={styles.badge}>
@@ -82,34 +74,30 @@ export default function Trial() {
         </View>
 
         <View style={styles.features}>
-          {FEATURES.map((f) => (
-            <View key={f.label} style={styles.featureRow}>
+          {FEATURE_KEYS.map((key) => (
+            <View key={key} style={styles.featureRow}>
               <View style={styles.featureIcon}>
-                <Ionicons name={f.icon as any} size={18} color={colors.orange} />
+                <Ionicons name={FEATURE_ICON[key] as any} size={18} color={colors.orange} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.featureLabel}>{f.label}</Text>
-                <Text style={styles.featureDesc}>{f.desc}</Text>
+                <Text style={styles.featureLabel}>{t(`onboarding.trial.features.${key}.label`)}</Text>
+                <Text style={styles.featureDesc}>{t(`onboarding.trial.features.${key}.desc`)}</Text>
               </View>
             </View>
           ))}
         </View>
 
         <Button
-          label={starting ? 'Starting...' : 'Try free for 7 days'}
+          label={starting ? t('onboarding.trial.starting') : t('onboarding.trial.tryFree')}
           onPress={onStartTrial}
           loading={starting}
           disabled={purchasesConfigured && !pkg}
           style={{ marginTop: spacing.xl }}
         />
-        <Button label="No thanks" variant="ghost" onPress={enterApp} />
+        <Button label={t('onboarding.trial.noThanks')} variant="ghost" onPress={enterApp} />
 
         {!purchasesConfigured ? (
-          <Text style={styles.disclaimer}>
-            Demo mode: no payment method required and nothing is charged — starting the trial just
-            unlocks Pro on this device for 7 days for testing. Wire up real billing before
-            shipping.
-          </Text>
+          <Text style={styles.disclaimer}>{t('onboarding.trial.disclaimer')}</Text>
         ) : null}
       </ScrollView>
     </SafeAreaView>

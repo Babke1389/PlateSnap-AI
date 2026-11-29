@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { todayISO, weekDatesISO } from '../lib/calories';
+import { currentLocaleTag, todayISO, weekDatesISO } from '../lib/calories';
 import { Workout } from '../lib/types';
 import { colors, font, spacing } from '../theme';
 
@@ -20,7 +20,7 @@ export function WorkoutWeekRow({ refDateISO, workoutsForDate }: Props) {
         const hasCardio = workouts.some((w) => w.type === 'cardio');
         const hasStrength = workouts.some((w) => w.type === 'strength');
         const isToday = iso === today;
-        const letter = new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'narrow' });
+        const letter = new Date(iso + 'T00:00:00').toLocaleDateString(currentLocaleTag(), { weekday: 'narrow' });
 
         return (
           <View key={iso} style={styles.dayCol}>

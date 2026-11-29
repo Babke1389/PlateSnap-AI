@@ -1,15 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
 import { Segmented } from '../../src/components/Segmented';
 import { TextField } from '../../src/components/TextField';
-import { ACTIVITY_LABEL } from '../../src/lib/calories';
-import { exportDataAsCsv } from '../../src/lib/csv';
+import { LANGUAGE_NATIVE_NAME, SUPPORTED_LANGUAGES } from '../../src/i18n/languageDetector';
 import { getErrorMessage } from '../../src/lib/errors';
+import { exportDataAsCsv } from '../../src/lib/csv';
 import { isPurchasesConfigured, restorePurchases } from '../../src/lib/purchases';
 import { useStore } from '../../src/lib/store';
 import { ActivityLevel } from '../../src/lib/types';
@@ -20,6 +22,7 @@ const purchasesConfigured = isPurchasesConfigured();
 
 export default function Settings() {
   const router = useRouter();
+  const { t, i18n } = useTranslation();
   const {
     profile,
     updateProfile,
@@ -46,13 +49,11 @@ export default function Settings() {
     try {
       const status = await restorePurchases();
       Alert.alert(
-        status.isPro ? 'Restored' : 'Nothing to restore',
-        status.isPro
-          ? 'Your Pro subscription is active on this device.'
-          : "We couldn't find an active subscription for this account."
+        status.isPro ? t('settings.restore.restoredTitle') : t('settings.restore.nothingTitle'),
+        status.isPro ? t('settings.restore.restoredMessage') : t('settings.restore.nothingMessage')
       );
     } catch (err) {
-      Alert.alert('Restore failed', getErrorMessage(err, 'Something went wrong.'));
+      Alert.alert(t('settings.restore.failedTitle'), getErrorMessage(err));
     } finally {
       setRestoring(false);
     }
@@ -82,17 +83,17 @@ export default function Settings() {
     try {
       await exportDataAsCsv(meals, weightLog);
     } catch (err) {
-      Alert.alert('Export failed', getErrorMessage(err, 'Something went wrong.'));
+      Alert.alert(t('settings.export.failedTitle'), getErrorMessage(err));
     } finally {
       setExporting(false);
     }
   };
 
   const onReset = () => {
-    Alert.alert('Reset all data', 'This deletes your profile, meals, and history from this device.', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('settings.resetData.title'), t('settings.resetData.message'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Reset',
+        text: t('common.reset'),
         style: 'destructive',
         onPress: () => {
           resetAll();
@@ -105,30 +106,30 @@ export default function Settings() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Text style={styles.title}>Settings</Text>
+        <Text style={styles.title}>{t('settings.title')}</Text>
 
         <Card style={styles.proCard}>
           <View style={{ flex: 1 }}>
             <Text style={styles.proTitle}>
-              {trialActive ? 'Free trial active' : isPro ? 'Platesnap AI Pro' : 'Free plan'}
+              {trialActive ? t('settings.pro.trialActive') : isPro ? 'Platesnap AI Pro' : t('settings.pro.freePlan')}
             </Text>
             <Text style={styles.proSub}>
               {trialActive
-                ? `${trialDaysLeft} day${trialDaysLeft === 1 ? '' : 's'} left in your trial — all Pro features are unlocked.`
+                ? t('settings.pro.trialSub', { count: trialDaysLeft })
                 : isPro
-                ? 'All Pro features are unlocked: unlimited scans, favorites, export, photos, trends & measurements.'
-                : 'Unlock unlimited scans, favorites, data export, Before & After photos, calorie trends, and body measurements.'}
+                ? t('settings.pro.allUnlocked')
+                : t('settings.pro.unlockCopy')}
             </Text>
           </View>
           {isPro ? (
             <Ionicons name="checkmark-circle" size={28} color={colors.lime} />
           ) : (
-            <Button label="Upgrade" fullWidth={false} onPress={() => router.push('/paywall')} />
+            <Button label={t('common.upgrade')} fullWidth={false} onPress={() => router.push('/paywall')} />
           )}
         </Card>
         {isPro && !purchasesConfigured ? (
           <Button
-            label="Turn off Pro (testing)"
+            label={t('settings.turnOffProTesting')}
             variant="ghost"
             onPress={() => setPro(false)}
             style={{ marginTop: spacing.xs }}
@@ -136,7 +137,7 @@ export default function Settings() {
         ) : null}
         {purchasesConfigured && !isPro ? (
           <Button
-            label={restoring ? 'Restoring...' : 'Restore purchases'}
+            label={restoring ? t('settings.restoringEllipsis') : t('settings.restorePurchases')}
             variant="ghost"
             loading={restoring}
             onPress={onRestore}
@@ -144,59 +145,76 @@ export default function Settings() {
           />
         ) : null}
 
-        <Text style={styles.sectionTitle}>Goal</Text>
+        <Text style={styles.sectionTitle}>{t('settings.goal')}</Text>
         <Card>
           <TextField
-            label="Goal weight (kg)"
+            label={t('settings.goalWeightKg')}
             keyboardType="decimal-pad"
             value={goalWeightKg}
             onChangeText={setGoalWeightKg}
           />
-          <Text style={styles.label}>Activity level</Text>
+          <Text style={styles.label}>{t('settings.activityLevel')}</Text>
           <View style={{ gap: spacing.xs }}>
             <Segmented
-              options={LEVELS.slice(0, 3).map((l) => ({ label: ACTIVITY_LABEL[l].split(' ')[0], value: l }))}
+              options={LEVELS.slice(0, 3).map((l) => ({ label: t(`activityLevel.short.${l}`), value: l }))}
               value={LEVELS.slice(0, 3).includes(activityLevel) ? activityLevel : LEVELS[0]}
               onChange={setActivityLevel}
             />
             <Segmented
-              options={LEVELS.slice(3).map((l) => ({ label: ACTIVITY_LABEL[l].split(' ')[0], value: l }))}
+              options={LEVELS.slice(3).map((l) => ({ label: t(`activityLevel.short.${l}`), value: l }))}
               value={LEVELS.slice(3).includes(activityLevel) ? activityLevel : LEVELS[3]}
               onChange={setActivityLevel}
             />
           </View>
-          {dirty ? <Button label="Save changes" style={{ marginTop: spacing.md }} onPress={onSave} /> : null}
+          {dirty ? <Button label={t('common.saveChanges')} style={{ marginTop: spacing.md }} onPress={onSave} /> : null}
         </Card>
 
-        <Text style={styles.sectionTitle}>Daily Goals</Text>
+        <Text style={styles.sectionTitle}>{t('settings.dailyGoals')}</Text>
         <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.rowLabel}>Calories, macros &amp; nutrients</Text>
-            <Text style={styles.favoriteMeta}>
-              Override any daily target manually, or leave it calculated.
-            </Text>
+            <Text style={styles.rowLabel}>{t('settings.dailyGoalsRowTitle')}</Text>
+            <Text style={styles.favoriteMeta}>{t('settings.dailyGoalsRowSub')}</Text>
           </View>
-          <Button label="Edit" fullWidth={false} variant="outline" onPress={() => router.push('/goals')} />
+          <Button label={t('common.edit')} fullWidth={false} variant="outline" onPress={() => router.push('/goals')} />
         </Card>
 
-        <Text style={styles.sectionTitle}>Profile</Text>
+        <Text style={styles.sectionTitle}>{t('settings.language')}</Text>
         <Card>
-          <Row label="Age" value={`${profile.age} yrs`} />
-          <Row label="Height" value={`${profile.heightCm} cm`} />
-          <Row label="Current weight" value={`${profile.weightKg} kg`} />
-          <Row label="Sex" value={profile.sex === 'male' ? 'Male' : 'Female'} last />
+          {SUPPORTED_LANGUAGES.map((code, i) => (
+            <Pressable
+              key={code}
+              style={[styles.row, i < SUPPORTED_LANGUAGES.length - 1 && styles.rowBorder]}
+              onPress={() => i18n.changeLanguage(code)}
+            >
+              <Text style={styles.rowLabel}>{LANGUAGE_NATIVE_NAME[code]}</Text>
+              {i18n.language === code ? <Ionicons name="checkmark" size={18} color={colors.lime} /> : null}
+            </Pressable>
+          ))}
+        </Card>
+
+        <Text style={styles.sectionTitle}>{t('settings.profile')}</Text>
+        <Card>
+          <Row label={t('settings.age')} value={t('settings.ageValue', { age: profile.age })} />
+          <Row label={t('settings.height')} value={t('settings.heightValue', { cm: profile.heightCm })} />
+          <Row label={t('settings.currentWeightKg')} value={t('settings.weightValue', { kg: profile.weightKg })} />
+          <Row label={t('settings.sex')} value={profile.sex === 'male' ? t('common.male') : t('common.female')} last />
         </Card>
 
         {isPro && favorites.length > 0 ? (
           <>
-            <Text style={styles.sectionTitle}>Favorites</Text>
+            <Text style={styles.sectionTitle}>{t('settings.favorites')}</Text>
             <Card>
               {favorites.map((fav, i) => (
                 <View key={fav.id} style={[styles.row, i < favorites.length - 1 && styles.rowBorder]}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.rowLabel}>{fav.description}</Text>
                     <Text style={styles.favoriteMeta}>
-                      {fav.calories} kcal · P {fav.proteinG}g · C {fav.carbsG}g · F {fav.fatG}g
+                      {t('settings.favoriteMeta', {
+                        cal: fav.calories,
+                        p: fav.proteinG,
+                        c: fav.carbsG,
+                        f: fav.fatG,
+                      })}
                     </Text>
                   </View>
                   <Pressable onPress={() => removeFavorite(fav.id)} style={{ padding: 4 }}>
@@ -208,20 +226,17 @@ export default function Settings() {
           </>
         ) : null}
 
-        <Text style={styles.sectionTitle}>Data</Text>
+        <Text style={styles.sectionTitle}>{t('settings.data')}</Text>
         <Button
-          label={exporting ? 'Exporting...' : isPro ? 'Export data (CSV)' : 'Export data (CSV) — Pro'}
+          label={exporting ? t('settings.exportingEllipsis') : isPro ? t('settings.exportCsv') : t('settings.exportCsvPro')}
           variant="outline"
           onPress={onExport}
           loading={exporting}
           style={{ marginBottom: spacing.sm }}
         />
-        <Button label="Reset all data" variant="danger" onPress={onReset} />
+        <Button label={t('settings.resetData.title')} variant="danger" onPress={onReset} />
 
-        <Text style={styles.footerNote}>
-          Meal calorie estimates are generated by AI and may not be perfectly accurate. Use as a
-          guide, not medical advice.
-        </Text>
+        <Text style={styles.footerNote}>{t('settings.footerNote')}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -251,7 +266,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   label: { color: colors.textSecondary, fontSize: font.size.sm, fontWeight: '600', marginBottom: spacing.sm },
-  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: spacing.sm },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: spacing.sm },
   rowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
   rowLabel: { color: colors.textSecondary, fontSize: font.size.sm },
   rowValue: { color: colors.textPrimary, fontWeight: '600', fontSize: font.size.sm },

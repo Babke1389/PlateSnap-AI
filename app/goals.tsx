@@ -1,17 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
-import {
-  GROUP_LABELS,
-  NUTRIENT_META,
-  NutrientGroup,
-  nutrientKeysByGroup,
-} from '../src/lib/nutrients';
+import { NUTRIENT_META, NutrientGroup, nutrientKeysByGroup } from '../src/lib/nutrients';
 import { useStore } from '../src/lib/store';
 import { colors, font, radius, spacing } from '../src/theme';
 
@@ -19,6 +15,7 @@ const GROUPS: NutrientGroup[] = ['fat', 'other', 'mineral', 'vitamin'];
 
 export default function Goals() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { customGoals, updateCustomGoals, updateCustomMicro, resetCustomGoals, effectiveTargets } =
     useStore();
   const goals = effectiveTargets();
@@ -35,52 +32,49 @@ export default function Goals() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Daily Goals</Text>
+        <Text style={styles.title}>{t('goals.title')}</Text>
         <Pressable onPress={() => router.back()} style={styles.closeBtn}>
           <Ionicons name="close" size={22} color={colors.textPrimary} />
         </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Text style={styles.subtitle}>
-          Calories and macros are calculated from your profile; everything else defaults to
-          standard daily values. Override any number below — it sticks until you reset it.
-        </Text>
+        <Text style={styles.subtitle}>{t('goals.subtitle')}</Text>
 
         {customGoals ? (
           <Button
-            label="Reset all to calculated"
+            label={t('goals.resetAllToCalculated')}
             variant="outline"
             onPress={resetCustomGoals}
             style={{ marginBottom: spacing.lg }}
           />
         ) : null}
 
-        <Text style={styles.sectionTitle}>Calories &amp; Macros</Text>
+        <Text style={styles.sectionTitle}>{t('goals.caloriesAndMacros')}</Text>
         <Card>
           <GoalRow
-            label="Calories"
+            label={t('common.calories')}
             unit="kcal"
             value={goals.calories}
             overridden={customGoals?.calories != null}
             onCommit={(v) => updateCustomGoals({ calories: v })}
           />
           <GoalRow
-            label="Protein"
+            label={t('common.protein')}
             unit="g"
             value={goals.proteinG}
             overridden={customGoals?.proteinG != null}
             onCommit={(v) => updateCustomGoals({ proteinG: v })}
           />
           <GoalRow
-            label="Carbs"
+            label={t('common.carbs')}
             unit="g"
             value={goals.carbsG}
             overridden={customGoals?.carbsG != null}
             onCommit={(v) => updateCustomGoals({ carbsG: v })}
           />
           <GoalRow
-            label="Fat"
+            label={t('common.fat')}
             unit="g"
             value={goals.fatG}
             overridden={customGoals?.fatG != null}
@@ -95,7 +89,7 @@ export default function Goals() {
           return (
             <View key={group} style={{ marginTop: spacing.lg }}>
               <Pressable style={styles.collapseHeader} onPress={() => toggle(group)}>
-                <Text style={styles.sectionTitle}>{GROUP_LABELS[group]}</Text>
+                <Text style={styles.sectionTitle}>{t(`goals.group.${group}`)}</Text>
                 <Ionicons
                   name={isOpen ? 'chevron-up' : 'chevron-down'}
                   size={18}

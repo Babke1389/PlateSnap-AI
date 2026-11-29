@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../src/components/Button';
@@ -9,6 +10,7 @@ import { colors, font, spacing } from '../src/theme';
 
 export default function LogWeight() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { profile, addWeightEntry } = useStore();
   const [weight, setWeight] = useState(profile ? String(profile.weightKg) : '');
 
@@ -22,18 +24,18 @@ export default function LogWeight() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.content}>
-        <Text style={styles.title}>Log today's weight</Text>
-        <Text style={styles.subtitle}>Your daily targets recalculate automatically.</Text>
+        <Text style={styles.title}>{t('logWeight.title')}</Text>
+        <Text style={styles.subtitle}>{t('logWeight.subtitle')}</Text>
         <TextField
-          label="Weight"
+          label={t('common.weight')}
           keyboardType="decimal-pad"
           suffix="kg"
           autoFocus
           value={weight}
           onChangeText={setWeight}
         />
-        <Button label="Save" onPress={onSave} disabled={!weight} />
-        <Button label="Cancel" variant="ghost" onPress={() => router.back()} />
+        <Button label={t('common.save')} onPress={onSave} disabled={!weight} />
+        <Button label={t('common.cancel')} variant="ghost" onPress={() => router.back()} />
       </View>
     </SafeAreaView>
   );

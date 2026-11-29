@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { todayISO, weekDatesISO } from '../lib/calories';
+import { currentLocaleTag, todayISO, weekDatesISO } from '../lib/calories';
 import { colors, font, spacing } from '../theme';
 
 interface Props {
@@ -19,7 +19,7 @@ export function WeekStrip({ selectedDateISO, onSelect, hasEntry }: Props) {
         const isToday = iso === today;
         const isSelected = iso === selectedDateISO;
         const logged = hasEntry(iso);
-        const letter = new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'narrow' });
+        const letter = new Date(iso + 'T00:00:00').toLocaleDateString(currentLocaleTag(), { weekday: 'narrow' });
 
         return (
           <View key={iso} style={styles.dayCol}>

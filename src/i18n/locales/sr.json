@@ -1,0 +1,429 @@
+{
+  "tabs": {
+    "today": "Danas",
+    "diary": "Dnevnik",
+    "progress": "Napredak",
+    "settings": "Podešavanja"
+  },
+  "common": {
+    "cancel": "Otkaži",
+    "remove": "Ukloni",
+    "reset": "Resetuj",
+    "save": "Sačuvaj",
+    "continue": "Nastavi",
+    "edit": "Izmeni",
+    "analyze": "Analiziraj",
+    "connect": "Poveži",
+    "time": "Vreme",
+    "weight": "Težina",
+    "calories": "Kalorije",
+    "protein": "Proteini",
+    "carbs": "Ugljeni hidrati",
+    "fat": "Masti",
+    "male": "Muški",
+    "female": "Ženski",
+    "metric": "Metrički",
+    "imperial": "Imperijalni",
+    "goal": "Cilj",
+    "viewAll": "Prikaži sve",
+    "sinceStart": "Od početka",
+    "unlockPro": "Otključaj Pro",
+    "upgrade": "Unapredi",
+    "upgradeToPro": "Unapredi na Pro",
+    "saveChanges": "Sačuvaj izmene",
+    "logWorkout": "Zabeleži trening",
+    "loggingTo": "Beleženje za {{day}}",
+    "today": "Danas",
+    "yesterday": "Juče",
+    "kcalPerDay": "kcal / dan",
+    "macroAbbrev": "P {{p}}g · UH {{c}}g · M {{f}}g"
+  },
+  "diary": {
+    "removeMealTitle": "Ukloni obrok",
+    "removeMealMessage": "Ukloniti \"{{desc}}\" iz dnevnika?",
+    "noMealsOnThisDay": "Nema zabeleženih obroka ovog dana."
+  },
+  "home": {
+    "tryPremium": "Probaj Premium",
+    "kcalOver": "kcal preko",
+    "kcalLeft": "kcal preostalo",
+    "eaten": "Pojedeno",
+    "base": "Osnova",
+    "macros": "Makronutrijenti",
+    "water": "Voda",
+    "waterGlass": "Čaša od {{ml}}ml",
+    "todaysMeals": "Današnji obroci",
+    "daysMeals": "Obroci za {{day}}",
+    "noMealsToday": "Još nema zabeleženih obroka. Dodirni + da dodaš prvi obrok.",
+    "noMealsDay": "Nema zabeleženih obroka ovog dana."
+  },
+  "progress": {
+    "title": "Napredak",
+    "currentKg": "Trenutno kg",
+    "kgPastGoal": "kg preko cilja",
+    "kgToGoal": "kg do cilja",
+    "weightTrend": "Trend težine",
+    "logTodaysWeight": "Zabeleži današnju težinu",
+    "dayStreak": "{{count}} dana zaredom",
+    "streakSub": "Nastavi da svakodnevno bilježiš obroke i izgradi svoj niz dana.",
+    "calorieTrend": "Trend kalorija (14 dana)",
+    "calorieTrendsLockedTitle": "Trend kalorija je Pro funkcija",
+    "calorieTrendsLockedSub": "Pogledaj svoje dnevne kalorije tokom poslednje dve nedelje u odnosu na cilj, na prvi pogled."
+  },
+  "settings": {
+    "title": "Podešavanja",
+    "restore": {
+      "restoredTitle": "Vraćeno",
+      "nothingTitle": "Nema šta da se vrati",
+      "restoredMessage": "Tvoja Pro pretplata je aktivna na ovom uređaju.",
+      "nothingMessage": "Nismo pronašli aktivnu pretplatu za ovaj nalog.",
+      "failedTitle": "Vraćanje nije uspelo"
+    },
+    "export": {
+      "failedTitle": "Izvoz nije uspeo"
+    },
+    "resetData": {
+      "title": "Resetuj sve podatke",
+      "message": "Ovo briše tvoj profil, obroke i istoriju sa ovog uređaja."
+    },
+    "pro": {
+      "trialActive": "Besplatni probni period aktivan",
+      "freePlan": "Besplatni plan",
+      "trialSub_one": "Preostao je {{count}} dan probnog perioda — sve Pro funkcije su otključane.",
+      "trialSub_few": "Preostala su {{count}} dana probnog perioda — sve Pro funkcije su otključane.",
+      "trialSub_other": "Preostalo je {{count}} dana probnog perioda — sve Pro funkcije su otključane.",
+      "allUnlocked": "Sve Pro funkcije su otključane: neograničena skeniranja, favoriti, izvoz, fotografije, trendovi i mere tela.",
+      "unlockCopy": "Otključaj neograničena skeniranja, favorite, izvoz podataka, fotografije Pre i Posle, trendove kalorija i mere tela."
+    },
+    "turnOffProTesting": "Isključi Pro (testiranje)",
+    "restoringEllipsis": "Vraćanje...",
+    "restorePurchases": "Vrati kupovine",
+    "goal": "Cilj",
+    "goalWeightKg": "Ciljna težina (kg)",
+    "activityLevel": "Nivo aktivnosti",
+    "dailyGoals": "Dnevni ciljevi",
+    "dailyGoalsRowTitle": "Kalorije, makronutrijenti i nutrijenti",
+    "dailyGoalsRowSub": "Prilagodi bilo koji dnevni cilj manuelno, ili ostavi izračunat.",
+    "language": "Jezik",
+    "profile": "Profil",
+    "age": "Godine",
+    "ageValue": "{{age}} god.",
+    "height": "Visina",
+    "heightValue": "{{cm}} cm",
+    "currentWeightKg": "Trenutna težina",
+    "weightValue": "{{kg}} kg",
+    "sex": "Pol",
+    "favorites": "Favoriti",
+    "favoriteMeta": "{{cal}} kcal · P {{p}}g · UH {{c}}g · M {{f}}g",
+    "data": "Podaci",
+    "exportingEllipsis": "Izvoz u toku...",
+    "exportCsv": "Izvezi podatke (CSV)",
+    "exportCsvPro": "Izvezi podatke (CSV) — Pro",
+    "footerNote": "Procene kalorija za obroke generiše AI i možda nisu potpuno precizne. Koristi kao smernicu, a ne kao medicinski savet."
+  },
+  "addMeal": {
+    "title": "Dodaj obrok",
+    "nutritionDetails": "Detalji o nutrijentima",
+    "barcodeNotFound": "Nismo pronašli ovaj proizvod u bazi — probaj Manuelni unos umesto toga.",
+    "noFoodDetected": "Nismo uočili hranu na ovoj fotografiji — probaj jasniju sliku svog tanjira.",
+    "errors": {
+      "barcodeLookupFailed": "Nešto je pošlo po zlu prilikom pretrage ovog barkoda.",
+      "analyzeTextFailed": "Nešto je pošlo po zlu prilikom analize.",
+      "analyzePhotoFailed": "Nešto je pošlo po zlu prilikom analize ove fotografije."
+    },
+    "mode": {
+      "describe": "Opiši",
+      "manual": "Manuelno",
+      "photo": "Fotografija",
+      "photoPro": "Fotografija (Pro)",
+      "barcode": "Barkod"
+    },
+    "when": "Kada",
+    "whatDidYouEat": "Šta si jeo/jela?",
+    "textPlaceholder": "npr. Pileća prsa na žaru, pirinač i kuvani brokoli",
+    "hintAiText": "Analizirano uz pomoć AI za stvarnu procenu — i dalje približno, nije precizno na gram.",
+    "hintNoAiText": "Upoređuje sa uobičajenom hranom iz tabele za grubu procenu — nije stvarna baza nutritivnih vrednosti. Za precizne brojke, koristi \"Manuelno\".",
+    "analyzingEllipsis": "Analiza u toku...",
+    "favoritesTapToLog": "Favoriti — dodirni za trenutno beleženje",
+    "favoriteKcal": "{{cal}} kcal",
+    "proFavoritesInfo": "Pro otključava čuvanje obroka kao favorita za trenutno ponovno beleženje jednim dodirom.",
+    "manualPlaceholder": "npr. Proteinski puding",
+    "saveAsFavorite": "Sačuvaj kao favorit za sledeći put",
+    "logThisMeal": "Zabeleži ovaj obrok",
+    "cameraAccessNeeded": "Potreban je pristup kameri",
+    "cameraAccessSub": "Dozvoli pristup kameri za skeniranje barkoda proizvoda.",
+    "grantCameraAccess": "Dozvoli pristup kameri",
+    "amountEaten": "Pojedena količina",
+    "macroLine": "Proteini {{p}}g · Ugljeni hidrati {{c}}g · Masti {{f}}g",
+    "per100g": "Na 100g: {{cal}} kcal · {{macros}} — sa Open Food Facts.",
+    "scanDifferentProduct": "Skeniraj drugi proizvod",
+    "lookingUpProduct": "Pretraga proizvoda...",
+    "pointCameraAtBarcode": "Usmeri kameru na barkod proizvoda.",
+    "freePhotoScanUsed": "Iskoristio/la si današnje besplatno skeniranje",
+    "freePhotoScanUsedSub": "Besplatni plan uključuje {{count}} skeniranje fotografije po danu. Unapredi na Pro za neograničena skeniranja, ili se vrati sutra.",
+    "aiPhotoScanningOn": "AI skeniranje fotografija je uključeno — provera da li ima hrane na fotografiji i procena kalorija i makronutrijenata na osnovu toga šta vidi.",
+    "demoPhotoWarning": "Demo režim: skeniranje fotografija još nije povezano sa stvarnom AI za vizuelno prepoznavanje, pa ne može stvarno da vidi šta je na fotografiji (ili primeti da nema hrane) — broj ispod je samo orijentacioni. Koristi \"Opiši\" ili \"Manuelno\" za sve što treba da bude precizno.",
+    "freeScanNote": "Ovo je tvoje besplatno skeniranje fotografije za danas ({{used}}/{{total}} iskorišćeno) — za više skeniranja potreban je Pro.",
+    "takePhoto": "Slikaj",
+    "choosePhoto": "Izaberi fotografiju",
+    "scanningPlate": "Skeniranje tvog tanjira...",
+    "confidenceAi": "AI procena",
+    "confidenceMatched": "Procena",
+    "confidenceGuess": "Gruba procena",
+    "detectedLine": "Prepoznato: {{items}} — AI procena, možda nije potpuno precizna.",
+    "matchedLine": "Pronađeno: {{items}} — i dalje približno, nije precizno na gram.",
+    "genericGuessLine": "Nismo prepoznali konkretnu hranu, pa je ovo generička orijentaciona procena, a ne stvarna procena."
+  },
+  "mealType": {
+    "breakfast": "Doručak",
+    "lunch": "Ručak",
+    "dinner": "Večera",
+    "snack": "Užina"
+  },
+  "addWorkout": {
+    "title": "Zabeleži trening",
+    "category": "Kategorija",
+    "exercise": "Vežba",
+    "other": "Drugo",
+    "exerciseName": "Naziv vežbe",
+    "exerciseNamePlaceholder": "npr. Sklopka za zaveslaj",
+    "sets": "Setovi",
+    "reps": "Ponavljanja",
+    "weight": "Težina",
+    "addSet": "+ Dodaj set",
+    "totalDuration": "Ukupno trajanje"
+  },
+  "exercises": {
+    "category": {
+      "chest": "Grudi",
+      "back": "Leđa",
+      "legs": "Noge",
+      "shoulders": "Ramena",
+      "arms": "Ruke",
+      "core": "Stomak"
+    }
+  },
+  "workoutCard": {
+    "title": "Trening",
+    "type": {
+      "cardio": "Kardio",
+      "strength": "Snaga"
+    },
+    "noWorkoutLogged": "Nije zabeležen trening za ovaj dan.",
+    "setsCount_one": "{{count}} set",
+    "setsCount_few": "{{count}} seta",
+    "setsCount_other": "{{count}} setova",
+    "topWeightSuffix": " · najviše {{kg}} kg",
+    "durationMin": "{{min}} min",
+    "duration": "Trajanje",
+    "pickExerciseAndLog": "Izaberi vežbu i zabeleži"
+  },
+  "goals": {
+    "title": "Dnevni ciljevi",
+    "subtitle": "Kalorije i makronutrijenti se izračunavaju na osnovu tvog profila; sve ostalo podrazumevano koristi standardne dnevne vrednosti. Prilagodi bilo koji broj ispod — ostaje sve dok ga ne resetuješ.",
+    "resetAllToCalculated": "Resetuj sve na izračunato",
+    "caloriesAndMacros": "Kalorije i makronutrijenti",
+    "group": {
+      "fat": "Sastav masti",
+      "other": "Vlakna, šećer i holesterol",
+      "mineral": "Minerali",
+      "vitamin": "Vitamini"
+    }
+  },
+  "logWeight": {
+    "title": "Zabeleži današnju težinu",
+    "subtitle": "Tvoji dnevni ciljevi se automatski preračunavaju."
+  },
+  "onboarding": {
+    "welcome": {
+      "subtitle": "Reci šta si jeo/jela, ili slikaj, i pusti AI da se pobrine za praćenje. Napravićemo ti plan kalorija i makronutrijenata na osnovu tvojih ciljeva.",
+      "getStarted": "Započni"
+    },
+    "aboutYou": {
+      "title": "Reci nam nešto o sebi",
+      "subtitle": "Ovo koristimo da izračunamo tvoje lične potrebe za kalorijama pomoću Mifflin-St Jeor formule.",
+      "age": "Godine",
+      "agePlaceholder": "npr. 28",
+      "height": "Visina",
+      "heightPlaceholder": "npr. 175",
+      "currentWeight": "Trenutna težina"
+    },
+    "goal": {
+      "title": "Koji je tvoj cilj?",
+      "subtitle": "Postavi ciljnu težinu i koliko si obično aktivan/aktivna.",
+      "calculate": "Izračunaj moj plan",
+      "goalWeight": "Ciljna težina",
+      "activityLevel": "Nivo aktivnosti"
+    },
+    "result": {
+      "goalLose": "stabilan deficit za mršavljenje",
+      "goalGain": "suficit za dobijanje na težini",
+      "goalMaintain": "održavanje tvoje trenutne težine",
+      "title": "Tvoj plan je spreman",
+      "subtitle": "Na osnovu tvojih podataka, evo {{goal}}.",
+      "startTracking": "Počni praćenje",
+      "dailyCalorieTarget": "Dnevni cilj kalorija",
+      "bmr": "BMR",
+      "maintenance": "Održavanje",
+      "suggestedMacros": "Predloženi makronutrijenti"
+    },
+    "trial": {
+      "couldNotStartTrialTitle": "Probni period nije mogao da se pokrene",
+      "titleStart": "Ovo je tvoj trenutak da pretvoriš",
+      "titleAccent": "navike u rezultate.",
+      "features": {
+        "logging": {
+          "label": "Beleženje bez napora",
+          "desc": "Skeniraj barkod, slikaj, ili opiši — beleženje traje samo nekoliko sekundi."
+        },
+        "goals": {
+          "label": "Ciljevi prilagođeni tvom životu",
+          "desc": "Postavi prilagođene ciljeve za kalorije i makronutrijente u skladu sa tvojim planom."
+        },
+        "insights": {
+          "label": "Uvidi koji ti pomažu da napreduješ",
+          "desc": "Ostani fokusiran uz dnevni niz i trendove ishrane."
+        }
+      },
+      "starting": "Pokretanje...",
+      "tryFree": "Probaj besplatno 7 dana",
+      "noThanks": "Ne, hvala",
+      "disclaimer": "Demo režim: nije potreban način plaćanja i ništa se ne naplaćuje — pokretanje probnog perioda samo otključava Pro na ovom uređaju na 7 dana radi testiranja. Poveži stvarno naplaćivanje pre lansiranja."
+    }
+  },
+  "activityLevel": {
+    "full": {
+      "sedentary": "Sedentaran (malo ili nimalo vežbanja)",
+      "light": "Blago aktivan (1-3 dana nedeljno)",
+      "moderate": "Umereno aktivan (3-5 dana nedeljno)",
+      "active": "Aktivan (6-7 dana nedeljno)",
+      "veryActive": "Vrlo aktivan (sportista / fizički posao)"
+    },
+    "short": {
+      "sedentary": "Sedentaran",
+      "light": "Blago",
+      "moderate": "Umereno",
+      "active": "Aktivan",
+      "veryActive": "Vrlo"
+    }
+  },
+  "paywall": {
+    "purchaseFailedTitle": "Kupovina nije uspela",
+    "subtitle": "Otključaj najbrži način za beleženje obroka.",
+    "features": {
+      "scans": {
+        "label": "Neograničena skeniranja fotografija",
+        "desc": "Besplatni plan uključuje 1 AI skeniranje fotografije po danu — Pro uklanja ograničenje."
+      },
+      "favorites": {
+        "label": "Čuvaj omiljene obroke",
+        "desc": "Ponovo zabeleži obroke koje često jedeš jednim dodirom, bez ponovnog kucanja."
+      },
+      "export": {
+        "label": "Izvezi svoje podatke",
+        "desc": "Preuzmi kompletnu istoriju obroka i težine kao CSV fajl."
+      },
+      "beforeAfter": {
+        "label": "Fotografije Pre i Posle",
+        "desc": "Sačuvaj fotografiju na početku i drugu kada postigneš cilj, jednu pored druge."
+      },
+      "trends": {
+        "label": "Trendovi kalorija",
+        "desc": "Pogledaj svoje dnevne kalorije tokom poslednje dve nedelje u odnosu na cilj, na prvi pogled."
+      },
+      "measurements": {
+        "label": "Mere tela",
+        "desc": "Prati struk, grudi, kukove, ruke i butine tokom vremena, sa linijom trenda za svaku."
+      }
+    },
+    "monthly": "Mesečno",
+    "processing": "Obrada u toku...",
+    "notNow": "Ne sada",
+    "disclaimer": "Demo režim: ovaj ekran još nije povezan sa stvarnim procesorom plaćanja, tako da dodir na Nastavi samo otključava Pro na ovom uređaju radi testiranja. Poveži Play Billing ovde pre lansiranja."
+  },
+  "beforeAfter": {
+    "kgValue": "{{kg}} kg",
+    "addPhotoOf": "Dodaj fotografiju – {{label}}",
+    "addPhotoActionTitle": "Dodaj fotografiju",
+    "takePhoto": "Slikaj",
+    "chooseFromLibrary": "Izaberi iz galerije",
+    "removePhotoTitle": "Ukloni fotografiju",
+    "removePhotoMessage": "Ukloniti ovu fotografiju napretka?",
+    "lockedTitle": "Pre i Posle je Pro funkcija",
+    "lockedSub": "Sačuvaj fotografiju kada počneš i drugu kada postigneš cilj.",
+    "title": "Pre i Posle",
+    "subtitle": "Slikaj jednu kada počneš, i drugu kada postigneš cilj.",
+    "before": "Pre",
+    "after": "Posle",
+    "deltaKgBetweenPhotos": "{{delta}} kg između fotografija"
+  },
+  "measurements": {
+    "lockedTitle": "Mere tela su Pro funkcija",
+    "lockedSub": "Prati struk, grudi, kukove, ruke i butine tokom vremena, sa linijom trenda za svaku.",
+    "title": "Mere tela",
+    "type": {
+      "waist": "Struk",
+      "chest": "Grudi",
+      "hips": "Kukovi",
+      "arms": "Ruke",
+      "thighs": "Butine"
+    },
+    "cmValue": "{{cm}} cm",
+    "current": "Trenutno",
+    "trendHint": "Zabeleži {{type}} nekoliko puta da bi se prikazala linija trenda.",
+    "formHint": "Ostavi polje prazno da ga preskočiš za danas.",
+    "saveMeasurements": "Sačuvaj mere"
+  },
+  "calorieTrendChart": {
+    "daysAgo": "Pre {{count}} dana",
+    "atOrUnderGoal": "U okviru cilja",
+    "overGoal": "Preko cilja"
+  },
+  "exerciseProgress": {
+    "lockedTitle": "Napredak vežbi je Pro funkcija",
+    "lockedSub": "Prati svoju najveću težinu za svaku vežbu tokom vremena, sa linijom trenda za svaku.",
+    "title": "Napredak vežbi",
+    "emptyHint": "Zabeleži vežbu snage sa težinom da bi počeo/počela da pratiš svoj napredak ovde.",
+    "topSet": "Najbolji set",
+    "sinceFirstLog": "Od prvog unosa",
+    "kgValue": "{{kg}} kg",
+    "trendHint": "Zabeleži {{name}} još nekoliko puta da bi se prikazala linija trenda.",
+    "thisExerciseFallback": "ovu vežbu"
+  },
+  "heartRate": {
+    "justNow": "upravo sada",
+    "minAgo": "pre {{count}} min",
+    "hAgo": "pre {{count}}h",
+    "errors": {
+      "readFailed": "Nije moguće učitati podatke o otkucajima srca.",
+      "connectFailed": "Nešto je pošlo po zlu prilikom povezivanja."
+    },
+    "permissionNotGranted": "Dozvola za otkucaje srca nije odobrena u Health Connect-u.",
+    "connectSmartwatch": "Poveži svoj pametni sat",
+    "connectSub": "Sinhronizuj otkucaje srca sa Wear OS, Galaxy Watch, Mi Band i drugih uređaja preko Health Connect-a.",
+    "connectingEllipsis": "Povezivanje...",
+    "title": "Otkucaji srca",
+    "noReadingYet": "Još nema sinhronizovanih otkucaja srca u poslednjih 24h — proveri da li tvoja aplikacija za sat sinhronizuje sa Health Connect-om."
+  },
+  "reminders": {
+    "notificationsOffTitle": "Obaveštenja su isključena",
+    "notificationsOffMessage": "Omogući obaveštenja za ovu aplikaciju u podešavanjima telefona da bi koristio/la podsetnike.",
+    "couldNotSetTitle": "Podsetnik nije mogao da se postavi",
+    "title": "Podsetnici",
+    "notSupportedBody": "Podsetnici zahtevaju stvarnu verziju aplikacije da bi radili na Androidu — ne mogu da rade unutar Expo Go aplikacije. Ovo će raditi kada se aplikacija zvanično izgradi.",
+    "noneYet": "Još nema podsetnika — postavi jedan za vodu, treninge, pripremu hrane, bilo šta.",
+    "dailyAt": "{{time}} svakog dana",
+    "remindMeTo": "Podseti me da...",
+    "remindPlaceholder": "npr. Popij vodu",
+    "saveReminder": "Sačuvaj podsetnik"
+  },
+  "weightChart": {
+    "emptyMessage": "Zabeleži svoju težinu nekoliko puta da bi se prikazala linija trenda."
+  },
+  "simpleLineChart": {
+    "defaultEmptyMessage": "Zabeleži ovo nekoliko puta da bi se prikazala linija trenda."
+  },
+  "errors": {
+    "somethingWrong": "Nešto je pošlo po zlu. Pokušaj ponovo."
+  }
+}

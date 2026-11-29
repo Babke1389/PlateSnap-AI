@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { findExercise } from '../lib/exercises';
 import { useStore } from '../lib/store';
@@ -13,6 +14,7 @@ import { SimpleLineChart } from './SimpleLineChart';
 
 export function ExerciseProgressCard() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { isPro, workouts } = useStore();
   const ids = loggedExerciseIds(workouts);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -21,11 +23,9 @@ export function ExerciseProgressCard() {
     return (
       <Card style={styles.lockedCard}>
         <Ionicons name="barbell" size={28} color={colors.orange} />
-        <Text style={styles.lockedTitle}>Exercise progress is a Pro feature</Text>
-        <Text style={styles.lockedSub}>
-          Track your top weight for every exercise over time, with a trend line for each.
-        </Text>
-        <Button label="Unlock Pro" onPress={() => router.push('/paywall')} />
+        <Text style={styles.lockedTitle}>{t('exerciseProgress.lockedTitle')}</Text>
+        <Text style={styles.lockedSub}>{t('exerciseProgress.lockedSub')}</Text>
+        <Button label={t('common.unlockPro')} onPress={() => router.push('/paywall')} />
       </Card>
     );
   }
@@ -33,10 +33,8 @@ export function ExerciseProgressCard() {
   if (ids.length === 0) {
     return (
       <Card>
-        <Text style={styles.title}>Exercise Progress</Text>
-        <Text style={styles.emptyText}>
-          Log a strength exercise with a weight to start tracking your progress here.
-        </Text>
+        <Text style={styles.title}>{t('exerciseProgress.title')}</Text>
+        <Text style={styles.emptyText}>{t('exerciseProgress.emptyHint')}</Text>
       </Card>
     );
   }
@@ -52,7 +50,7 @@ export function ExerciseProgressCard() {
 
   return (
     <Card>
-      <Text style={styles.title}>Exercise Progress</Text>
+      <Text style={styles.title}>{t('exerciseProgress.title')}</Text>
       <ChipRow
         options={ids.map((id) => ({ label: findExercise(id)?.name ?? id, value: id }))}
         value={activeId}
@@ -62,8 +60,10 @@ export function ExerciseProgressCard() {
 
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
-          <Text style={styles.statValue}>{current != null ? `${current} kg` : '—'}</Text>
-          <Text style={styles.statLabel}>Top set</Text>
+          <Text style={styles.statValue}>
+            {current != null ? t('exerciseProgress.kgValue', { kg: current }) : '—'}
+          </Text>
+          <Text style={styles.statLabel}>{t('exerciseProgress.topSet')}</Text>
         </View>
         <View style={styles.statBox}>
           <Text
@@ -72,9 +72,9 @@ export function ExerciseProgressCard() {
               { color: delta == null ? colors.textPrimary : delta >= 0 ? colors.lime : colors.orange },
             ]}
           >
-            {delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta} kg`}
+            {delta == null ? '—' : t('exerciseProgress.kgValue', { kg: `${delta > 0 ? '+' : ''}${delta}` })}
           </Text>
-          <Text style={styles.statLabel}>Since first log</Text>
+          <Text style={styles.statLabel}>{t('exerciseProgress.sinceFirstLog')}</Text>
         </View>
       </View>
 
@@ -82,7 +82,9 @@ export function ExerciseProgressCard() {
         <SimpleLineChart
           entries={series}
           color={colors.orange}
-          emptyMessage={`Log ${exercise?.name ?? 'this exercise'} a couple more times to see a trend line.`}
+          emptyMessage={t('exerciseProgress.trendHint', {
+            name: exercise?.name ?? t('exerciseProgress.thisExerciseFallback'),
+          })}
         />
       </View>
     </Card>

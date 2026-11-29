@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,7 +13,6 @@ import { TextField } from '../src/components/TextField';
 import { dateValueFromISO, formatDayLabel, isoFromDateValue, todayISO } from '../src/lib/calories';
 import {
   CATEGORIES,
-  CATEGORY_LABEL,
   ExerciseCategory,
   exercisesByCategory,
   findExercise,
@@ -29,6 +29,7 @@ interface DraftSet {
 
 export default function AddWorkout() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { date: dateParam } = useLocalSearchParams<{ date?: string }>();
   const [logDateISO, setLogDateISO] = useState(() =>
     typeof dateParam === 'string' ? dateParam : todayISO()
@@ -89,11 +90,11 @@ export default function AddWorkout() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.title}>Log a workout</Text>
+          <Text style={styles.title}>{t('addWorkout.title')}</Text>
           <Pressable style={styles.dateToggle} onPress={() => setShowDatePicker((v) => !v)} hitSlop={6}>
             <Ionicons name="calendar-outline" size={13} color={colors.textFaint} />
             <Text style={styles.headerSubtitle}>
-              Logging to {logDateISO === todayISO() ? 'Today' : formatDayLabel(logDateISO)}
+              {t('common.loggingTo', { day: formatDayLabel(logDateISO) })}
             </Text>
             <Ionicons
               name={showDatePicker ? 'chevron-up' : 'chevron-down'}
@@ -116,19 +117,19 @@ export default function AddWorkout() {
             />
           ) : null}
 
-          <Text style={styles.label}>Category</Text>
+          <Text style={styles.label}>{t('addWorkout.category')}</Text>
           <ChipRow
-            options={CATEGORIES.map((c) => ({ label: CATEGORY_LABEL[c], value: c }))}
+            options={CATEGORIES.map((c) => ({ label: t(`exercises.category.${c}`), value: c }))}
             value={category}
             onChange={selectCategory}
             accent={colors.orange}
           />
 
-          <Text style={[styles.label, { marginTop: spacing.lg }]}>Exercise</Text>
+          <Text style={[styles.label, { marginTop: spacing.lg }]}>{t('addWorkout.exercise')}</Text>
           <ChipRow
             options={[
               ...exercises.map((e) => ({ label: e.name, value: e.id })),
-              { label: 'Other', value: OTHER_EXERCISE_ID },
+              { label: t('addWorkout.other'), value: OTHER_EXERCISE_ID },
             ]}
             value={exerciseId}
             onChange={selectExercise}
@@ -138,8 +139,8 @@ export default function AddWorkout() {
           {isOther ? (
             <View style={{ marginTop: spacing.md }}>
               <TextField
-                label="Exercise name"
-                placeholder="e.g. Cable row machine"
+                label={t('addWorkout.exerciseName')}
+                placeholder={t('addWorkout.exerciseNamePlaceholder')}
                 value={customName}
                 onChangeText={setCustomName}
               />
@@ -148,26 +149,26 @@ export default function AddWorkout() {
 
           {exerciseId ? (
             <>
-              <Text style={[styles.label, { marginTop: spacing.lg }]}>Sets</Text>
+              <Text style={[styles.label, { marginTop: spacing.lg }]}>{t('addWorkout.sets')}</Text>
               <Card>
                 {sets.map((s, i) => (
                   <View key={i} style={styles.setRow}>
                     <Text style={styles.setIndex}>{i + 1}</Text>
                     <View style={{ flex: 1 }}>
                       <TextField
-                        placeholder="Reps"
+                        placeholder={t('addWorkout.reps')}
                         keyboardType="number-pad"
                         value={s.reps}
-                        onChangeText={(t) => updateSetRow(i, { reps: t })}
+                        onChangeText={(v) => updateSetRow(i, { reps: v })}
                       />
                     </View>
                     <View style={{ flex: 1 }}>
                       <TextField
-                        placeholder="Weight"
+                        placeholder={t('addWorkout.weight')}
                         suffix="kg"
                         keyboardType="decimal-pad"
                         value={s.weightKg}
-                        onChangeText={(t) => updateSetRow(i, { weightKg: t })}
+                        onChangeText={(v) => updateSetRow(i, { weightKg: v })}
                       />
                     </View>
                     {sets.length > 1 ? (
@@ -179,13 +180,13 @@ export default function AddWorkout() {
                     )}
                   </View>
                 ))}
-                <Button label="+ Add set" variant="ghost" onPress={addSetRow} />
+                <Button label={t('addWorkout.addSet')} variant="ghost" onPress={addSetRow} />
               </Card>
 
               <View style={{ marginTop: spacing.md }}>
                 <TextField
-                  label="Total duration"
-                  placeholder="e.g. 20"
+                  label={t('addWorkout.totalDuration')}
+                  placeholder="20"
                   keyboardType="number-pad"
                   suffix="min"
                   value={duration}
@@ -193,7 +194,7 @@ export default function AddWorkout() {
                 />
               </View>
 
-              <Button label="Log workout" onPress={onLog} disabled={!canLog} />
+              <Button label={t('common.logWorkout')} onPress={onLog} disabled={!canLog} />
             </>
           ) : null}
 

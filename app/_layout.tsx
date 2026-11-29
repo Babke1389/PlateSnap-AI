@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { I18nextProvider } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import i18n from '../src/i18n';
 import { StoreProvider, useStore } from '../src/lib/store';
 import { colors } from '../src/theme';
 
@@ -33,14 +35,38 @@ function Gate() {
 }
 
 export default function RootLayout() {
+  const [i18nReady, setI18nReady] = useState(i18n.isInitialized);
+
+  useEffect(() => {
+    if (i18n.isInitialized) {
+      setI18nReady(true);
+      return;
+    }
+    const onReady = () => setI18nReady(true);
+    i18n.on('initialized', onReady);
+    return () => {
+      i18n.off('initialized', onReady);
+    };
+  }, []);
+
+  if (!i18nReady) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator color={colors.lime} size="large" />
+      </View>
+    );
+  }
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <StatusBar style="light" />
-        <StoreProvider>
-          <Gate />
-        </StoreProvider>
-      </SafeAreaProvider>
+      <I18nextProvider i18n={i18n}>
+        <SafeAreaProvider>
+          <StatusBar style="light" />
+          <StoreProvider>
+            <Gate />
+          </StoreProvider>
+        </SafeAreaProvider>
+      </I18nextProvider>
     </GestureHandlerRootView>
   );
 }

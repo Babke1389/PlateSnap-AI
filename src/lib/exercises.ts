@@ -1,14 +1,5 @@
 export type ExerciseCategory = 'chest' | 'back' | 'legs' | 'shoulders' | 'arms' | 'core';
 
-export const CATEGORY_LABEL: Record<ExerciseCategory, string> = {
-  chest: 'Chest',
-  back: 'Back',
-  legs: 'Legs',
-  shoulders: 'Shoulders',
-  arms: 'Arms',
-  core: 'Core',
-};
-
 export const CATEGORIES: ExerciseCategory[] = ['chest', 'back', 'legs', 'shoulders', 'arms', 'core'];
 
 export interface ExerciseDef {

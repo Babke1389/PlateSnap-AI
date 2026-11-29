@@ -1,14 +1,8 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { MealType } from '../lib/types';
 import { colors, radius } from '../theme';
-
-const LABEL: Record<MealType, string> = {
-  breakfast: 'Breakfast',
-  lunch: 'Lunch',
-  dinner: 'Dinner',
-  snack: 'Snack',
-};
 
 const COLOR: Record<MealType, string> = {
   breakfast: colors.orange,
@@ -18,10 +12,11 @@ const COLOR: Record<MealType, string> = {
 };
 
 export function MealTypeBadge({ type }: { type: MealType }) {
+  const { t } = useTranslation();
   const color = COLOR[type];
   return (
     <View style={[styles.badge, { backgroundColor: color + '1F', borderColor: color + '55' }]}>
-      <Text style={[styles.text, { color }]}>{LABEL[type]}</Text>
+      <Text style={[styles.text, { color }]}>{t(`mealType.${type}`)}</Text>
     </View>
   );
 }

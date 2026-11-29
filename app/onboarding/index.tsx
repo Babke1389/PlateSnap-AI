@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
@@ -7,6 +8,7 @@ import { colors, font, spacing } from '../../src/theme';
 
 export default function Welcome() {
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -15,13 +17,10 @@ export default function Welcome() {
           <Image source={require('../../assets/icon.png')} style={styles.badgeImage} resizeMode="cover" />
         </View>
         <Text style={styles.title}>Platesnap AI</Text>
-        <Text style={styles.subtitle}>
-          Tell it what you ate, or snap a photo, and let AI handle the tracking. We'll build you a
-          calorie and macro plan based on your goals.
-        </Text>
+        <Text style={styles.subtitle}>{t('onboarding.welcome.subtitle')}</Text>
       </View>
       <View style={styles.footer}>
-        <Button label="Get started" onPress={() => router.push('/onboarding/about-you')} />
+        <Button label={t('onboarding.welcome.getStarted')} onPress={() => router.push('/onboarding/about-you')} />
       </View>
     </SafeAreaView>
   );
