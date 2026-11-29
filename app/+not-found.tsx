@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -11,9 +12,10 @@ export default function NotFound() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <AppHeader title="PlateSnap AI" />
       <EmptyState
-        icon="hammer-wrench"
-        title={t('notFound.title', 'Coming in the next update')}
-        text={t('notFound.text', 'This part of the app is still being built. It will arrive in the next version.')}
+        icon="map-marker-question-outline"
+        title={t('notFound.title', 'Page not found')}
+        text={t('notFound.text', "This page doesn't exist. It may have moved in an update.")}
+        action={{ label: t('notFound.home', 'Go to Dashboard'), onPress: () => router.replace('/') }}
       />
     </View>
   );
