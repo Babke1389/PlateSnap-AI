@@ -355,3 +355,72 @@ export function recipeOfTheDay(dateISO: string): Recipe {
   for (const c of dateISO) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return RECIPES[h % RECIPES.length];
 }
+
+// ---- Allergen / diet labels ---------------------------------------------------
+
+const GROUPS: Record<string, string[]> = {
+  seafood: ['salmon', 'tuna-canned', 'shrimp', 'cod', 'tilapia', 'sardines', 'trout', 'fish-sticks', 'mackerel'],
+  dairy: ['milk-2', 'milk-whole', 'milk-skim', 'greek-yogurt', 'yogurt', 'fruit-yogurt', 'kefir', 'cheddar', 'mozzarella', 'feta', 'parmesan', 'cottage-cheese', 'cream-cheese', 'gouda', 'swiss', 'kajmak', 'butter', 'heavy-cream', 'sour-cream', 'whey-protein', 'gibanica', 'burek-cheese'],
+  egg: ['egg', 'egg-fried', 'scrambled-eggs', 'omelet', 'egg-white', 'pancakes', 'gibanica'],
+  wheat: ['white-bread', 'whole-wheat-bread', 'rye-bread', 'bagel', 'tortilla', 'pita', 'croissant', 'bread-roll', 'burger-bun', 'crackers', 'pasta', 'ww-pasta', 'couscous', 'flour', 'pancakes', 'burek-cheese', 'burek-meat', 'gibanica', 'granola', 'muesli', 'rolled-oats', 'oatmeal', 'soy-sauce'],
+  peanut: ['peanuts', 'peanut-butter'],
+  treeNut: ['almonds', 'walnuts', 'cashews', 'pistachios', 'hazelnuts', 'pesto'],
+  soy: ['tofu', 'edamame', 'soy-milk', 'soy-sauce'],
+  sesame: ['hummus'],
+  beef: ['ground-beef', 'steak', 'cevapi', 'pljeskavica', 'goulash'],
+  pork: ['bacon', 'ham', 'sausage', 'pork-chop', 'salami', 'prosciutto', 'lard', 'hot-dog'],
+  poultry: ['chicken-breast', 'chicken-thigh', 'chicken-drumstick', 'chicken-wings', 'turkey-breast', 'turkey-deli', 'rotisserie-chicken', 'chicken-nuggets', 'ground-turkey'],
+};
+
+export const CONTAINS_LABEL: Record<string, string> = {
+  seafood: 'Seafood',
+  dairy: 'Dairy',
+  egg: 'Egg',
+  wheat: 'Wheat',
+  peanut: 'Peanuts',
+  treeNut: 'Tree Nuts',
+  soy: 'Soy',
+  sesame: 'Sesame',
+  beef: 'Beef',
+  pork: 'Pork',
+  poultry: 'Poultry',
+};
+
+export const FREE_LABEL: Record<string, string> = {
+  seafood: 'Seafood-Free',
+  dairy: 'Dairy-Free',
+  egg: 'Egg-Free',
+  wheat: 'Wheat-Free',
+  peanut: 'Peanut-Free',
+  treeNut: 'Tree Nut-Free',
+  soy: 'Soy-Free',
+  sesame: 'Sesame Seed-Free',
+  beef: 'Beef-Free',
+  pork: 'Pork-Free',
+  poultry: 'Poultry-Free',
+};
+
+export const DIET_TAG_LABEL: Record<RecipeTag | 'glutenFree', string> = {
+  glutenFree: 'Gluten-Free',
+  highProtein: 'High-Protein',
+  lowCarb: 'Low-Carb',
+  highFiber: 'High-Fiber',
+  lowCalorie: 'Low-Calorie',
+  vegetarian: 'Vegetarian',
+  quick: 'Quick',
+  heartHealthy: 'Heart-Healthy',
+};
+
+export function recipeLabels(r: Recipe): { contains: string[]; free: string[]; diet: (RecipeTag | 'glutenFree')[] } {
+  const ids = new Set(r.ingredients.map((i) => i.food));
+  const contains: string[] = [];
+  const free: string[] = [];
+  for (const [g, list] of Object.entries(GROUPS)) {
+    if (list.some((x) => ids.has(x))) contains.push(g);
+    else free.push(g);
+  }
+  const diet: (RecipeTag | 'glutenFree')[] = [];
+  if (!contains.includes('wheat')) diet.push('glutenFree');
+  diet.push(...recipeTags(r));
+  return { contains, free, diet };
+}
