@@ -41,7 +41,7 @@ function guessedFallback(seed: string, label: string): MealAnalysis {
     Math.round((calories - proteinG * 4 - fatG * 9) / 4),
     0
   );
-  return { calories, proteinG, carbsG, fatG, items: [label], confidence: 'guessed' };
+  return { calories, proteinG, carbsG, fatG, items: [label], micros: {}, confidence: 'guessed' };
 }
 
 function titleCase(s: string): string {
@@ -71,6 +71,7 @@ function localTextEstimate(description: string): MealAnalysis {
     carbsG: Math.round(totals.carbsG),
     fatG: Math.round(totals.fatG),
     items: matches.map((m) => titleCase(m.key)),
+    micros: {},
     confidence: 'matched',
   };
 }

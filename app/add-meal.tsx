@@ -37,10 +37,32 @@ import {
 } from '../src/lib/calories';
 import { FREE_DAILY_PHOTO_SCANS } from '../src/lib/constants';
 import { getErrorMessage } from '../src/lib/errors';
+import { resizeForAnalysis } from '../src/lib/image';
+import { NUTRIENT_KEYS, NUTRIENT_META } from '../src/lib/nutrients';
 import { useStore } from '../src/lib/store';
-import { MealType } from '../src/lib/types';
+import { MealType, MicronutrientValues } from '../src/lib/types';
 import { MealAnalysis } from '../src/lib/types-ai';
 import { colors, font, radius, spacing } from '../src/theme';
+
+function MicrosSummary({ micros }: { micros: MicronutrientValues }) {
+  const entries = NUTRIENT_KEYS.filter((k) => micros[k] != null);
+  if (entries.length === 0) return null;
+  return (
+    <View style={styles.microsWrap}>
+      <Text style={styles.microsTitle}>Nutrition details</Text>
+      <View style={styles.microsGrid}>
+        {entries.map((k) => (
+          <View key={k} style={styles.microChip}>
+            <Text style={styles.microChipLabel}>{NUTRIENT_META[k].label}</Text>
+            <Text style={styles.microChipValue}>
+              {micros[k]}{NUTRIENT_META[k].unit}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
 
 const MEAL_TYPE_OPTIONS: { label: string; value: MealType }[] = [
   { label: 'Breakfast', value: 'breakfast' },
@@ -151,6 +173,7 @@ export default function AddMeal() {
       carbsG: barcodeScaled.carbsG,
       fatG: barcodeScaled.fatG,
       items: [barcodeProduct.name],
+      micros: {},
       dateISO: logDateISO,
       mealType,
     });
@@ -188,21 +211,29 @@ export default function AddMeal() {
     if (!perm.granted) return;
 
     const picked = fromCamera
-      ? await ImagePicker.launchCameraAsync({ quality: 0.6, allowsEditing: true, base64: photoAiConfigured })
-      : await ImagePicker.launchImageLibraryAsync({ quality: 0.6, allowsEditing: true, base64: photoAiConfigured });
+      ? await ImagePicker.launchCameraAsync({ allowsEditing: true })
+      : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true });
 
     if (picked.canceled || !picked.assets?.[0]) return;
     const asset = picked.assets[0];
-    setPhotoUri(asset.uri);
     setResult(null);
     setErrorText(null);
     setLoading(true);
     try {
-      const analysis = await analyzeMealPhoto({
-        uri: asset.uri,
-        base64: asset.base64 ?? undefined,
-        mimeType: asset.mimeType ?? 'image/jpeg',
-      });
+      // Downscale before analysis — the picker hands over full sensor
+      // resolution otherwise, which is far more than the model uses and
+      // makes both the client-side encoding and the upload slower. Only
+      // worth doing when there's an actual AI call to feed.
+      let uri = asset.uri;
+      let base64: string | undefined;
+      if (photoAiConfigured) {
+        const resized = await resizeForAnalysis(asset.uri, asset.width, asset.height);
+        uri = resized.uri;
+        base64 = resized.base64;
+      }
+      setPhotoUri(uri);
+
+      const analysis = await analyzeMealPhoto({ uri, base64, mimeType: 'image/jpeg' });
       setResult(analysis);
       recordPhotoScan();
     } catch (err) {
@@ -229,6 +260,7 @@ export default function AddMeal() {
       carbsG: result.carbsG,
       fatG: result.fatG,
       items: result.items,
+      micros: result.micros,
       dateISO: logDateISO,
       mealType,
     });
@@ -602,6 +634,7 @@ export default function AddMeal() {
                   real estimate.
                 </Text>
               )}
+              <MicrosSummary micros={result.micros} />
               {isPro ? (
                 <Pressable
                   style={styles.favoriteToggle}
@@ -747,6 +780,22 @@ const styles = StyleSheet.create({
   preview: { width: '100%', aspectRatio: 1, borderRadius: radius.lg },
   analyzing: { color: colors.textSecondary, textAlign: 'center', marginTop: spacing.md },
   resultCard: { marginTop: spacing.lg, alignItems: 'center' },
+  microsWrap: { width: '100%', marginTop: spacing.md },
+  microsTitle: {
+    color: colors.textSecondary,
+    fontSize: font.size.xs,
+    fontWeight: '700',
+    marginBottom: spacing.sm,
+  },
+  microsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  microChip: {
+    backgroundColor: colors.cardAlt,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+  },
+  microChipLabel: { color: colors.textFaint, fontSize: 10 },
+  microChipValue: { color: colors.textPrimary, fontSize: font.size.xs, fontWeight: '700' },
   resultTitle: { color: colors.textSecondary, fontSize: font.size.sm, fontWeight: '600' },
   resultCals: { color: colors.lime, fontSize: 40, fontWeight: '800', marginTop: spacing.xs },
   resultMacros: { color: colors.textSecondary, fontSize: font.size.sm, marginTop: spacing.xs },
