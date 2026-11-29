@@ -27,6 +27,7 @@ function Gate() {
       <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
       <Stack.Screen name="log-weight" options={{ presentation: 'modal' }} />
       <Stack.Screen name="goals" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="add-workout" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }

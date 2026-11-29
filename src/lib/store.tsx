@@ -17,7 +17,6 @@ import {
   WaterEntry,
   WeightEntry,
   Workout,
-  WorkoutType,
 } from './types';
 
 const EMPTY_STATE: AppState = {
@@ -67,7 +66,7 @@ interface Store extends AppState {
   logFavorite: (favorite: FavoriteMeal, dateISO?: string, mealType?: MealType) => void;
   setProgressPhoto: (which: 'before' | 'after', uri: string) => void;
   clearProgressPhoto: (which: 'before' | 'after') => void;
-  addWorkout: (type: WorkoutType, durationMin: number, dateISO?: string) => void;
+  addWorkout: (workout: Omit<Workout, 'id' | 'createdAt' | 'dateISO'> & { dateISO?: string }) => void;
   removeWorkout: (id: string) => void;
   workoutsForDate: (dateISO: string) => Workout[];
   addReminder: (reminder: Omit<Reminder, 'id'>) => Reminder;
@@ -253,15 +252,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setState((s) => (which === 'before' ? { ...s, beforePhoto: null } : { ...s, afterPhoto: null }));
   };
 
-  const addWorkout: Store['addWorkout'] = (type, durationMin, dateISO = todayISO()) => {
-    const workout: Workout = {
+  const addWorkout: Store['addWorkout'] = (workout) => {
+    const newWorkout: Workout = {
+      ...workout,
       id: uid(),
-      dateISO,
       createdAt: new Date().toISOString(),
-      type,
-      durationMin,
+      dateISO: workout.dateISO ?? todayISO(),
     };
-    setState((s) => ({ ...s, workouts: [workout, ...s.workouts] }));
+    setState((s) => ({ ...s, workouts: [newWorkout, ...s.workouts] }));
   };
 
   const removeWorkout = (id: string) =>

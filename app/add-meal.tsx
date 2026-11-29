@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
 import { ErrorCard } from '../src/components/ErrorCard';
+import { InlineDatePicker } from '../src/components/InlineDatePicker';
 import { Segmented } from '../src/components/Segmented';
 import { TextField } from '../src/components/TextField';
 import {
@@ -27,7 +28,13 @@ import {
   NoFoodDetectedError,
 } from '../src/lib/ai';
 import { BarcodeProduct, lookupBarcode, ProductNotFoundError } from '../src/lib/barcode';
-import { formatDayLabel, inferMealType, todayISO } from '../src/lib/calories';
+import {
+  dateValueFromISO,
+  formatDayLabel,
+  inferMealType,
+  isoFromDateValue,
+  todayISO,
+} from '../src/lib/calories';
 import { FREE_DAILY_PHOTO_SCANS } from '../src/lib/constants';
 import { getErrorMessage } from '../src/lib/errors';
 import { useStore } from '../src/lib/store';
@@ -51,6 +58,8 @@ export default function AddMeal() {
   const router = useRouter();
   const { date: dateParam } = useLocalSearchParams<{ date?: string }>();
   const targetDate = typeof dateParam === 'string' ? dateParam : undefined;
+  const [logDateISO, setLogDateISO] = useState(() => targetDate ?? todayISO());
+  const [showDatePicker, setShowDatePicker] = useState(false);
   const { isPro, addMeal, favorites, photoScansToday, recordPhotoScan, addFavorite, logFavorite } =
     useStore();
   const [mode, setMode] = useState<Mode>('text');
@@ -142,7 +151,7 @@ export default function AddMeal() {
       carbsG: barcodeScaled.carbsG,
       fatG: barcodeScaled.fatG,
       items: [barcodeProduct.name],
-      dateISO: targetDate,
+      dateISO: logDateISO,
       mealType,
     });
     if (isPro && saveAsFavorite) {
@@ -220,7 +229,7 @@ export default function AddMeal() {
       carbsG: result.carbsG,
       fatG: result.fatG,
       items: result.items,
-      dateISO: targetDate,
+      dateISO: logDateISO,
       mealType,
     });
     if (isPro && saveAsFavorite) {
@@ -246,7 +255,7 @@ export default function AddMeal() {
       carbsG: Math.round(Number(manualCarbs)) || 0,
       fatG: Math.round(Number(manualFat)) || 0,
     };
-    addMeal({ source: 'manual', ...favorite, dateISO: targetDate, mealType });
+    addMeal({ source: 'manual', ...favorite, dateISO: logDateISO, mealType });
     if (isPro && saveAsFavorite) {
       addFavorite(favorite);
     }
@@ -256,18 +265,30 @@ export default function AddMeal() {
   const onLogFavorite = (favId: string) => {
     const fav = favorites.find((f) => f.id === favId);
     if (!fav) return;
-    logFavorite(fav, targetDate, mealType);
+    logFavorite(fav, logDateISO, mealType);
     router.back();
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={styles.title}>Add a meal</Text>
-          {targetDate && targetDate !== todayISO() ? (
-            <Text style={styles.headerSubtitle}>Logging to {formatDayLabel(targetDate)}</Text>
-          ) : null}
+          <Pressable
+            style={styles.dateToggle}
+            onPress={() => setShowDatePicker((v) => !v)}
+            hitSlop={6}
+          >
+            <Ionicons name="calendar-outline" size={13} color={colors.textFaint} />
+            <Text style={styles.headerSubtitle}>
+              Logging to {logDateISO === todayISO() ? 'Today' : formatDayLabel(logDateISO)}
+            </Text>
+            <Ionicons
+              name={showDatePicker ? 'chevron-up' : 'chevron-down'}
+              size={13}
+              color={colors.textFaint}
+            />
+          </Pressable>
         </View>
         <Pressable onPress={() => router.back()} style={styles.closeBtn}>
           <Ionicons name="close" size={22} color={colors.textPrimary} />
@@ -276,6 +297,13 @@ export default function AddMeal() {
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+          {showDatePicker ? (
+            <InlineDatePicker
+              value={dateValueFromISO(logDateISO)}
+              onChange={(v) => setLogDateISO(isoFromDateValue(v))}
+            />
+          ) : null}
+
           <Segmented
             options={[
               { label: 'Describe', value: 'text' },
@@ -606,7 +634,8 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
   },
   title: { color: colors.textPrimary, fontSize: font.size.lg, fontWeight: '800' },
-  headerSubtitle: { color: colors.textFaint, fontSize: font.size.xs, marginTop: 2 },
+  dateToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4, alignSelf: 'flex-start' },
+  headerSubtitle: { color: colors.textFaint, fontSize: font.size.xs },
   closeBtn: {
     width: 34,
     height: 34,

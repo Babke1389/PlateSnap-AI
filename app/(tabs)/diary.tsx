@@ -17,7 +17,6 @@ export default function Diary() {
   const meals = mealsForDate(dateISO);
   const totals = totalsForDate(dateISO);
   const goals = effectiveTargets();
-  const isToday = dateISO === todayISO();
 
   const confirmDelete = (id: string, desc: string) => {
     Alert.alert('Remove meal', `Remove "${desc}" from your diary?`, [
@@ -33,12 +32,8 @@ export default function Diary() {
           <Ionicons name="chevron-back" size={20} color={colors.textPrimary} />
         </Pressable>
         <Text style={styles.dateLabel}>{formatDayLabel(dateISO)}</Text>
-        <Pressable
-          style={[styles.navBtn, isToday && styles.navBtnDisabled]}
-          onPress={() => !isToday && setDateISO(addDaysISO(dateISO, 1))}
-          disabled={isToday}
-        >
-          <Ionicons name="chevron-forward" size={20} color={isToday ? colors.textFaint : colors.textPrimary} />
+        <Pressable style={styles.navBtn} onPress={() => setDateISO(addDaysISO(dateISO, 1))}>
+          <Ionicons name="chevron-forward" size={20} color={colors.textPrimary} />
         </Pressable>
       </View>
 
@@ -144,7 +139,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  navBtnDisabled: { opacity: 0.4 },
   dateLabel: { color: colors.textPrimary, fontSize: font.size.lg, fontWeight: '800' },
   scroll: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
   summaryCard: { flexDirection: 'row', justifyContent: 'space-between' },

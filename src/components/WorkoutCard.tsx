@@ -1,8 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
 import { useStore } from '../lib/store';
 import { WorkoutType } from '../lib/types';
+import { topSetWeightKg } from '../lib/workouts';
 import { colors, font, radius, spacing } from '../theme';
 import { Button } from './Button';
 import { Card } from './Card';
@@ -18,6 +21,7 @@ const TYPE_ICON: Record<WorkoutType, keyof typeof Ionicons.glyphMap> = {
 const TYPE_COLOR: Record<WorkoutType, string> = { cardio: colors.blue, strength: colors.orange };
 
 export function WorkoutCard({ dateISO }: { dateISO: string }) {
+  const router = useRouter();
   const { workoutsForDate, addWorkout, removeWorkout } = useStore();
   const [showForm, setShowForm] = useState(false);
   const [type, setType] = useState<WorkoutType>('cardio');
@@ -28,9 +32,13 @@ export function WorkoutCard({ dateISO }: { dateISO: string }) {
   const onAdd = () => {
     const mins = Math.round(Number(duration));
     if (!mins || mins <= 0) return;
-    addWorkout(type, mins, dateISO);
+    addWorkout({ type: 'cardio', durationMin: mins, dateISO });
     setDuration('');
     setShowForm(false);
+  };
+
+  const openExercisePicker = () => {
+    router.push({ pathname: '/add-workout', params: { date: dateISO } });
   };
 
   return (
@@ -51,7 +59,15 @@ export function WorkoutCard({ dateISO }: { dateISO: string }) {
               <View style={[styles.entryIcon, { backgroundColor: TYPE_COLOR[w.type] + '22' }]}>
                 <Ionicons name={TYPE_ICON[w.type]} size={16} color={TYPE_COLOR[w.type]} />
               </View>
-              <Text style={styles.entryLabel}>{TYPE_LABEL[w.type]}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.entryLabel}>{w.exerciseName ?? TYPE_LABEL[w.type]}</Text>
+                {w.sets && w.sets.length > 0 ? (
+                  <Text style={styles.entrySub}>
+                    {w.sets.length} set{w.sets.length === 1 ? '' : 's'}
+                    {topSetWeightKg(w.sets) != null ? ` · top ${topSetWeightKg(w.sets)} kg` : ''}
+                  </Text>
+                ) : null}
+              </View>
               <Text style={styles.entryDuration}>{w.durationMin} min</Text>
               <Pressable onPress={() => removeWorkout(w.id)} style={{ padding: 4 }}>
                 <Ionicons name="trash-outline" size={16} color={colors.red} />
@@ -74,17 +90,27 @@ export function WorkoutCard({ dateISO }: { dateISO: string }) {
             onChange={setType}
             accent={TYPE_COLOR[type]}
           />
-          <View style={{ marginTop: spacing.sm }}>
-            <TextField
-              label="Duration"
-              placeholder="e.g. 30"
-              keyboardType="number-pad"
-              suffix="min"
-              value={duration}
-              onChangeText={setDuration}
+          {type === 'cardio' ? (
+            <>
+              <View style={{ marginTop: spacing.sm }}>
+                <TextField
+                  label="Duration"
+                  placeholder="e.g. 30"
+                  keyboardType="number-pad"
+                  suffix="min"
+                  value={duration}
+                  onChangeText={setDuration}
+                />
+              </View>
+              <Button label="Log workout" onPress={onAdd} disabled={!duration.trim()} />
+            </>
+          ) : (
+            <Button
+              label="Pick exercise & log"
+              style={{ marginTop: spacing.md }}
+              onPress={openExercisePicker}
             />
-          </View>
-          <Button label="Log workout" onPress={onAdd} disabled={!duration.trim()} />
+          )}
         </View>
       ) : null}
     </Card>
@@ -103,6 +129,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  entryLabel: { color: colors.textPrimary, fontWeight: '600', fontSize: font.size.sm, flex: 1 },
+  entryLabel: { color: colors.textPrimary, fontWeight: '600', fontSize: font.size.sm },
+  entrySub: { color: colors.textFaint, fontSize: font.size.xs, marginTop: 1 },
   entryDuration: { color: colors.textSecondary, fontSize: font.size.sm, fontWeight: '600' },
 });

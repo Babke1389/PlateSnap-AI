@@ -8,6 +8,7 @@ import { BodyMeasurementsCard } from '../../src/components/BodyMeasurementsCard'
 import { Button } from '../../src/components/Button';
 import { CalorieTrendChart } from '../../src/components/CalorieTrendChart';
 import { Card } from '../../src/components/Card';
+import { ExerciseProgressCard } from '../../src/components/ExerciseProgressCard';
 import { WeightChart } from '../../src/components/WeightChart';
 import { useStore } from '../../src/lib/store';
 import { colors, font, spacing } from '../../src/theme';
@@ -90,6 +91,10 @@ export default function Progress() {
 
         <View style={{ marginTop: spacing.md }}>
           <BodyMeasurementsCard />
+        </View>
+
+        <View style={{ marginTop: spacing.md }}>
+          <ExerciseProgressCard />
         </View>
 
         <View style={{ marginTop: spacing.md }}>

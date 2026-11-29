@@ -132,6 +132,23 @@ export function formatDayLabel(dateISO: string): string {
   });
 }
 
+export interface DateParts {
+  year: number;
+  month: number; // 1-12
+  day: number;
+}
+
+export function dateValueFromISO(dateISO: string): DateParts {
+  const [year, month, day] = dateISO.split('-').map(Number);
+  return { year, month, day };
+}
+
+export function isoFromDateValue(v: DateParts): string {
+  const mm = String(v.month).padStart(2, '0');
+  const dd = String(v.day).padStart(2, '0');
+  return `${v.year}-${mm}-${dd}`;
+}
+
 /** Monday-first list of the 7 ISO dates in the week containing `dateISO`. */
 export function weekDatesISO(dateISO: string): string[] {
   const ref = new Date(dateISO + 'T00:00:00');
