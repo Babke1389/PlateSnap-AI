@@ -608,7 +608,7 @@
     "inviteMessage": "Pratim obroke uz PlateSnap AI — slikaš hranu i aplikacija sama računa kalorije. Pridruži mi se pa da se međusobno podržavamo!",
     "inviteTitle": "Uspeh je lepši\nkad smo zajedno",
     "left": "Preostalo",
-    "leftG": "preostalo {{g}} g",
+    "leftG": "još {{g}} g",
     "menu": {
       "analysis": "Dnevna analiza",
       "cycling": "Ciklično unošenje kalorija",
@@ -619,7 +619,7 @@
     "noWeight": "još nema merenja",
     "notes": "Beleške",
     "over": "Prekoračeno",
-    "overG": "preko {{g}} g",
+    "overG": "+{{g}} g",
     "recipeOfDay": "Recept dana",
     "snacks": "Užine",
     "steps": "Koraci",

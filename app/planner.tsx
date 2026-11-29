@@ -122,7 +122,7 @@ export default function PlannerScreen() {
                   {weekdayShort(d)}, {shortDate(d)}
                 </Txt>
                 <Txt size={15} color={kcal > budget ? colors.orange : colors.textSecondary}>
-                  {fmtNum(kcal)} / {fmtNum(budget)} cals
+                  {fmtNum(kcal)} / {fmtNum(budget)} {t('dash.cals', 'cals')}
                 </Txt>
               </View>
               {MEAL_TYPES.map((mt) => {

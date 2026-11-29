@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { currentLocaleTag } from '../src/lib/calories';
 import { CoachIcon } from '../src/dashboard/Cards';
 import { dietById } from '../src/data/diets';
 import { TRACKER_GROUPS, TRACKERS } from '../src/data/trackers';
@@ -497,7 +498,7 @@ export default function AppSettingsScreen() {
               value={
                 store.isPro
                   ? store.trialEndsAt
-                    ? t('settings.trialUntil', 'Premium trial until {{d}}', { d: new Date(store.trialEndsAt).toLocaleDateString() })
+                    ? t('settings.trialUntil', 'Premium trial until {{d}}', { d: new Date(store.trialEndsAt).toLocaleDateString(currentLocaleTag()) })
                     : t('settings.premium', 'Premium')
                   : t('settings.free', 'Free')
               }

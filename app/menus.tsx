@@ -56,7 +56,7 @@ export default function MenusScreen() {
           <>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 14 }}>
               {MENUS.map((m) => (
-                <Chip key={m.id} label={`${m.kcal} cal`} selected={cat === m.kcal} onPress={() => setCat(cat === m.kcal ? null : m.kcal)} />
+                <Chip key={m.id} label={`${m.kcal} ${t('dash.cals', 'cals')}`} selected={cat === m.kcal} onPress={() => setCat(cat === m.kcal ? null : m.kcal)} />
               ))}
             </View>
             <Txt size={17} lh={24} style={{ paddingHorizontal: 16, paddingVertical: 8 }}>
@@ -71,7 +71,7 @@ export default function MenusScreen() {
                     </Txt>
                   ))}
                   <Txt size={44} weight="bold" color="#FFFFFF">
-                    {m.kcal} cal
+                    {m.kcal} {t('dash.cals', 'cals')}
                   </Txt>
                   <Txt size={22} weight="semibold" color="#FFFFFF">
                     {t('menus.premiumMenu', 'Premium Menu')}

@@ -7,7 +7,7 @@ export const DEFAULT_WEEKLY_RATE_KG = 0.5;
 
 const LOCALE_TAG: Record<string, string> = {
   en: 'en-US',
-  sr: 'sr-RS',
+  sr: 'sr-Latn-RS',
   es: 'es-ES',
   de: 'de-DE',
   fr: 'fr-FR',

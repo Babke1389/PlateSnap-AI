@@ -150,6 +150,8 @@ export function hydrate(loaded: Partial<AppState> | null): AppState {
     plan: { ...DEFAULT_PLAN, ...(loaded.plan ?? {}) },
     settings: { ...DEFAULT_SETTINGS, ...(loaded.settings ?? {}) },
     fasting: { ...EMPTY_STATE.fasting, ...(loaded.fasting ?? {}) },
+    // Restored or older backups may not keep the log in date order.
+    weightLog: [...(loaded.weightLog ?? [])].sort((a, b) => a.dateISO.localeCompare(b.dateISO)),
   };
   const knownCards = new Set(merged.dashboardCards.map((c) => c.id));
   merged.dashboardCards = [

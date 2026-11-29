@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { currentLocaleTag } from '../src/lib/calories';
 import { useAuth } from '../src/lib/auth';
 import { fetchBackup } from '../src/lib/backup';
 import { getErrorMessage } from '../src/lib/errors';
@@ -73,7 +74,7 @@ export default function AuthScreen() {
       if (!b) return goBack();
       Alert.alert(
         t('auth.restoreTitle', 'Restore your data?'),
-        t('auth.restoreText', 'We found a backup from {{date}}. Restoring replaces the food log, weight and settings on this phone.', { date: new Date(b.updatedAt).toLocaleString() }),
+        t('auth.restoreText', 'We found a backup from {{date}}. Restoring replaces the food log, weight and settings on this phone.', { date: new Date(b.updatedAt).toLocaleString(currentLocaleTag()) }),
         [
           { text: t('auth.keepPhone', 'Keep This Phone'), style: 'cancel', onPress: goBack },
           {

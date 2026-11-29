@@ -615,7 +615,7 @@
     "noWeight": "noch keine Wiegungen",
     "notes": "Notizen",
     "over": "Drüber",
-    "overG": "{{g}} g drüber",
+    "overG": "+{{g}} g",
     "recipeOfDay": "Rezept des Tages",
     "snacks": "Snacks",
     "steps": "Schritte",

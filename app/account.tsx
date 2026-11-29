@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { currentLocaleTag } from '../src/lib/calories';
 import { deleteCloudBackup, deleteMyAccount } from '../src/community/api';
 import { useAuth } from '../src/lib/auth';
 import { backupNow, fetchBackup } from '../src/lib/backup';
@@ -77,7 +78,7 @@ export default function AccountScreen() {
       }
       Alert.alert(
         t('auth.restoreTitle', 'Restore your data?'),
-        t('auth.restoreText', 'We found a backup from {{date}}. Restoring replaces the food log, weight and settings on this phone.', { date: new Date(b.updatedAt).toLocaleString() }),
+        t('auth.restoreText', 'We found a backup from {{date}}. Restoring replaces the food log, weight and settings on this phone.', { date: new Date(b.updatedAt).toLocaleString(currentLocaleTag()) }),
         [
           { text: t('common.cancel'), style: 'cancel' },
           { text: t('auth.restore', 'Restore'), onPress: () => store.update(() => ({ ...b.state, lastBackupAt: b.updatedAt })) },

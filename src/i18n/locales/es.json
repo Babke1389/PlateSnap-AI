@@ -619,7 +619,7 @@
     "noWeight": "todavía no hay pesajes",
     "notes": "Notas",
     "over": "Exceso",
-    "overG": "exceso {{g}} g",
+    "overG": "+{{g}} g",
     "recipeOfDay": "Receta del día",
     "snacks": "Tentempiés",
     "steps": "Pasos",

@@ -16,7 +16,7 @@ export default function Welcome() {
         <View style={styles.badge}>
           <Image source={require('../../assets/icon.png')} style={styles.badgeImage} resizeMode="cover" />
         </View>
-        <Text style={styles.title}>Platesnap AI</Text>
+        <Text style={styles.title}>PlateSnap AI</Text>
         <Text style={styles.subtitle}>{t('onboarding.welcome.subtitle')}</Text>
       </View>
       <View style={styles.footer}>

@@ -42,5 +42,5 @@ export async function exportDataAsCsv(meals: Meal[], weightLog: WeightEntry[]): 
   if (!canShare) {
     throw new Error('Sharing isn\'t available on this device.');
   }
-  await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: 'Export Platesnap AI data' });
+  await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: 'Export PlateSnap AI data' });
 }

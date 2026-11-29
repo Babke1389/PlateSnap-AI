@@ -36,7 +36,7 @@ function SideStat({
 }) {
   return (
     <Touch onPress={onPress} style={styles.side}>
-      <Txt size={16} color="#E3E3E8" numberOfLines={1}>
+      <Txt size={16} color="#E3E3E8" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
         {label}
       </Txt>
       <View style={styles.sideVal}>
@@ -71,17 +71,22 @@ function MacroCol({
   return (
     <View style={{ flex: 1, marginHorizontal: 6 }}>
       <View style={styles.macroTop}>
-        <Txt size={15} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Txt size={14} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ flexShrink: 1, marginRight: 4 }}>
           {label}
         </Txt>
-        <Txt size={15} numberOfLines={1}>
-          {`${pct}%${showCals ? ' ' + t('dash.cals', 'cals') : ''}`}
+        <Txt size={14} numberOfLines={1}>
+          {`${pct}%`}
+          {showCals ? (
+            <Txt size={11} color={colors.textSecondary}>
+              {' ' + t('dash.cals', 'cals')}
+            </Txt>
+          ) : null}
         </Txt>
       </View>
       <ProgressBar value={eaten} max={target} color={color} height={5} style={{ marginVertical: 8 }} />
       <View style={styles.macroTop}>
-        <Txt size={15}>{`${fmtNum(eaten)}g`}</Txt>
-        <Txt size={15} color={left < 0 ? colors.orange : colors.textPrimary} numberOfLines={1}>
+        <Txt size={14} style={{ marginRight: 6 }}>{`${fmtNum(eaten)}g`}</Txt>
+        <Txt size={14} color={left < 0 ? colors.orange : colors.textPrimary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ flexShrink: 1 }}>
           {left >= 0 ? t('dash.leftG', 'left {{g}}g', { g: fmtNum(left) }) : t('dash.overG', 'over {{g}}g', { g: fmtNum(-left) })}
         </Txt>
       </View>

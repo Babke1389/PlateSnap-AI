@@ -62,7 +62,7 @@ export async function scheduleDailyReminder(
     });
   }
   return Notifications.scheduleNotificationAsync({
-    content: { title: 'Platesnap AI', body: label },
+    content: { title: 'PlateSnap AI', body: label },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour,
@@ -119,7 +119,7 @@ export async function scheduleWeeklyReminder(label: string, weekday: number, hou
       });
     }
     return await Notifications.scheduleNotificationAsync({
-      content: { title: 'Platesnap AI', body: label },
+      content: { title: 'PlateSnap AI', body: label },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday, hour, minute, channelId: 'reminders' },
     });
   } catch {
